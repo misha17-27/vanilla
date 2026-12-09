@@ -19,6 +19,13 @@ $heroSlides = [
     ['eye' => $t['sets_h'],       'title' => $t['hs3_t'],   'lead' => $t['hs3_d'],     'url' => cat_url(categories()['set']),   'btn' => $t['btn_all_bento'], 'img' => '/assets/img/set-white.jpg'],
     ['eye' => $t['sec_ctg_t'],    'title' => $t['hs4_t'],   'lead' => $t['hs4_d'],     'url' => '/bolme/cake-to-go/',        'btn' => $t['btn_all_ctg'],   'img' => '/assets/img/ctg-minimal.jpg'],
 ];
+// «Бенто-торты с фото» — вторым слайдом, сразу после главного (если раздел есть)
+if ($fotoCat = categories()['foto'] ?? null) {
+    array_splice($heroSlides, 1, 0, [[
+        'eye' => cat_name('foto'), 'title' => $t['hs5_t'], 'lead' => $t['hs5_d'], 'url' => cat_url($fotoCat),
+        'btn' => $t['hs5_btn'], 'img' => '/assets/img/products/bento-tort-foto-limited-edition.jpg',
+    ]]);
+}
 // Новогодние слайды — первыми. Когда: переключатель в админке (по умолчанию с 15 ноября
 // по 10 января). Главный слайд с h1 остаётся на месте, просто показывается после них.
 $nyCat = categories()['yeniil'] ?? null;
