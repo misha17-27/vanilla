@@ -588,6 +588,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             go('/admin/settings');
         }
 
+        // Порядок секций главной: ↑/↓ меняют секцию местами с соседней, «reset» — порядок по умолчанию
+        if ($action === 'home_order' && can('settings')) {
+            $data  = json_decode((string)@file_get_contents(SETTINGS_FILE), true) ?: [];
+            $order = home_order();
+            $dir   = (string)($_POST['dir'] ?? '');
+            $i     = array_search((string)($_POST['key'] ?? ''), $order, true);
+            if ($dir === 'reset') {
+                unset($data['home_order']);
+            } elseif ($i !== false && in_array($dir, ['up', 'down'], true)) {
+                $j = $dir === 'up' ? $i - 1 : $i + 1;
+                if ($j >= 0 && $j < count($order)) [$order[$i], $order[$j]] = [$order[$j], $order[$i]];
+                $data['home_order'] = $order;
+            }
+            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
+            if ($json === false || @file_put_contents(SETTINGS_FILE, $json, LOCK_EX) !== strlen($json)) {
+                flash('Не удалось сохранить порядок секций — нет доступа к папке data.', 'bad');
+                go('/admin/settings#home-order');
+            }
+            flash($dir === 'reset' ? 'Порядок секций — по умолчанию.' : 'Порядок секций сохранён.');
+            go('/admin/settings#home-order');
+        }
+
         if ($action === 'seo' && can('seo')) {
             $in  = (array)($_POST['seo'] ?? []);
             $out = [];

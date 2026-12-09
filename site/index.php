@@ -134,6 +134,13 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php
+// Секции в порядке из админки (home_order() в config.php). У секций с тортами фон
+// чередуется сам — кремовый / белый, как бы их ни переставили.
+$bandN = 0;
+$band = function () use (&$bandN): string { return $bandN++ % 2 ? '' : ' band-cream'; };
+foreach (home_order() as $sec):
+if ($sec === 'occasions'): ?>
 <!-- Occasions -->
 <section class="section" style="padding-bottom:80px">
   <div class="container">
@@ -179,8 +186,9 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'bento'): ?>
 <!-- Bento preview -->
-<section class="section band-cream">
+<section class="section<?= $band() ?>">
   <div class="container">
     <div class="head-row">
       <div class="sec-head">
@@ -199,8 +207,9 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'bantik'): ?>
 <!-- Bantik preview -->
-<section class="section">
+<section class="section<?= $band() ?>">
   <div class="container">
     <div class="head-row">
       <div class="sec-head">
@@ -216,8 +225,9 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'set'): ?>
 <!-- Sets preview -->
-<section class="section band-cream">
+<section class="section<?= $band() ?>">
   <div class="container">
     <div class="head-row">
       <div class="sec-head">
@@ -233,10 +243,12 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
-<?php foreach (own_categories() as $ownCat):
-    if (in_array($ownCat['key'], ['bantik', 'set'], true)) continue;   // у них свои секции выше
-    $ownItems = products_of($ownCat['key']); if (!$ownItems) continue; ?>
-<section class="section">
+<?php elseif (str_starts_with($sec, 'cat:')):
+    // свой раздел (детские, с фото, новогодние…): секция, если в нём есть торты
+    $ownCat = categories()[substr($sec, 4)] ?? null;
+    $ownItems = ($ownCat && ($ownCat['page'] ?? '') === 'own') ? products_of($ownCat['key']) : [];
+    if ($ownItems): ?>
+<section class="section<?= $band() ?>">
   <div class="container">
     <div class="head-row">
       <div class="sec-head">
@@ -252,10 +264,11 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
     </div>
   </div>
 </section>
-<?php endforeach; ?>
+<?php endif; ?>
 
+<?php elseif ($sec === 'ctg'): ?>
 <!-- Cake to go preview -->
-<section class="section">
+<section class="section<?= $band() ?>">
   <div class="container">
     <div class="head-row">
       <div class="sec-head">
@@ -274,6 +287,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'sizes'): ?>
 <!-- Sizes -->
 <section class="section band-blue">
   <div class="container">
@@ -304,6 +318,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'flavors'): ?>
 <!-- Flavors -->
 <section class="section">
   <div class="container">
@@ -330,6 +345,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'chat'): ?>
 <!-- Chat: one message — one cake -->
 <section class="section chat-sec">
   <div class="container chat-wrap">
@@ -362,6 +378,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'about'): ?>
 <!-- About teaser -->
 <section class="section about-sec band-cream">
   <div class="container">
@@ -386,6 +403,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'greview'): ?>
 <!-- Отзыв в Google -->
 <?php require_once __DIR__ . '/includes/g-review.php'; ?>
 <section class="g-review-sec">
@@ -394,6 +412,7 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 
+<?php elseif ($sec === 'instagram'): ?>
 <!-- Instagram feed -->
 <?php $ig = json_decode((string)@file_get_contents(__DIR__ . '/data/instagram.json'), true); ?>
 <?php if (!empty($ig['posts'])): ?>
@@ -423,5 +442,6 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
   </div>
 </section>
 <?php endif; ?>
+<?php endif; endforeach; ?>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

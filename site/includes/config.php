@@ -80,6 +80,44 @@ function ny_on(string $key): bool
     $md = (new DateTime('now', new DateTimeZone('Asia/Baku')))->format('md');
     return $md >= '1115' || $md <= '0110';
 }
+// ===== Главная: порядок секций =====
+// Под слайдером, плитками разделов и преимуществами секции идут в порядке home_order().
+// Свой порядок задаётся в админке («Контакты и карта» → «Главная: порядок секций») и
+// хранится в data/settings.json (home_order). Без него — порядок по умолчанию: детские
+// бенто-торты повыше, а в новогодний сезон (как у новогодних слайдов) новогодние — первыми.
+function home_sections(): array
+{
+    $s = ['occasions' => 'Торты для любого повода', 'bento' => 'Бенто-торты', 'bantik' => 'Бенто-бантики', 'set' => 'Бенто-сеты'];
+    foreach (own_categories() as $c) {
+        if (!in_array($c['key'], ['bantik', 'set'], true)) $s['cat:' . $c['key']] = (string)($c['name'] ?? $c['key']);
+    }
+    return $s + ['ctg' => 'Cake to go', 'sizes' => 'Размеры и цены', 'flavors' => 'Бисквиты и начинки',
+        'chat' => 'Одно сообщение — один торт', 'about' => 'О кондитерской', 'greview' => 'Отзыв в Google', 'instagram' => 'Instagram'];
+}
+
+function home_order(): array
+{
+    global $SETTINGS;
+    $all = array_keys(home_sections());
+    $saved = array_values(array_unique(array_intersect((array)($SETTINGS['home_order'] ?? []), $all)));
+    if (!$saved) {
+        $order = array_values(array_diff($all, ['cat:usaq']));
+        if (in_array('cat:usaq', $all, true)) array_splice($order, (int)array_search('bento', $order, true) + 1, 0, ['cat:usaq']);
+        if (ny_on('ny_slides') && in_array('cat:yeniil', $all, true)) {
+            $order = array_merge(['cat:yeniil', 'cat:usaq'], array_diff($order, ['cat:yeniil', 'cat:usaq']));
+            $order = array_values(array_intersect($order, $all));
+        }
+        return $order;
+    }
+    // Разделы, которых не было, когда порядок сохраняли, встают после соседа по умолчанию
+    foreach ($all as $i => $k) {
+        if (in_array($k, $saved, true)) continue;
+        $pos = $i ? array_search($all[$i - 1], $saved, true) : -1;
+        array_splice($saved, $pos === false ? count($saved) : $pos + 1, 0, [$k]);
+    }
+    return $saved;
+}
+
 // Google Analytics: пусто — счётчик не выводится
 define('GA_ID', (string)($SETTINGS['ga_id'] ?? ''));
 

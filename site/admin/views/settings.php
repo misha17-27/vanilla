@@ -91,3 +91,40 @@
     <div class="form-foot"><button>Сохранить</button></div>
   </form>
 </div>
+
+<?php $hsNames = home_sections(); $hsOrder = home_order(); $hsLast = count($hsOrder) - 1; ?>
+<div class="card" id="home-order">
+  <div class="card-hd"><h2>Главная: порядок секций</h2><span class="muted">слайдер, плитки разделов и преимущества всегда наверху</span></div>
+  <div class="pad">
+    <style>
+      .ho-list{list-style:none;margin:0;padding:0;max-width:640px}
+      .ho-list li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #eef1f5}
+      .ho-list .ho-n{width:24px;color:#8a97a6;font-variant-numeric:tabular-nums}
+      .ho-list .ho-t{flex:1}
+      .ho-list form{display:flex;gap:6px;margin:0}
+      .ho-list button{min-width:38px;padding:6px 10px;line-height:1}
+      .ho-list button[disabled]{opacity:.3;cursor:default}
+    </style>
+    <ol class="ho-list">
+      <?php foreach ($hsOrder as $hi => $hk): ?>
+      <li>
+        <span class="ho-n"><?= $hi + 1 ?></span>
+        <span class="ho-t"><?= e($hsNames[$hk] ?? $hk) ?><?php if (str_starts_with($hk, 'cat:') && !products_of(substr($hk, 4))): ?> <span class="muted">— в разделе нет тортов, на сайте не видна</span><?php endif; ?></span>
+        <form method="post">
+          <input type="hidden" name="action" value="home_order">
+          <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+          <input type="hidden" name="key" value="<?= e($hk) ?>">
+          <button name="dir" value="up" title="Выше" aria-label="Выше"<?= $hi === 0 ? ' disabled' : '' ?>>↑</button>
+          <button name="dir" value="down" title="Ниже" aria-label="Ниже"<?= $hi === $hsLast ? ' disabled' : '' ?>>↓</button>
+        </form>
+      </li>
+      <?php endforeach; ?>
+    </ol>
+    <form method="post" style="margin-top:14px">
+      <input type="hidden" name="action" value="home_order">
+      <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+      <button name="dir" value="reset" class="btn-ghost">Вернуть порядок по умолчанию</button>
+    </form>
+    <p class="hint">По умолчанию детские бенто-торты идут после «Бенто-тортов», а в новогодний сезон (как у новогодних слайдов) новогодние и детские — первыми. Как только вы передвинете секцию, порядок фиксируется и больше сам не меняется.</p>
+  </div>
+</div>
