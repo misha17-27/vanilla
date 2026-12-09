@@ -30,15 +30,9 @@ $items = $rev['items'] ?? [];
   <div class="container">
     <?php g_review_card(); ?>
     <?php
+    // Разметку Review не ставим: отзывы о самой кондитерской на её же сайте Google не принимает
+    // (self-serving reviews). Отзывы для поиска собираем в Google Business Profile — кнопка выше.
     $quotes = array_values(array_filter($items, fn($x) => trim((string)($x['text'] ?? '')) !== ''));
-    foreach ($quotes as $q) {
-        schema_add([
-            '@type'        => 'Review',
-            'reviewBody'   => $q['text'],
-            'author'       => ['@type' => 'Person', 'name' => trim((string)($q['author'] ?? '')) ?: 'Vanilla Cake müştərisi'],
-            'itemReviewed' => ['@id' => CANON_HOST . '/#organization'],
-        ]);
-    }
     ?>
     <?php if ($quotes): ?>
     <h2 class="rev-quotes-h"><?= e($t['rev_quotes_h']) ?></h2>

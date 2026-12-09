@@ -16,9 +16,10 @@ $textStamp = max(
 );
 $day = fn(int $ts): string => date('Y-m-d', $ts ?: time());
 
+// Шаблоны при выкладке копируются заново и получают свежую дату файла, хотя текст не менялся.
+// Поэтому статические страницы датируем правками текстов и SEO (data/texts.json, seo.json).
 $pageStamp = function (string $file) use ($textStamp): string {
-    $ts = max((int)@filemtime(__DIR__ . '/' . $file), $textStamp);
-    return date('Y-m-d', $ts ?: time());
+    return date('Y-m-d', $textStamp ?: time());
 };
 
 // Запись карты: адрес без языка, дата изменения, как часто меняется, важность
@@ -29,7 +30,7 @@ $add = function (string $path, string $mod, string $freq, string $prio, string $
     $entries[] = compact('path', 'mod', 'freq', 'prio', 'img');
 };
 
-$add('/',                  $pageStamp('index.php'),                                      'daily',   '1.0');
+$add('/',                  $day(max($textStamp, $dataStamp)),                             'daily',   '1.0');
 $add('/bolme/bento-tort/', $day(max($dataStamp, (int)@filemtime(__DIR__ . '/bento.php'))), 'weekly',  '0.9');
 $add('/bolme/cake-to-go/', $day(max($dataStamp, (int)@filemtime(__DIR__ . '/cake-to-go.php'))), 'weekly', '0.9');
 foreach (own_categories() as $c) {

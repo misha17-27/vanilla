@@ -30,7 +30,12 @@ function readJson(string $f): ?array
 
 function writeJson(string $f, array $d): void
 {
-    file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    // не записываем пустой файл, если кодирование не удалось
+    $json = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false || $json === '') { echo "SKIP write $f: " . json_last_error_msg() . "
+"; return; }
+    $tmp = $f . '.tmp-sync';
+    if (file_put_contents($tmp, $json, LOCK_EX) === strlen($json)) rename($tmp, $f); else @unlink($tmp);
 }
 
 function backup(string $f): void

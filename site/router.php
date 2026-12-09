@@ -5,6 +5,10 @@
 
 $uri  = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $reqPath = $uri;                     // как запросили, с приставкой языка и без правок
+// Обратные слэши — в обычные, в начале — один слэш. Иначе «/\data/orders.json» проходил мимо
+// запрета служебных папок, а «//evil.com/» в Location браузер понял бы как другой сайт.
+// Сам адрес с такими знаками ниже переадресуется на чистый ($reqPath остаётся как был).
+$uri = '/' . ltrim(str_replace('\\', '/', $uri), '/');
 
 // Служебные каталоги и скрытые файлы наружу не отдаём
 if (preg_match('#^/(uploads/ratelimit|data|includes|lang|content)[. ]*(/|$)#i', $uri) || str_contains($uri, '/.')) {
@@ -42,8 +46,7 @@ if ($uri === '/admin' || str_starts_with($uri, '/admin/')) {
 // /ru/… ведём на адрес без приставки, чтобы у страницы был один адрес.
 $LANG_PREFIX = '';
 if (preg_match('#^/(ru|az|en)(/.*)?$#', $uri, $lm)) {
-    $rest = $lm[2] ?? '/';
-    if ($rest === '') $rest = '/';
+    $rest = '/' . ltrim($lm[2] ?? '', '/\\');   // /ru//evil.com/ → /evil.com/, а не на чужой сайт
     if ($lm[1] === 'ru') {
         $qs = $_SERVER['QUERY_STRING'] ?? '';
         header('Location: ' . $rest . ($qs !== '' ? '?' . $qs : ''), true, 301);
@@ -69,21 +72,43 @@ $isFileUri = (bool)preg_match('~\.[a-z0-9]{2,5}$~i', $uri);
 $path = ($uri === '/' || $isFileUri) ? $uri : rtrim($uri, '/') . '/';
 $pfx  = $LANG_PREFIX !== '' ? '/' . $LANG_PREFIX : '';
 $isGet = in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true);
+// Все адреса сайта в нижнем регистре: /MEHSUL/Love/ → /mehsul/love/ (иначе копии страниц).
+// Коды %D0%B0 не трогаем: это те же символы, а не заглавные буквы.
+$lcPath = $isFileUri ? $path : (string)preg_replace_callback('/%[0-9A-Fa-f]{2}|[^%]+/', fn($m) => $m[0][0] === '%' ? $m[0] : strtolower($m[0]), $path);
 
 // Публичная часть работает без параметров: единственный, что мы понимаем, — lang,
 // и он обработан выше. Всё остальное (?p=, ?s=, ?add-to-cart=, ?orderby= и прочее
 // наследие WordPress) уводим на чистый адрес, чтобы не плодить копии страниц.
-if (($_SERVER['QUERY_STRING'] ?? '') !== '' && $isGet) {
-    header('Location: ' . $pfx . $path, true, 301);
+// Исключение — метки рекламы и аналитики (utm_*, gclid, fbclid…): с ними страница
+// открывается как есть, а canonical и так указывает на адрес без параметров.
+const TRACK_RE = '/^(utm_[a-z_]+|gad_[a-z_]+|gclid|gclsrc|gbraid|wbraid|dclid|fbclid|srsltid|yclid|ysclid|msclkid|ttclid|twclid|igshid|igsh|_openstat|_ga|_gl|mc_cid|mc_eid)$/i';
+$qsKeys = array_keys($_GET);
+$onlyTracking = $qsKeys && !array_filter($qsKeys, fn($k) => !preg_match(TRACK_RE, (string)$k));
+if (($_SERVER['QUERY_STRING'] ?? '') !== '' && $isGet && !$onlyTracking) {
+    // убираем только лишнее, метки рекламы оставляем; сразу в нижний регистр — без второго перехода
+    $keep = array_filter($_GET, fn($k) => preg_match(TRACK_RE, (string)$k), ARRAY_FILTER_USE_KEY);
+    header('Location: ' . $pfx . $lcPath . ($keep ? '?' . http_build_query($keep) : ''), true, 301);
     exit;
+}
+// Переадресация внутри сайта: метки рекламы переносим на новый адрес, иначе визит
+// в аналитике теряет источник (реклама, Instagram), а Google Ads — gclid.
+$TRACK_QS = ($onlyTracking && ($_SERVER['QUERY_STRING'] ?? '') !== '') ? '?' . $_SERVER['QUERY_STRING'] : '';
+function router_301(string $to): void
+{
+    global $TRACK_QS;
+    header('Location: ' . $to . (str_starts_with($to, '/') ? $TRACK_QS : ''), true, 301);
+    exit;
+}
+
+if ($isGet && !$isFileUri && $lcPath !== $path) {
+    router_301($pfx . $lcPath);
 }
 
 // У страницы один адрес: со слэшем на конце и с приставкой языка. Без этого
 // /az/konstruktor уводило на русскую версию, а /bolme/xxx открывалось и со
 // слэшем, и без — двумя копиями одной страницы.
 if ($isGet && !$isFileUri && $pfx . $path !== $reqPath) {
-    header('Location: ' . $pfx . $path, true, 301);
-    exit;
+    router_301($pfx . $path);
 }
 
 // Спам-страницы, оставшиеся от WordPress: убираем из индекса совсем
@@ -109,8 +134,7 @@ $shortcuts = [
 ];
 if (isset($shortcuts[$path])) {
     $pfx = $LANG_PREFIX !== '' ? '/' . $LANG_PREFIX : '';
-    header('Location: ' . $pfx . $shortcuts[$path], true, 301);
-    exit;
+    router_301($pfx . $shortcuts[$path]);
 }
 
 // 301-редиректы со старых WP-адресов, которые мы не переносим
@@ -125,13 +149,12 @@ $redirects = [
     '/wishlist/'     => '/',
 ];
 if (isset($redirects[$path])) {
-    header('Location: ' . $redirects[$path], true, 301);
-    exit;
+    // свои адреса — с той же языковой приставкой: /az/tortlar/ → /az/bolme/bento-tort/
+    router_301(str_starts_with($redirects[$path], '/') ? $pfx . $redirects[$path] : $redirects[$path]);
 }
 foreach (['/biskvit/', '/terkib/', '/olcu/'] as $prefix) {
     if (strpos($path, $prefix) === 0) {
-        header('Location: /terkibler/', true, 301);
-        exit;
+        router_301($pfx . '/terkibler/');
     }
 }
 
@@ -151,8 +174,7 @@ if (preg_match('#^/product-tag/([^/]+)/$#', $path, $m)) {
         'mini-tort'    => '/bolme/cake-to-go/',
         'bento-bantik' => '/bolme/bento-tort-bantik/',
     ];
-    header('Location: ' . u($tagMap[$m[1]] ?? '/bolme/bento-tort/'), true, 301);
-    exit;
+    router_301(u($tagMap[$m[1]] ?? '/bolme/bento-tort/'));
 }
 
 // Подкатегории старого каталога: /bolme/bento-tort/usaq-tortlari/ и т.п.
@@ -162,12 +184,10 @@ if (preg_match('#^/bolme/bento-tort/([^/]+)/$#', $path, $m) && $m[1] !== 'page')
         'bento-bantik-tort' => '/bolme/bento-tort-bantik/',
         'usaq-tortlari'     => '/bolme/usaq-tortlari/',
     ];
-    header('Location: ' . u($subMap[$m[1]] ?? '/bolme/bento-tort/'), true, 301);
-    exit;
+    router_301(u($subMap[$m[1]] ?? '/bolme/bento-tort/'));
 }
 if (preg_match('#^/bolme/cake-to-go/[^/]+/$#', $path)) {
-    header('Location: ' . u('/bolme/cake-to-go/'), true, 301);
-    exit;
+    router_301(u('/bolme/cake-to-go/'));
 }
 
 // маршруты
@@ -184,8 +204,7 @@ $routes = [
 ];
 
 if (preg_match('#^/bolme/bento-tort/page/\d+/$#', $path)) {
-    header('Location: /bolme/bento-tort/', true, 301); // каталог теперь на одной странице
-    exit;
+    router_301(u('/bolme/bento-tort/'));   // каталог теперь на одной странице
 }
 
 if (isset($routes[$path])) {

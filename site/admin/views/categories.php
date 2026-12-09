@@ -91,12 +91,13 @@ $urlOf = fn(array $c) => ($c['page'] ?? '') === 'own' ? cat_url($c) : ($pageUrl[
     <div class="seo-block">
       <div class="seo-head">
         <b>SEO страницы категории</b>
-        <span class="muted">одно на все языки — как на vanilla.az</span>
+        <span class="muted">поле ниже — азербайджанское; RU и EN — в «Русский и английский»</span>
       </div>
       <label for="c-seo-t">Заголовок (title) <i class="cnt" id="cnt-ct"></i></label>
       <input type="text" name="seo_title" id="c-seo-t" maxlength="120" value="<?= e($curSeo['title'] ?? '') ?>">
       <label for="c-seo-d">Описание (description) <i class="cnt" id="cnt-cd"></i></label>
       <textarea name="seo_desc" id="c-seo-d" rows="3" maxlength="320"><?= e($curSeo['desc'] ?? '') ?></textarea>
+      <?php seo_lang_fields('seo_%s', $curSeo); ?>
       <div class="serp">
         <span class="serp-url"><?= e(rtrim(CANON_HOST, '/')) ?><?= e($edit ? $urlOf($edit) : '/bolme/…/') ?></span>
         <b id="serp-ct"></b>

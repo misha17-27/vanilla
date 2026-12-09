@@ -10,11 +10,13 @@ $seoOnly = isset($_GET['seo']);
 // SEO товара: есть ли заголовок и описание и не слишком ли они длинные
 function seo_state(array $p): array
 {
+    // пустое поле — не ошибка, если включены заголовки по языкам (SEO_LANG_TITLES в config.php):
+    // сайт сам соберёт заголовок и описание. Пока выключено, пустое = общее описание сайта.
     $t = trim($p['seo_title'] ?? '');
     $d = trim($p['seo_desc'] ?? '');
-    if ($t === '' || $d === '') return ['no', 'не заполнено'];
+    if (!SEO_LANG_TITLES && ($t === '' || $d === '')) return ['no', 'не заполнено'];
     if (mb_strlen($t) > 60 || mb_strlen($d) > 160) return ['warn', 'длинновато'];
-    return ['ok', mb_strlen($t) . ' / ' . mb_strlen($d)];
+    return ['ok', ($t === '' ? 'авто' : mb_strlen($t)) . ' / ' . ($d === '' ? 'авто' : mb_strlen($d))];
 }
 
 $noSeo = 0;
@@ -78,6 +80,7 @@ $rows = array_filter($products, function ($p) use ($filter, $q, $seoOnly) {
 
         <label for="seo_desc">SEO-описание <i class="cnt" id="cnt-d"></i></label>
         <textarea name="seo_desc" id="seo_desc" rows="4" maxlength="320"><?= e($edit['seo_desc'] ?? '') ?></textarea>
+        <?php seo_lang_fields('seo_%s', (array)($edit ?? []), 'seo_'); ?>
 
         <div class="serp">
           <span class="serp-url"><?= e(rtrim(CANON_HOST, '/')) ?>/mehsul/<?= e($edit['slug'] ?? 'novyy-tort') ?>/</span>
@@ -144,22 +147,48 @@ $rows = array_filter($products, function ($p) use ($filter, $q, $seoOnly) {
   </table>
 </div>
 
-<?php if ($showForm): ?>
+<?php if ($showForm):
+    // Заголовок, который сайт поставит сам на азербайджанской версии, если поле пустое
+    // словарь — как в config.php: lang/az.php плюс правки из «Страницы» (data/texts.json)
+    $azT = require __DIR__ . '/../../lang/az.php';
+    foreach ((array)($GLOBALS['TEXTS']['az'] ?? []) as $k => $v) { if ($v === '' || $v === null || $v === []) continue; $azT[$k] = $v; }
+    $azTpl = (array)($azT['seo_p_t'] ?? []);
+    $azName = '';
+    if ($edit) {
+        $keepLang = $GLOBALS['lang'] ?? 'ru'; $keepT = $GLOBALS['t'];
+        $GLOBALS['lang'] = 'az'; $GLOBALS['t'] = $azT;
+        $azName = product_name($edit);
+        $GLOBALS['t'] = $keepT; $GLOBALS['lang'] = $keepLang;
+    }
+?>
 <script>
 (function () {
+  var azTpl = <?= json_encode(array_values($azTpl), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  var azName = <?= json_encode($azName, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  var startTitle = <?= json_encode((string)($edit['title'] ?? ''), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  var langTitles = <?= SEO_LANG_TITLES ? 'true' : 'false' ?>;
+  function autoTitle(n) {   // как seo_fit(): первый шаблон до 60 знаков
+    for (var i = 0; i < azTpl.length; i++) {
+      var s = azTpl[i].replace('%s', function () { return n; });   // «$» в названии не трогаем
+      if (Array.from(s).length <= 60) return s;
+    }
+    return n;
+  }
   var t = document.getElementById('seo_title'), d = document.getElementById('seo_desc');
   var ct = document.getElementById('cnt-t'), cd = document.getElementById('cnt-d');
   var st = document.getElementById('serp-t'), sd = document.getElementById('serp-d');
   var title = document.getElementById('title');
   function upd() {
-    var tv = t.value.trim() || ((title.value.trim() || 'Название') + ' - Vanilla.az');
+    var nm = (azName && title.value.trim() === startTitle) ? azName : (title.value.trim() || 'Название');
+    var tv = t.value.trim() || (langTitles ? autoTitle(nm) : (title.value.trim() || 'Название') + ' - Vanilla.az');
     var dv = d.value.trim();
     ct.textContent = t.value.length + ' / 60';
     cd.textContent = dv.length + ' / 160';
     ct.className = 'cnt' + (t.value.length > 60 ? ' over' : '');
     cd.className = 'cnt' + (dv.length > 160 ? ' over' : (dv.length && dv.length < 70 ? ' low' : ''));
     st.textContent = tv.length > 60 ? tv.slice(0, 60) + '…' : tv;
-    sd.textContent = dv ? (dv.length > 160 ? dv.slice(0, 160) + '…' : dv) : 'Описание пустое — Google подставит текст со страницы.';
+    sd.textContent = dv ? (dv.length > 160 ? dv.slice(0, 160) + '…' : dv)
+      : (langTitles ? 'Пусто — сайт соберёт описание из описания торта и цены.' : 'Пусто — будет общее описание сайта. Лучше заполнить.');
   }
   [t, d, title].forEach(function (el) { if (el) el.addEventListener('input', upd); });
   upd();

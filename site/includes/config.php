@@ -5,7 +5,14 @@
 // «назад» в браузере. Ставим свои заголовки: кэш только у самого посетителя
 // (в нём есть CSRF-токен формы) и всегда с проверкой у сервера.
 session_cache_limiter('');
+// Cookie сессии: только по HTTPS (за Cloudflare смотрим и на его заголовки), недоступна
+// из JavaScript, не уходит с чужих сайтов. Ею же входят в админку.
+$isHttps = (($_SERVER['HTTPS'] ?? '') === 'on') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    || str_contains((string)($_SERVER['HTTP_CF_VISITOR'] ?? ''), 'https');
+ini_set('session.use_strict_mode', '1');
+session_set_cookie_params(['path' => '/', 'secure' => $isHttps, 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
+if (!headers_sent()) header_remove('X-Powered-By');
 if (!headers_sent()) {
     header('Cache-Control: private, no-cache, must-revalidate');
 }
@@ -196,6 +203,8 @@ function schema_breadcrumbs(array $items): void
     $list = [['@type' => 'ListItem', 'position' => 1, 'name' => $t['breadcrumb_home'], 'item' => CANON_HOST . lang_path($lang, '/')]];
     foreach ($items as $i => [$name, $url]) {
         $node = ['@type' => 'ListItem', 'position' => $i + 2, 'name' => $name];
+        // путь без приставки языка (/faq/) — на /az/ и /en/ ведём на свою языковую версию
+        if ($url && !preg_match('#^/(az|en)(/|$)#', $url)) $url = lang_path($lang, $url);
         if ($url) $node['item'] = CANON_HOST . $url;
         $list[] = $node;
     }
@@ -305,16 +314,109 @@ function turnstile_ok(string $token): bool
 // ===== SEO (снято с vanilla.az, чтобы сохранить позиции) =====
 $SEO = json_decode((string)@file_get_contents(__DIR__ . '/../data/seo.json'), true) ?: [];
 
+// Заголовки и описания по языкам страницы. Пока выключено (false): русские и английские
+// адреса показывают те же азербайджанские заголовки, что и раньше — по ним сайт находят
+// по «bento tort», «tort sifarişi». Включать после новогоднего сезона, когда закончится
+// обновление Google и будут данные Search Console; до включения поправить одинаковые
+// сгенерированные заголовки у товаров с одним названием (Baby 1 month и Baby 1 month-2).
+// Поля _ru/_en, заполненные в админке вручную, работают и при false.
+const SEO_LANG_TITLES = false;
+
+// Заголовок и описание для поиска — на языке страницы. Общее поле (title/desc,
+// seo_title/seo_desc у товара) со старого сайта одно на все языки: показываем его
+// только на том языке, на котором оно написано (кириллица — ru, иначе az). Для
+// остальных — поле этого языка (title_ru, seo_title_en…), иначе перевод по умолчанию.
+function seo_text_lang(string $s): string
+{
+    // Надпись на торте в кавычках («С Новым Годом!») не в счёт: азербайджанский текст
+    // с русской цитатой остаётся азербайджанским. Если весь текст — цитата, смотрим его целиком.
+    $bare = (string)preg_replace('/«[^»]*»|“[^”]*[”“]|„[^“”]*[“”]|‘[^’]*’|‹[^›]*›|"[^"]*"|\'[^\']*\'/u', ' ', $s);
+    if (!preg_match('/\p{L}/u', $bare)) $bare = $s;
+    return preg_match('/\p{Cyrillic}/u', $bare) ? 'ru' : 'az';
+}
+
+function seo_pick(array $row, string $field, string $fallback): string
+{
+    global $lang;
+    $own = trim((string)($row[$field . '_' . $lang] ?? ''));
+    if ($own !== '') return $own;
+    $shared = trim((string)($row[$field] ?? ''));
+    if (!SEO_LANG_TITLES) return $shared !== '' ? $shared : $fallback;   // как раньше: общее поле на всех языках
+    return ($shared !== '' && seo_text_lang($shared) === $lang) ? $shared : $fallback;
+}
+
 function seo_title(string $key, string $fallback): string
 {
     global $SEO;
-    return trim($SEO[$key]['title'] ?? '') !== '' ? $SEO[$key]['title'] : $fallback;
+    return seo_pick((array)($SEO[$key] ?? []), 'title', $fallback);
 }
 
 function seo_desc(string $key, string $fallback): string
 {
     global $SEO;
-    return trim($SEO[$key]['desc'] ?? '') !== '' ? $SEO[$key]['desc'] : $fallback;
+    return seo_pick((array)($SEO[$key] ?? []), 'desc', $fallback);
+}
+
+// Первый шаблон из переводов, с которым заголовок не длиннее $max символов
+function seo_fit(array $tpls, string $name, int $max = 60): string
+{
+    foreach ($tpls as $tpl) {
+        $s = sprintf($tpl, $name);
+        if (mb_strlen($s) <= $max) return $s;
+    }
+    return $name;
+}
+
+// Описание не длиннее $max символов: режем по слову
+function seo_clip(string $s, int $max = 158): string
+{
+    $s = trim((string)preg_replace('/\s+/u', ' ', $s));
+    if (mb_strlen($s) <= $max) return $s;
+    // 1) Целое предложение: последняя точка (! ?) перед пробелом, если предложение занимает
+    //    хотя бы половину места и скобки с кавычками в нём закрыты.
+    $win = mb_substr($s, 0, $max + 1);
+    if (preg_match_all('/[.!?](?= )/u', $win, $mm, PREG_OFFSET_CAPTURE)) {
+        foreach (array_reverse($mm[0]) as $hit) {
+            $cand = substr($win, 0, $hit[1] + 1);
+            $len  = mb_strlen($cand);
+            if ($len > $max) continue;
+            if ($len < $max * 0.5) break;
+            if (!seo_unclosed($cand)) return $cand;
+        }
+    }
+    // 2) По словам. Незакрытую скобку или кавычку не оставляем: режем перед ней, если
+    //    останется хотя бы 40% места, иначе закрываем её после многоточия: «…надпись…»
+    $trim = fn(string $x): string => (string)preg_replace('/[\s,.;:—–\-(«“„"‘‹\']+$/u', '', $x);   // rtrim() режет байты
+    $cut = mb_substr($s, 0, $max - 1);
+    $sp  = mb_strrpos($cut, ' ');
+    if ($sp !== false && $sp > $max * 0.6) $cut = mb_substr($cut, 0, $sp);
+    $open = seo_unclosed($cut);
+    if ($open && $open[0][0] >= $max * 0.4) $cut = mb_substr($cut, 0, $open[0][0]);
+    $cut = $trim($cut);
+    $close = implode('', array_reverse(array_column(seo_unclosed($cut), 1)));
+    while ($close !== '' && mb_strlen($cut) + 1 + mb_strlen($close) > $max) {   // каждый круг короче
+        $cut = mb_substr($cut, 0, $max - 1 - mb_strlen($close));
+        $sp  = mb_strrpos($cut, ' ');
+        if ($sp !== false && $sp > $max * 0.5) $cut = mb_substr($cut, 0, $sp);
+        $cut = $trim($cut);
+        $close = implode('', array_reverse(array_column(seo_unclosed($cut), 1)));
+    }
+    return $cut . '…' . $close;
+}
+
+// Незакрытые скобки и кавычки в тексте: [[позиция, закрывающий знак], …] от внешней к внутренней.
+// Лишняя закрывающая (смайлик «:)», «1)») пропускается; прямые кавычки "…" — парами.
+function seo_unclosed(string $s): array
+{
+    static $pairs = ['(' => ')', '«' => '»', '“' => '”', '„' => '“', '‹' => '›'];
+    $st = [];
+    foreach (mb_str_split($s) as $i => $ch) {
+        $top = $st ? $st[count($st) - 1][1] : null;
+        if ($ch === '"') { if ($top === '"') array_pop($st); else $st[] = [$i, '"']; continue; }
+        if ($top !== null && ($ch === $top || ($top === '“' && $ch === '”') || ($top === '”' && $ch === '“'))) { array_pop($st); continue; }
+        if (isset($pairs[$ch])) $st[] = [$i, $pairs[$ch]];
+    }
+    return $st;
 }
 
 // ===== Catalog =====
@@ -414,6 +516,16 @@ function cat_path(array $c): string
 function cat_url(array $c): string
 {
     return u(cat_path($c));
+}
+
+// Ссылка на раздел по ключу. Разделы, кроме встроенных, можно удалить в админке —
+// тогда ведём в общий каталог, а не роняем страницу.
+function cat_link(string $key, string $fallback = '/bolme/bento-tort/'): string
+{
+    $c = categories()[$key] ?? null;
+    if ($c && ($c['page'] ?? '') === 'own') return cat_url($c);
+    // раздел показывается внутри «Бенто-тортов» или «Cake to go» — ведём туда
+    return u(($c['page'] ?? '') === 'ctg' ? '/bolme/cake-to-go/' : $fallback);
 }
 
 // Превью 400×400 для карточек; если файла нет — отдаём оригинал

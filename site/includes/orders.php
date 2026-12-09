@@ -5,27 +5,45 @@
 // Пишем с блокировкой — заказы могут прийти одновременно.
 function order_add(array $order): ?string
 {
-    $order = [
-        'id'      => date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2))),
-        'created' => time(),
-        'status'  => 'new',
-    ] + $order;
+    $order = ['id' => '', 'created' => time(), 'status' => 'new'] + $order;
 
+    // Номер выбираем под блокировкой и проверяем, что такого ещё нет: при совпадении
+    // админка удалила бы оба заказа с одним номером.
+    $ok = orders_update(function (array $orders) use (&$order) {
+        $used = array_flip(array_column($orders, 'id'));
+        do $order['id'] = date('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
+        while (isset($used[$order['id']]));
+        array_unshift($orders, $order);
+        return array_slice($orders, 0, 2000);
+    });
+    return $ok ? $order['id'] : null;
+}
+
+// Меняет список заказов под блокировкой файла: так пишут и форма заказа, и бот, и админка,
+// поэтому заказ, пришедший в ту же секунду, когда менеджер меняет статус, не пропадёт.
+// Файл переписывается на месте (а не подменой), чтобы блокировка работала у всех.
+// Если данные не удалось закодировать, файл не трогаем — раньше он мог стать пустым.
+function orders_update(callable $fn): bool
+{
     $file = __DIR__ . '/../data/orders.json';
     @mkdir(dirname($file), 0775, true);
-    $fh = fopen($file, 'c+');
-    if (!$fh) return null;
+    $fh = @fopen($file, 'c+');
+    if (!$fh) return false;
     flock($fh, LOCK_EX);
-    $data = json_decode((string)stream_get_contents($fh), true) ?: ['orders' => []];
-    array_unshift($data['orders'], $order);
-    $data['orders'] = array_slice($data['orders'], 0, 2000);
-    $data['updated'] = date('Y-m-d H:i');
-    ftruncate($fh, 0);
-    rewind($fh);
-    fwrite($fh, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    $data = json_decode((string)stream_get_contents($fh), true);
+    $orders = is_array($data['orders'] ?? null) ? $data['orders'] : [];
+    $json = json_encode(['orders' => array_values($fn($orders)), 'updated' => date('Y-m-d H:i')],
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE);
+    $ok = $json !== false;
+    if ($ok) {
+        ftruncate($fh, 0);
+        rewind($fh);
+        $ok = fwrite($fh, $json) === strlen($json);
+        fflush($fh);
+    }
     flock($fh, LOCK_UN);
     fclose($fh);
-    return $order['id'];
+    return $ok;
 }
 
 // Фото заказа — только наши загрузки (/uploads/designs/design-…jpg на нашем домене):

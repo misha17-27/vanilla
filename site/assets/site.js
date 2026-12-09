@@ -240,7 +240,23 @@ if (langBoxes.length) {
     if (!selDate || !window.vcRememberCake) return;
     window.vcRememberCake(selDate.getFullYear() + '-' + pad2(selDate.getMonth() + 1) + '-' + pad2(selDate.getDate()));
   }
+  // Капча Cloudflare: грузим её скрипт при первом открытии окна, а не со страницей —
+  // страница товара открывается быстрее. Поле cf-turnstile-response появится в #ts-box.
+  var tsBox = document.getElementById('ts-box'), tsAsked = false, tsWidget = null;
+  function loadTurnstile() {
+    if (!tsBox || tsAsked) return;
+    tsAsked = true;
+    window.vcTsReady = function () {
+      try { tsWidget = window.turnstile.render(tsBox, { sitekey: tsBox.getAttribute('data-sitekey'), size: 'flexible' }); } catch (e) { /* без капчи заказ всё равно уйдёт в WhatsApp */ }
+    };
+    if (window.turnstile) { window.vcTsReady(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=vcTsReady';
+    s.async = true;
+    document.head.appendChild(s);
+  }
   function openModal() {
+    loadTurnstile();
     if (modalForm && modalDone) { modalForm.hidden = false; modalDone.hidden = true; }
     modal.hidden = false;
     document.documentElement.classList.add('no-scroll');
@@ -314,6 +330,8 @@ if (langBoxes.length) {
         keepalive: true
       });
     } catch (e) { /* заказ всё равно уходит в WhatsApp */ }
+    // токен капчи одноразовый: для следующего заказа с этой же страницы — новый
+    if (tsWidget !== null && window.turnstile) { try { window.turnstile.reset(tsWidget); } catch (e) { /* ничего */ } }
   }
   modalSend.addEventListener('click', function (e) {
     if (!validate()) { e.preventDefault(); return; }
@@ -332,8 +350,26 @@ if (langBoxes.length) {
   var mapModal = document.getElementById('map-modal');
   var mapBtn = document.getElementById('map-btn');
   var mapObj = null, mapMarker = null, mapPoint = null, geoTimer = null;
+  // Leaflet (карта) — только когда клиент открыл выбор точки
+  var leafletWait = false;
+  function withLeaflet(fn) {
+    if (window.L) { fn(); return; }
+    if (leafletWait) return;
+    leafletWait = true;
+    var left = 2;                                   // ждём и стили, и скрипт
+    function done() { if (--left === 0) { leafletWait = false; if (window.L) fn(); } }
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/assets/vendor/leaflet/leaflet.css';
+    css.onload = css.onerror = done;
+    document.head.appendChild(css);
+    var js = document.createElement('script');
+    js.src = '/assets/vendor/leaflet/leaflet.js';
+    js.onload = js.onerror = done;
+    document.head.appendChild(js);
+  }
   function openMap() {
-    if (!window.L) return;
+    if (!window.L) { withLeaflet(openMap); return; }
     mapModal.hidden = false;
     var start = pickedPoint || { lat: 40.4093, lng: 49.8671 }; // Баку
     if (!mapObj) {
@@ -536,12 +572,20 @@ if (langBoxes.length) {
   var slides = [].slice.call(track.children);
   var dots = [].slice.call(document.querySelectorAll('#hero-dots button'));
   var i = 0, timer = null;
+  // фото слайда подставляем, когда он показывается (и заранее — для следующего)
+  function load(k) {
+    var img = slides[(k + slides.length) % slides.length].querySelector('img[data-src]');
+    if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+  }
   function go(n) {
     i = (n + slides.length) % slides.length;
+    load(i); load(i + 1);
     slides.forEach(function (s, k) { s.classList.toggle('on', k === i); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
   }
-  function start() { stop(); timer = setInterval(function () { go(i + 1); }, 5500); }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var engaged = false;   // автопрокрутка — только после первого действия посетителя
+  function start() { stop(); if (engaged && !reduced) timer = setInterval(function () { go(i + 1); }, 5500); }
   function stop() { if (timer) clearInterval(timer); timer = null; }
   dots.forEach(function (d, k) {
     d.addEventListener('click', function () { go(k); start(); });
@@ -575,7 +619,17 @@ if (langBoxes.length) {
     start();
   }, { passive: true });
 
-  start();
+  // Пока посетитель ничего не сделал, слайды стоят: первый экран не перерисовывается
+  // (Google считает LCP по самому крупному показанному элементу). После первого действия —
+  // листаются сами, а фото второго слайда подгружается заранее.
+  function engage() {
+    if (engaged) return;
+    engaged = true;
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.removeEventListener(ev, engage); });
+    load(i + 1);
+    start();
+  }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, engage, { passive: true }); });
 })();
 // Reveal on scroll (content stays visible when IO is unavailable)
 if ('IntersectionObserver' in window) {

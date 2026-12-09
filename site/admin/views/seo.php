@@ -20,10 +20,11 @@ foreach ($products as $p) if (trim($p['seo_desc'] ?? '') === '') $noDesc++;
         <b><?= e($label) ?></b>
         <span><a href="/admin/pages?edit=<?= e($pageKey) ?>">тексты страницы</a> · <a href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($url) ?> ↗</a></span>
       </div>
-      <label for="t_<?= $key ?>">Заголовок (title)</label>
+      <label for="t_<?= $key ?>">Заголовок (title) — AZ</label>
       <input type="text" id="t_<?= $key ?>" name="seo[<?= $key ?>][title]" value="<?= e($seoData[$key]['title'] ?? '') ?>" maxlength="120">
-      <label for="d_<?= $key ?>">Описание (description)</label>
+      <label for="d_<?= $key ?>">Описание (description) — AZ</label>
       <textarea id="d_<?= $key ?>" name="seo[<?= $key ?>][desc]" rows="2" maxlength="320"><?= e($seoData[$key]['desc'] ?? '') ?></textarea>
+      <?php seo_lang_fields('seo[' . $key . '][%s]', (array)($seoData[$key] ?? [])); ?>
     </div>
     <?php endforeach; ?>
     <div class="form-foot"><button>Сохранить</button></div>

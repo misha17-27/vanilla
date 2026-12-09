@@ -106,12 +106,13 @@ foreach ($page['groups'] as $keys) foreach ($keys as $k) if (isset($own[$k])) $e
 
     <?php if (!empty($page['seo'])): ?>
     <div class="seo-block">
-      <div class="seo-head"><b>SEO</b><span class="muted">одно на все языки — как было на vanilla.az</span></div>
-      <label for="s-t">Заголовок (title)</label>
+      <div class="seo-head"><b>SEO</b><span class="muted">по языкам: поле ниже — азербайджанское, RU и EN — в «Русский и английский»</span></div>
+      <label for="s-t">Заголовок (title) — AZ</label>
       <input type="text" id="s-t" name="seo_title" maxlength="120" value="<?= e($seoData[$page['seo']]['title'] ?? '') ?>">
       <label for="s-d">Описание (description)</label>
       <textarea id="s-d" name="seo_desc" rows="2" maxlength="320"><?= e($seoData[$page['seo']]['desc'] ?? '') ?></textarea>
       <p class="hint">Если оставить пусто, подставится заголовок из переводов.</p>
+      <?php seo_lang_fields('seo_%s', (array)($seoData[$page['seo']] ?? [])); ?>
     </div>
     <?php endif; ?>
 

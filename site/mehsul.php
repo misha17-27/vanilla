@@ -11,29 +11,26 @@ if (!$prod) {
     $page_robots = 'noindex, follow';
     require __DIR__ . '/includes/header.php';
     echo '<section class="page-hero"><div class="container"><h1>404</h1><p class="lead">' . e($t['nf_text']) . '</p>'
-       . '<p style="margin-top:24px"><a class="btn btn-primary" href="<?= e(u('/bolme/bento-tort/')) ?>">' . e($t['nav_bento']) . '</a></p></div></section>';
+       . '<p style="margin-top:24px"><a class="btn btn-primary" href="' . e(u('/bolme/bento-tort/')) . '">' . e($t['nav_bento']) . '</a></p></div></section>';
     require __DIR__ . '/includes/footer.php';
     exit;
 }
 
 $name = product_name($prod);
-// SEO — как на vanilla.az; для новых дизайнов генерируем в том же стиле
-$page_title = trim($prod['seo_title'] ?? '') !== '' ? $prod['seo_title'] : $prod['title'] . ' - Vanilla.az';
-$page_meta  = trim($prod['seo_desc'] ?? '') !== '' ? $prod['seo_desc'] : $t['home_meta'];
 $og_image   = str_starts_with($prod['img'], 'http') ? $prod['img'] : CANON_HOST . $prod['img'];
 $og_type    = 'product';
 
 // категория для крошек и раздела «похожие»
 $catMap = [
-    'bento' => ['/bolme/bento-tort/', $t['nav_bento'], 'bento'],
-    'ctg'   => ['/bolme/cake-to-go/', $t['nav_ctg'],   'ctg'],
+    'bento' => [u('/bolme/bento-tort/'), $t['nav_bento'], 'bento'],
+    'ctg'   => [u('/bolme/cake-to-go/'), $t['nav_ctg'],   'ctg'],
 ];
 // у категории со своей страницей — свои крошки и свой пункт меню
 $prodCat = categories()[$prod['type']] ?? null;
 if ($prodCat && ($prodCat['page'] ?? '') === 'own') {
     $catMap[$prod['type']] = [cat_url($prodCat), cat_name($prod['type']), 'cat-' . $prod['type']];
 } elseif (!isset($catMap[$prod['type']])) {
-    $catMap[$prod['type']] = ['/bolme/bento-tort/', cat_name($prod['type']), 'bento'];
+    $catMap[$prod['type']] = [u('/bolme/bento-tort/'), cat_name($prod['type']), 'bento'];
 }
 [$catUrl, $catLabel, $navSlug] = $catMap[$prod['type']];
 $page = $navSlug;
@@ -41,6 +38,19 @@ $page = $navSlug;
 // размеры и цены: по формату товара, если он задан, иначе по категории;
 // у своих категорий без своего набора — бенто-размеры
 $sizeOpts = $t['sizes_opt_' . ($prod['kind'] ?? $prod['type'])] ?? $t['sizes_opt_bento'];
+
+// SEO на языке страницы: своё поле языка или общее, если оно на этом языке (seo_pick);
+// иначе собираем из названия торта, его описания и цены
+$minPrice = min(array_map(fn($o) => (float)$o[1], $sizeOpts));
+$genDesc  = trim((string)($prod['desc_' . $lang] ?? ($lang === 'ru' ? ($prod['desc'] ?? '') : ''))) ?: $name . '.';
+$genTail  = sprintf($t['seo_p_d'], '', rtrim(rtrim(number_format($minPrice, 2, '.', ''), '0'), '.'));
+if (SEO_LANG_TITLES) {
+    $page_title = seo_pick($prod, 'seo_title', seo_fit($t['seo_p_t'], $name));
+    $page_meta  = seo_pick($prod, 'seo_desc', seo_clip($genDesc, 158 - mb_strlen($genTail)) . $genTail);
+} else {   // как на живом сайте до включения заголовков по языкам (config.php)
+    $page_title = seo_pick($prod, 'seo_title', $prod['title'] . ' - Vanilla.az');
+    $page_meta  = seo_pick($prod, 'seo_desc', $t['home_meta']);
+}
 
 // Разметка товара: цена берётся из тех же размеров, что видит клиент
 $page_schema = 'ItemPage';
@@ -79,7 +89,8 @@ schema_add([
 
 // похожие: тот же тип, без текущего
 $related = array_values(array_filter(products_of($prod['type']), fn($p) => $p['slug'] !== $slug));
-shuffle($related);
+// порядок постоянный для каждого торта: одни и те же ссылки при каждом заходе поискового робота
+usort($related, fn($a, $b) => crc32($slug . $a['slug']) <=> crc32($slug . $b['slug']));
 $related = array_slice($related, 0, 4);
 
 require __DIR__ . '/includes/header.php';

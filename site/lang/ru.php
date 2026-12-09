@@ -6,7 +6,7 @@ return [
   'nav_bento' => 'Бенто-торты',
   'nav_ctg' => 'Cake to go',
   'nav_reviews' => 'Отзывы',
-  'rev_title' => 'Rəylər - Vanilla.az',
+  'rev_title' => 'Отзывы о тортах Vanilla Cake — Баку',
   'rev_meta' => 'Отзывы клиентов Vanilla Cake: реальные истории и фото тортов, которые нам присылают из Баку.',
   'rev_h' => 'Отзывы',
   'rev_d' => 'То, что нам пишут после праздника. Все отзывы — из Instagram-сторис наших клиентов, без правок.',
@@ -346,7 +346,10 @@ return [
 
   // Contact page
   'contact_title' => 'Контакты — Vanilla Cake, Баку',
-  'contact_meta' => 'Свяжитесь с Vanilla Cake: WhatsApp +994 55 215 63 43, Instagram @vanilla_cake_az. Заказы принимаются ежедневно 09:00–21:00.',
+  'contact_meta' => 'Контакты Vanilla Cake в Баку: WhatsApp +994 55 215 63 43, Instagram @vanilla_cake_az. Работаем по предзаказу: Пн–Пт 11:00–20:00, Сб 11:00–14:00.',
+  'seo_p_t' => ['%s — заказ в Баку | Vanilla Cake', '%s в Баку | Vanilla Cake', '%s | Vanilla Cake'],
+  'seo_c_t' => ['%s — заказ в Баку | Vanilla Cake', '%s в Баку | Vanilla Cake', '%s | Vanilla Cake'],
+  'seo_p_d' => '%s Цена от %s ₼, заказ в Баку по предзаказу.',
   'contact_h' => 'Контакты',
   'contact_d' => 'Быстрее всего заказ оформляется в WhatsApp — обычно отвечаем в течение нескольких минут.',
   'contact_phone' => 'Телефон',

@@ -129,6 +129,7 @@ $graph  = [
         '@id'        => $siteId,
         'url'        => CANON_HOST . '/',
         'name'       => 'Vanilla Cake',
+        'alternateName' => 'Vanilla.az',
         'publisher'  => ['@id' => $orgId],
         'inLanguage' => $lang,
     ],

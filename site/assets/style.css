@@ -141,7 +141,8 @@ html.anim .reveal.in{opacity:1;transform:none}
 .hero-nav.next{right:22px}
 .hero-nav svg{width:20px;height:20px}
 .hero-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:8px;z-index:6}
-.hero-dots button{width:9px;height:9px;border-radius:99px;border:none;background:rgba(22,82,127,.22);cursor:pointer;transition:.3s;padding:0}
+.hero-dots button{position:relative;width:9px;height:9px;border-radius:99px;border:none;background:rgba(22,82,127,.22);cursor:pointer;transition:.3s;padding:0}
+.hero-dots button::after{content:"";position:absolute;inset:-12px -6px}   /* место для пальца больше самой точки */
 .hero-dots button.on{background:var(--pink);width:26px}
 .hero .lead{margin:24px 0 36px;font-size:16.5px;max-width:500px}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}

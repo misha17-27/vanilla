@@ -21,8 +21,13 @@ $items = products_of($cat['key']);
 $name  = cat_name($cat['key']);
 $desc  = trim((string)($cat['desc_' . $lang] ?? $cat['desc'] ?? ''));
 
-$page_title = seo_title('cat_' . $cat['key'], $name . ' - Vanilla.az');
-$page_meta  = seo_desc('cat_' . $cat['key'], $desc !== '' ? $desc : $t['home_meta']);
+if (SEO_LANG_TITLES) {
+    $page_title = seo_title('cat_' . $cat['key'], seo_fit($t['seo_c_t'], $name));
+    $page_meta  = seo_desc('cat_' . $cat['key'], seo_clip($desc !== '' ? $desc : $t['home_meta']));
+} else {   // как на живом сайте до включения заголовков по языкам (config.php)
+    $page_title = seo_title('cat_' . $cat['key'], $name . ' - Vanilla.az');
+    $page_meta  = seo_desc('cat_' . $cat['key'], $desc !== '' ? $desc : $t['home_meta']);
+}
 if ($items) $og_image = CANON_HOST . asset($items[0]['img']);
 
 $page_schema = 'CollectionPage';

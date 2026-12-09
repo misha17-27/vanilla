@@ -73,6 +73,54 @@ function seo_keys(): array
     return $out;
 }
 
+// Запись SEO одной страницы: общее поле (азербайджанский, как на старом сайте) и поля
+// RU/EN. $get('title'), $get('desc_ru')… — значение из формы.
+function seo_row(callable $get): array
+{
+    $row = [];
+    foreach (['title' => 120, 'desc' => 320] as $f => $max) {
+        foreach (['', '_ru', '_en'] as $sfx) {
+            $v = mb_substr(trim((string)$get($f . $sfx)), 0, $max);
+            if ($sfx === '' || $v !== '') $row[$f . $sfx] = $v;
+        }
+    }
+    $row['edited'] = true;   // деплой такие ключи не перезаписывает
+    return $row;
+}
+
+// Поля RU и EN под общим (AZ) полем. $name — шаблон имени поля с %s вместо title_ru…
+function seo_lang_fields(string $name, array $row, string $prefix = ''): void
+{
+    $open = false;
+    foreach (['title_ru', 'desc_ru', 'title_en', 'desc_en'] as $f) if (trim((string)($row[$prefix . $f] ?? '')) !== '') $open = true;
+    echo '<details class="seo-langs"' . ($open ? ' open' : '') . '><summary>Русский и английский</summary>';
+    foreach (['ru' => 'RU', 'en' => 'EN'] as $l => $L) {
+        echo '<label>Заголовок — ' . $L . '</label><input type="text" maxlength="120" name="' . e(sprintf($name, 'title_' . $l)) . '" value="' . e((string)($row[$prefix . 'title_' . $l] ?? '')) . '">';
+        echo '<label>Описание — ' . $L . '</label><textarea rows="2" maxlength="320" name="' . e(sprintf($name, 'desc_' . $l)) . '">' . e((string)($row[$prefix . 'desc_' . $l] ?? '')) . '</textarea>';
+    }
+    echo '<p class="hint">' . (SEO_LANG_TITLES
+        ? 'Пусто — сайт сам соберёт заголовок и описание на этом языке (из переводов или из названия и описания торта). Поле выше — азербайджанское: оно показывается на азербайджанской версии.'
+        : 'Пусто — на русской и английской версиях показывается поле выше, как сейчас. Заполняйте, только если нужен отдельный текст для этого языка: он сразу появится на сайте.') . '</p></details>';
+}
+
+// Запись JSON-файла данных: целиком или никак. Сначала во временный файл, потом подмена —
+// при сбое старые данные остаются. Битые символы (не UTF-8) заменяются, а не обнуляют файл:
+// раньше json_encode() возвращал false, и file_put_contents записывал пустой файл.
+function json_write(string $file, $data, int $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT): bool
+{
+    $json = json_encode($data, $flags | JSON_INVALID_UTF8_SUBSTITUTE);
+    if ($json === false) { $GLOBALS['SAVE_FAILED'] = true; return false; }   // например, INF в числе
+    $tmp = $file . '.tmp-' . bin2hex(random_bytes(4));
+    $ok = @file_put_contents($tmp, $json, LOCK_EX) === strlen($json);
+    if ($ok && !@rename($tmp, $file)) {
+        // подменить не вышло (файл открыт другим процессом, права) — пишем на месте
+        $ok = @file_put_contents($file, $json, LOCK_EX) === strlen($json);
+    }
+    @unlink($tmp);
+    if (!$ok) $GLOBALS['SAVE_FAILED'] = true;   // flash() покажет ошибку вместо «Сохранено»
+    return $ok;
+}
+
 function load_seo(): array
 {
     return json_decode((string)@file_get_contents(SEO_FILE), true) ?: [];
@@ -80,7 +128,7 @@ function load_seo(): array
 
 function save_seo(array $seo): void
 {
-    file_put_contents(SEO_FILE, json_encode($seo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    json_write(SEO_FILE, $seo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 }
 
 function load_texts(): array
@@ -110,7 +158,8 @@ function field_value(string $raw, string $kind)
             if (trim($line) === '') continue;
             $parts = array_map('trim', explode('|', $line, 2));
             if ($parts[0] === '') continue;
-            $out[] = [$parts[0], (float)str_replace(',', '.', $parts[1] ?? '0')];
+            $n = (float)str_replace(',', '.', $parts[1] ?? '0');
+            $out[] = [$parts[0], is_finite($n) ? $n : 0];
         }
         return $out;
     }
@@ -138,10 +187,10 @@ function admin_logged(): bool { return !empty($_SESSION['admin']); }
 // ---------- пользователи панели ----------
 function save_schedule(array $sch): void
 {
-    file_put_contents(SCHEDULE_FILE, json_encode(
+    json_write(SCHEDULE_FILE,
         ['weekly' => array_values($sch['weekly']), 'closed' => array_values($sch['closed'])],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-    ));
+    );
 }
 
 function load_users(): array
@@ -165,10 +214,10 @@ function load_users(): array
 
 function save_users(array $users): bool
 {
-    $ok = @file_put_contents(USERS_FILE, json_encode(
+    $ok = json_write(USERS_FILE,
         ['users' => array_values($users)],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-    ));
+    );
     return $ok !== false;
 }
 
@@ -191,7 +240,15 @@ function admins_left(array $users, string $exceptEmail = ''): int
     return count(array_filter($users, fn($u) => ($u['role'] ?? '') === 'admin' && !empty($u['active']) && mb_strtolower($u['email']) !== $exceptEmail));
 }
 function csrf_ok(): bool { return isset($_POST['csrf']) && is_string($_POST['csrf']) && hash_equals($_SESSION['csrf'], $_POST['csrf']); }
-function flash(string $msg, string $kind = 'ok'): void { $_SESSION['flash'] = ['message' => $msg, 'kind' => $kind]; }
+function flash(string $msg, string $kind = 'ok'): void
+{
+    // если запись файла данных не удалась, сообщение об успехе было бы неправдой
+    if ($kind === 'ok' && !empty($GLOBALS['SAVE_FAILED'])) {
+        $msg = 'Не удалось записать изменения на сервер (нет места или доступа к папке data). Попробуйте ещё раз или напишите разработчику.';
+        $kind = 'bad';
+    }
+    $_SESSION['flash'] = ['message' => $msg, 'kind' => $kind];
+}
 function take_flash(): ?array { $f = $_SESSION['flash'] ?? null; unset($_SESSION['flash']); return $f; }
 function go(string $path): never { header('Location: ' . $path); exit; }
 
@@ -214,7 +271,7 @@ function save_catalog(array $catalog): void {
     $old = glob(BACKUP_DIR . '/catalog-*.json') ?: [];
     if (count($old) > 20) { sort($old); foreach (array_slice($old, 0, count($old) - 20) as $f) @unlink($f); }
     $catalog['updated'] = date('Y-m-d');
-    file_put_contents(CATALOG_FILE, json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+    json_write(CATALOG_FILE, $catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 }
 
 function make_slug(string $title, array $products): string {
@@ -257,21 +314,19 @@ function load_orders(): array
     return is_array($d['orders'] ?? null) ? $d['orders'] : [];
 }
 
-function save_orders(array $orders): void
+// Изменение заказов из админки: под блокировкой, вместе с формой заказа и ботом (includes/orders.php)
+function update_orders(callable $fn): void
 {
-    @mkdir(dirname(ORDERS_FILE), 0775, true);
-    file_put_contents(ORDERS_FILE, json_encode(
-        ['orders' => array_values($orders), 'updated' => date('Y-m-d H:i')],
-        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-    ));
+    require_once __DIR__ . '/../includes/orders.php';
+    if (!orders_update($fn)) $GLOBALS['SAVE_FAILED'] = true;
 }
 
 function save_categories(array $cats): void
 {
-    file_put_contents(CATEGORIES_FILE, json_encode(
+    json_write(CATEGORIES_FILE,
         ['categories' => array_values($cats)],
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-    ));
+    );
 }
 
 // Клиенты собираются из заказов: один телефон — один клиент
@@ -492,7 +547,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($products as &$p) {
                 if ($p['slug'] === $slug) {
                     $p['title'] = $title; $p['type'] = $type; $p['price'] = $price;
-                    $p['seo_title'] = $seoT !== '' ? $seoT : $title . ' - Vanilla.az';
+                    $p['seo_title'] = $seoT;
                     $p['seo_desc']  = $seoD;
                     foreach ($descs as $k => $v) {
                         if ($v !== '') $p[$k] = $v; else unset($p[$k]);
@@ -506,10 +561,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 array_unshift($products, [
                     'slug' => $slug, 'title' => $title, 'img' => $photo, 'price' => $price, 'type' => $type,
                     'created' => time(),
-                    'seo_title' => $seoT !== '' ? $seoT : $title . ' - Vanilla.az', 'seo_desc' => $seoD,
+                    'seo_title' => $seoT, 'seo_desc' => $seoD,
                 ] + array_filter($descs, fn($v) => $v !== ''));
             }
             foreach ($products as &$pp) if ($pp['slug'] === $slug) {
+                // заголовок и описание на русском и английском: пустое поле — убираем
+                foreach (['title_ru' => 120, 'desc_ru' => 320, 'title_en' => 120, 'desc_en' => 320] as $f => $max) {
+                    $v = mb_substr(trim((string)($_POST['seo_' . $f] ?? '')), 0, $max);
+                    if ($v !== '') $pp['seo_' . $f] = $v; else unset($pp['seo_' . $f]);
+                }
                 $pp['edited']  = true;
                 $pp['updated'] = time();   // отсюда берётся lastmod в карте сайта
             }
@@ -571,10 +631,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // пустой секрет = не меняем; чтобы выключить капчу, чистим оба поля
             if ($secret === '' && $site !== '') $secret = $cur['turnstile_secret'];
             if ($site === '') $secret = '';
-            file_put_contents(SECURITY_FILE, json_encode(
+            json_write(SECURITY_FILE,
                 ['turnstile_site' => $site, 'turnstile_secret' => $secret],
                 JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-            ));
+            );
             flash($site !== '' ? 'Капча включена.' : 'Капча выключена.');
             go('/admin/security');
         }
@@ -583,7 +643,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // поля, которых нет в форме (открыта до обновления сайта), остаются как были
             $data = json_decode((string)@file_get_contents(SETTINGS_FILE), true) ?: [];
             foreach (SETTING_KEYS as $k) if (array_key_exists($k, $_POST)) $data[$k] = trim((string)$_POST[$k]);
-            file_put_contents(SETTINGS_FILE, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            json_write(SETTINGS_FILE, $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
             flash('Настройки сохранены.');
             go('/admin/settings');
         }
@@ -614,11 +674,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $in  = (array)($_POST['seo'] ?? []);
             $out = [];
             foreach (seo_keys() as $k) {
-                $out[$k] = [
-                    'title' => trim((string)($in[$k]['title'] ?? '')),
-                    'desc'  => trim((string)($in[$k]['desc'] ?? '')),
-                    'edited' => true,   // деплой такие ключи не перезаписывает
-                ];
+                $row = (array)($in[$k] ?? []);
+                $out[$k] = seo_row(fn($f) => $row[$f] ?? '');
             }
             save_seo($out);
             flash('SEO-данные сохранены.');
@@ -635,11 +692,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($action === 'order_status') {
             $id  = (string)($_POST['id'] ?? '');
             $st  = (string)($_POST['status'] ?? '');
-            $ord = load_orders();
             if (isset(ORDER_STATUSES[$st])) {
-                foreach ($ord as &$o) if ($o['id'] === $id) { $o['status'] = $st; break; }
-                unset($o);
-                save_orders($ord);
+                update_orders(function (array $ord) use ($id, $st) {
+                    foreach ($ord as &$o) if ($o['id'] === $id) { $o['status'] = $st; break; }
+                    unset($o);
+                    return $ord;
+                });
                 flash('Статус заказа обновлён.');
             }
             go('/admin/orders' . (($_POST['back'] ?? '') === 'card' ? '?id=' . urlencode($id) : ''));
@@ -648,17 +706,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($action === 'order_note') {
             $id  = (string)($_POST['id'] ?? '');
             $nt  = mb_substr(trim((string)($_POST['note'] ?? '')), 0, 500);
-            $ord = load_orders();
-            foreach ($ord as &$o) if ($o['id'] === $id) { $o['note'] = $nt; break; }
-            unset($o);
-            save_orders($ord);
+            update_orders(function (array $ord) use ($id, $nt) {
+                foreach ($ord as &$o) if ($o['id'] === $id) { $o['note'] = $nt; break; }
+                unset($o);
+                return $ord;
+            });
             flash('Комментарий сохранён.');
             go('/admin/orders?id=' . urlencode($id));
         }
 
         if ($action === 'order_delete') {
             $id = (string)($_POST['id'] ?? '');
-            save_orders(array_filter(load_orders(), fn($o) => $o['id'] !== $id));
+            update_orders(fn(array $ord) => array_filter($ord, fn($o) => $o['id'] !== $id));
             flash('Заказ удалён.');
             go('/admin/orders');
         }
@@ -669,14 +728,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!isset($PAGEMAP[$pk]) || !in_array($l, ['ru', 'az', 'en'], true)) go('/admin/pages');
             $page = $PAGEMAP[$pk];
 
-            // SEO — одно на все языки, как было на vanilla.az
+            // SEO по языкам: общее поле — азербайджанское (как было на vanilla.az), плюс RU и EN
             if (!empty($page['seo'])) {
                 $seo = load_seo();
-                $seo[$page['seo']] = [
-                    'title' => mb_substr(trim((string)($_POST['seo_title'] ?? '')), 0, 120),
-                    'desc'  => mb_substr(trim((string)($_POST['seo_desc'] ?? '')), 0, 320),
-                    'edited' => true,   // деплой такие ключи не перезаписывает
-                ];
+                $seo[$page['seo']] = seo_row(fn($f) => $_POST['seo_' . $f] ?? '');
                 save_seo($seo);
             }
 
@@ -694,7 +749,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
             if ($cur) $texts[$l] = $cur; else unset($texts[$l]);
-            file_put_contents(TEXTS_FILE_ADM, json_encode($texts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            json_write(TEXTS_FILE_ADM, $texts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
             flash('Страница сохранена.');
             go('/admin/pages?edit=' . urlencode($pk) . '&l=' . $l);
         }
@@ -706,7 +761,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $texts = load_texts();
                 foreach ($PAGEMAP[$pk]['groups'] as $keys) foreach ($keys as $k) unset($texts[$l][$k]);
                 if (empty($texts[$l])) unset($texts[$l]);
-                file_put_contents(TEXTS_FILE_ADM, json_encode($texts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+                json_write(TEXTS_FILE_ADM, $texts, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
                 flash('Тексты страницы возвращены к исходным.');
             }
             go('/admin/pages?edit=' . urlencode($pk) . '&l=' . $l);
@@ -724,7 +779,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             unset($it);
             $rev['updated'] = date('Y-m-d');
-            file_put_contents(REVIEWS_FILE_ADM, json_encode($rev, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+            json_write(REVIEWS_FILE_ADM, $rev, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
             flash('Отзывы сохранены.');
             go('/admin/reviews');
         }
@@ -869,11 +924,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // SEO страницы категории
             $seoKey = cat_seo_key($key, $cats[$key]);
             $seo    = load_seo();
-            $seo[$seoKey] = [
-                'title' => mb_substr(trim((string)($_POST['seo_title'] ?? '')), 0, 120),
-                'desc'  => mb_substr(trim((string)($_POST['seo_desc'] ?? '')), 0, 320),
-                'edited' => true,   // деплой такие ключи не перезаписывает
-            ];
+            $seo[$seoKey] = seo_row(fn($f) => $_POST['seo_' . $f] ?? '');
             save_seo($seo);
             if (empty($cats[$key]['builtin'])) {
                 $cats[$key]['page'] = $page;
@@ -945,7 +996,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($pass !== '') $users[$email]['pass'] = password_hash($pass, PASSWORD_DEFAULT);
                 $saved++;
             }
-            save_users($users);
+            if (!save_users($users)) $warn = '';   // ошибку записи покажет flash()
             flash($warn ?: 'Изменения сохранены.', $warn ? 'bad' : 'ok');
             go('/admin/users');
         }

@@ -14,15 +14,15 @@ $ctg    = products_of('ctg');
 <!-- Hero slider: по слайду на категорию -->
 <?php
 $heroSlides = [
-    ['eye' => $t['hero_eyebrow'], 'title' => $t['hero_h'],  'lead' => $t['hero_lead'], 'url' => '/bolme/bento-tort/',        'btn' => $t['hero_cta2'],     'img' => '/assets/img/hero-bento.jpg', 'h1' => true],
-    ['eye' => $t['bantik_h'],     'title' => $t['hs2_t'],   'lead' => $t['hs2_d'],     'url' => cat_url(categories()['bantik']), 'btn' => $t['btn_all_bento'], 'img' => '/assets/img/bantik-blush.jpg'],
-    ['eye' => $t['sets_h'],       'title' => $t['hs3_t'],   'lead' => $t['hs3_d'],     'url' => cat_url(categories()['set']),   'btn' => $t['btn_all_bento'], 'img' => '/assets/img/set-white.jpg'],
-    ['eye' => $t['sec_ctg_t'],    'title' => $t['hs4_t'],   'lead' => $t['hs4_d'],     'url' => '/bolme/cake-to-go/',        'btn' => $t['btn_all_ctg'],   'img' => '/assets/img/ctg-minimal.jpg'],
+    ['eye' => $t['hero_eyebrow'], 'title' => $t['hero_h'],  'lead' => $t['hero_lead'], 'url' => u('/bolme/bento-tort/'),     'btn' => $t['hero_cta2'],     'img' => '/assets/img/hero-bento.jpg', 'h1' => true],
+    ['eye' => $t['bantik_h'],     'title' => $t['hs2_t'],   'lead' => $t['hs2_d'],     'url' => cat_link('bantik'), 'btn' => $t['btn_all_bento'], 'img' => '/assets/img/bantik-blush.jpg'],
+    ['eye' => $t['sets_h'],       'title' => $t['hs3_t'],   'lead' => $t['hs3_d'],     'url' => cat_link('set'),   'btn' => $t['btn_all_bento'], 'img' => '/assets/img/set-white.jpg'],
+    ['eye' => $t['sec_ctg_t'],    'title' => $t['hs4_t'],   'lead' => $t['hs4_d'],     'url' => u('/bolme/cake-to-go/'),     'btn' => $t['btn_all_ctg'],   'img' => '/assets/img/ctg-minimal.jpg'],
 ];
 // «Бенто-торты с фото» — вторым слайдом, сразу после главного (если раздел есть)
-if ($fotoCat = categories()['foto'] ?? null) {
+if (categories()['foto'] ?? null) {
     array_splice($heroSlides, 1, 0, [[
-        'eye' => cat_name('foto'), 'title' => $t['hs5_t'], 'lead' => $t['hs5_d'], 'url' => cat_url($fotoCat),
+        'eye' => cat_name('foto'), 'title' => $t['hs5_t'], 'lead' => $t['hs5_d'], 'url' => cat_link('foto'),
         'btn' => $t['hs5_btn'], 'img' => '/assets/img/products/bento-tort-foto-limited-edition.jpg',
     ]]);
 }
@@ -30,7 +30,7 @@ if ($fotoCat = categories()['foto'] ?? null) {
 // по 10 января). Главный слайд с h1 остаётся на месте, просто показывается после них.
 $nyCat = categories()['yeniil'] ?? null;
 if ($nyCat && ny_on('ny_slides')) {
-    $nyUrl = cat_url($nyCat);
+    $nyUrl = cat_link('yeniil');
     array_unshift($heroSlides,
         ['eye' => $t['ny_eye'], 'title' => $t['ny1_t'], 'lead' => $t['ny1_d'], 'url' => $nyUrl, 'btn' => $t['ny_btn'], 'img' => '/assets/img/products/bento-tort-yeni-il-happy-new-year-celeng.jpg'],
         ['eye' => $t['ny_eye'], 'title' => $t['ny2_t'], 'lead' => $t['ny2_d'], 'url' => $nyUrl, 'btn' => $t['ny_btn'], 'img' => '/assets/img/products/cake-to-go-new-year.jpg'],
@@ -67,7 +67,8 @@ if ($nyCat && ny_on('ny_slides')) {
           <div class="hero-deco d1"></div>
           <div class="hero-deco d2"></div>
           <div class="hero-ph">
-            <img src="<?= e($s['img']) ?>" alt="<?= e($s['eye']) ?>" width="800" height="800" <?= $si === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+            <?php // фото остальных слайдов подставит site.js, когда до них дойдёт очередь ?>
+            <img <?= $si === 0 ? 'src' : 'data-src' ?>="<?= e($s['img']) ?>" alt="<?= e(strip_tags($s['title'])) ?>" width="800" height="800" <?= $si === 0 ? 'fetchpriority="high"' : 'decoding="async"' ?>>
           </div>
           <div class="hero-badge">
             <span class="dot">
@@ -150,35 +151,35 @@ if ($sec === 'occasions'): ?>
       <p><?= e($t['occ_d']) ?></p>
     </div>
     <div class="occasions reveal">
-      <a class="occ" href="<?= e(cat_url(categories()['bantik'])) ?>">
+      <a class="occ" href="<?= e(cat_link('bantik')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M10.5 11 4 7.5a1.8 1.8 0 0 0-2.6 1.9L3 15l7-2.5M13.5 11 20 7.5a1.8 1.8 0 0 1 2.6 1.9L21 15l-7-2.5M10 13.5 6.5 20M14 13.5 17.5 20"/></svg></span>
         <span><?= e($t['occ1']) ?></span>
       </a>
-      <a class="occ" href="<?= IG_URL ?>" target="_blank" rel="noopener">
+      <a class="occ" href="<?= e(cat_link('boyorgirl')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="10" r="3.5"/><path d="M8 13.5V20M5.5 17h5"/><circle cx="16.5" cy="9" r="3.5"/><path d="m19 6.5 3-3M22 7V3.5h-3.5"/></svg></span>
         <span><?= e($t['occ2']) ?></span>
       </a>
-      <a class="occ" href="<?= IG_URL ?>" target="_blank" rel="noopener">
+      <a class="occ" href="<?= e(cat_link('usaq')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10.5" r=".6" fill="currentColor"/><circle cx="15" cy="10.5" r=".6" fill="currentColor"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><path d="M12 3.5c1 .8 1.4 1.8 1 3"/></svg></span>
         <span><?= e($t['occ3']) ?></span>
       </a>
-      <a class="occ" href="<?= e(cat_url(categories()['8mart'])) ?>">
+      <a class="occ" href="<?= e(cat_link('8mart')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v9M12 21c0-3-2-5-5-5M12 21c0-3 2-5 5-5"/><circle cx="12" cy="7.5" r="2"/><circle cx="8.7" cy="5.8" r="2"/><circle cx="15.3" cy="5.8" r="2"/><circle cx="10" cy="9.4" r="2"/><circle cx="14" cy="9.4" r="2"/></svg></span>
         <span><?= e($t['occ4']) ?></span>
       </a>
-      <a class="occ" href="<?= IG_URL ?>" target="_blank" rel="noopener">
+      <a class="occ" href="<?= e(u('/blog/sevgililer-gunu-tortu/')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11Z"/></svg></span>
         <span><?= e($t['occ5']) ?></span>
       </a>
-      <a class="occ" href="<?= e(cat_url(categories()['yeniil'])) ?>">
+      <a class="occ" href="<?= e(cat_link('yeniil')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 3.5 4.5H13l3.5 4.5H14l3.5 4.5h-11L10 12H7.5L11 7.5H8.5L12 3ZM12 16.5V21"/></svg></span>
         <span><?= e($t['occ6']) ?></span>
       </a>
-      <a class="occ" href="<?= e(cat_url(categories()['set'])) ?>">
+      <a class="occ" href="<?= e(cat_link('set')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="16" height="6" rx="2"/><rect x="6" y="9" width="12" height="5" rx="2"/><rect x="8" y="4" width="8" height="5" rx="2"/></svg></span>
         <span><?= e($t['occ7']) ?></span>
       </a>
-      <a class="occ" href="<?= IG_URL ?>" target="_blank" rel="noopener">
+      <a class="occ" href="<?= e(u('/bolme/cake-to-go/')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11l-1.2 13h-8.6L6.5 8Z"/><path d="M5.5 8h13M9 4.5h6l1 3.5"/><path d="M9.5 12c.8 1 1.7 1.5 2.5 1.5s1.7-.5 2.5-1.5"/></svg></span>
         <span><?= e($t['occ8']) ?></span>
       </a>
@@ -217,7 +218,7 @@ if ($sec === 'occasions'): ?>
         <h2><?= e($t['bantik_h']) ?></h2>
         <p><?= e($t['bantik_d']) ?></p>
       </div>
-      <a class="btn btn-ghost" href="<?= e(cat_url(categories()['bantik'])) ?>"><?= e($t['btn_all_bento']) ?></a>
+      <a class="btn btn-ghost" href="<?= e(cat_link('bantik')) ?>"><?= e($t['btn_all_bento']) ?></a>
     </div>
     <div class="pgrid">
       <?php foreach (array_slice($bantik, 0, 8) as $p) product_card($p); ?>
@@ -235,7 +236,7 @@ if ($sec === 'occasions'): ?>
         <h2><?= e($t['sets_h']) ?></h2>
         <p><?= e($t['sets_d']) ?></p>
       </div>
-      <a class="btn btn-ghost" href="<?= e(cat_url(categories()['set'])) ?>"><?= e($t['btn_all_bento']) ?></a>
+      <a class="btn btn-ghost" href="<?= e(cat_link('set')) ?>"><?= e($t['btn_all_bento']) ?></a>
     </div>
     <div class="pgrid">
       <?php foreach (array_slice($sets, 0, 8) as $p) product_card($p); ?>

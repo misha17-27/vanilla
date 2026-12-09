@@ -21,7 +21,7 @@ $nav = [
 // «Отзывы», «О нас» и FAQ в верхнем меню не показываем — они в подвале
 // Новогоднее оформление (вкл/выкл в админке): гирлянда, снег, ссылка в верхней строке
 $NY_DECOR = ny_on('ny_decor');
-$nyLink = $NY_DECOR && isset(categories()['yeniil']) ? cat_url(categories()['yeniil']) : '';
+$nyLink = $NY_DECOR && isset(categories()['yeniil']) ? cat_link('yeniil') : '';
 $canonical = canonical_url();
 $og_image  = $og_image ?? (CANON_HOST . '/assets/og-cover.jpg');
 $og_type   = $og_type ?? 'website';

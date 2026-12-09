@@ -334,7 +334,10 @@ return [
   'fil_note_d' => 'Kəsik şəkilləri və yeniliklər — İnstagramımızın «Tərkib» aktualında.',
 
   'contact_title' => 'Əlaqə — Vanilla Cake, Bakı',
-  'contact_meta' => 'Vanilla Cake ilə əlaqə: WhatsApp +994 55 215 63 43, Instagram @vanilla_cake_az. Sifarişlər hər gün 09:00–21:00 qəbul olunur.',
+  'contact_meta' => 'Bakıda Vanilla Cake ilə əlaqə: WhatsApp +994 55 215 63 43, Instagram @vanilla_cake_az. Öncədən sifarişlə: B.e–Cü 11:00–20:00, Şənbə 11:00–14:00.',
+  'seo_p_t' => ['%s — Bakıda sifariş | Vanilla Cake', '%s Bakıda | Vanilla Cake', '%s | Vanilla Cake'],
+  'seo_c_t' => ['%s — Bakıda sifariş | Vanilla Cake', '%s Bakıda | Vanilla Cake', '%s | Vanilla Cake'],
+  'seo_p_d' => '%s Qiymət %s ₼-dən, Bakıda öncədən sifarişlə.',
   'contact_h' => 'Əlaqə',
   'contact_d' => 'Sifarişi ən sürətli WhatsApp-da rəsmiləşdirmək olur — adətən bir neçə dəqiqəyə cavab veririk.',
   'contact_phone' => 'Telefon',
@@ -352,7 +355,7 @@ return [
   'contact_note_d' => 'Yalnız öncədən sifarişlə işləyirik: hazır tort vitrinimiz yoxdur. Əvvəlcədən yazın — sifarişiniz üçün tarixi ayıraq.',
   // Блог
   'nav_blog' => 'Bloq',
-  'blog_title' => 'Vanilla Cake bloqu — Bakıda bento tortlar haqqında ideyalar və məsləhətlər',
+  'blog_title' => 'Bento tortlar haqqında bloq — ideyalar | Vanilla Cake',
   'blog_meta' => 'Bento tortu necə seçmək, tort üçün yazı ideyaları, fotolu və uşaq tortları — Bakıdakı Vanilla Cake qənnadıxanasından məsləhətlər.',
   'blog_h' => 'Bento tortlar haqqında bloq',
   'blog_lead' => 'Yazı və dizayn ideyaları, ölçü və içlik seçimi üzrə məsləhətlər — bəyənəcəyiniz tortu sifariş etmək üçün lazım olan hər şey.',
