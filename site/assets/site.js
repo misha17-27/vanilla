@@ -125,6 +125,230 @@ if (langBoxes.length) {
   });
 }
 
+// Поиск в шапке: окно с подсказками по мере ввода. Без JS та же форма просто
+// открывает страницу /axtaris/. Подсказки — /axtaris/?q=…&json=1 (search.php),
+// запрос уходит только когда человек начал печатать.
+(function () {
+  var box = document.getElementById('nav-srch');
+  if (!box || !window.fetch) return;
+  var sum = box.querySelector('summary');
+  var form = box.querySelector('form');
+  var input = form && form.querySelector('input[name="q"]');
+  var list = document.getElementById('nav-srch-list');
+  var status = box.querySelector('.nav-srch-status');
+  var all = box.querySelector('.nav-srch-all');
+  var panel = box.querySelector('.nav-srch-panel');
+  if (!sum || !input || !list || !status || !all || !panel) return;
+  var T = form.dataset;
+  // кэш без прототипа: запрос «constructor» или «toString» не должен найти метод объекта
+  var opts = [], active = -1, timer = 0, seq = 0, ctrl = null, cache = Object.create(null);
+
+  // поле — combobox, список — listbox (подсказки выбираются стрелками)
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-autocomplete', 'list');
+  input.setAttribute('aria-controls', list.id);
+  input.setAttribute('aria-expanded', 'false');
+
+  function setOpen(v) {
+    box.open = v;
+    document.documentElement.classList.toggle('srch-open', v);
+    if (v) {
+      input.focus();   // в том же нажатии — иначе на iPhone не появится клавиатура
+      fit();
+      if (input.value.trim()) run(true);
+    } else {
+      clearTimeout(timer);
+      highlight(-1);
+    }
+  }
+  // Окно не длиннее видимой части экрана (с открытой клавиатурой — над ней): шапка
+  // липкая, и то, что ниже края, иначе не прокрутить. Список внутри сжимается (style.css).
+  var fitting = 0;
+  function fit() {
+    fitting = 0;
+    if (!box.open) return;
+    var vv = window.visualViewport;
+    var bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    panel.style.maxHeight = Math.max(150, Math.floor(bottom - panel.getBoundingClientRect().top - 12)) + 'px';
+  }
+  function fitLater() {
+    if (box.open && !fitting) fitting = requestAnimationFrame(fit);
+  }
+  window.addEventListener('resize', fitLater);
+  window.addEventListener('scroll', fitLater, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitLater);
+    window.visualViewport.addEventListener('scroll', fitLater);
+  }
+  sum.addEventListener('click', function (e) {
+    e.preventDefault();
+    setOpen(!box.open);
+  });
+  document.addEventListener('click', function (e) {
+    if (box.open && !box.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && box.open) {
+      e.preventDefault();   // иначе браузер ещё и очистит поле type=search, а подсказки останутся
+      setOpen(false);
+      sum.focus();
+    }
+  });
+  // фокус ушёл клавишей Tab за пределы окна — закрываем (щелчок по пустому месту окна
+  // фокус никуда не переносит: relatedTarget пустой — окно остаётся)
+  box.addEventListener('focusout', function (e) {
+    if (box.open && e.relatedTarget && !box.contains(e.relatedTarget)) setOpen(false);
+  });
+
+  function fill(s, n) { return String(s || '').replace('{n}', n); }
+  // Google Analytics видит поиск по ?q= только на странице результатов; переход сразу
+  // на торт из подсказок отмечаем сами
+  function track() {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'search', { search_term: input.value.trim(), transport_type: 'beacon' });
+    }
+  }
+  // адреса из ответа — только свои, вида /…
+  function local(u) { return typeof u === 'string' && /^\/(?![\/\\])/.test(u) ? u : ''; }
+
+  function highlight(i) {
+    if (opts[active]) {
+      opts[active].classList.remove('on');
+      opts[active].setAttribute('aria-selected', 'false');
+    }
+    active = opts[i] ? i : -1;
+    if (active < 0) {
+      input.removeAttribute('aria-activedescendant');
+      return;
+    }
+    opts[active].classList.add('on');
+    opts[active].setAttribute('aria-selected', 'true');
+    input.setAttribute('aria-activedescendant', opts[active].id);
+    if (opts[active].scrollIntoView) opts[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function reset() {
+    list.textContent = '';
+    opts = [];
+    active = -1;
+    list.hidden = true;
+    all.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+
+  // Карточки собираем из элементов и textContent — данные в разметку не попадают
+  function render(data) {
+    reset();
+    (data && data.items || []).forEach(function (it) {
+      var url = local(it.url);
+      if (!url) return;
+      var a = document.createElement('a');
+      a.href = url;
+      a.id = 'nav-srch-o' + opts.length;
+      a.tabIndex = -1;
+      a.setAttribute('role', 'option');
+      a.setAttribute('aria-selected', 'false');
+      var src = local(it.img);
+      if (src) {
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.width = 48;
+        img.height = 48;
+        img.decoding = 'async';
+        a.appendChild(img);
+      }
+      var sp = document.createElement('span');
+      var b = document.createElement('b');
+      b.textContent = String(it.name || '');
+      var pr = document.createElement('i');
+      pr.textContent = String(it.price || '');
+      sp.appendChild(b);
+      sp.appendChild(pr);
+      a.appendChild(sp);
+      list.appendChild(a);
+      opts.push(a);
+    });
+    var total = data && +data.total || 0;
+    list.hidden = !opts.length;
+    input.setAttribute('aria-expanded', opts.length ? 'true' : 'false');
+    status.textContent = !total ? fill(T.none, 0) : data.partial ? (T.partial || '') : fill(T.found, total);
+    // ничего нет — та же ссылка ведёт на страницу результатов: там разделы, конструктор и WhatsApp
+    var more = data && local(data.url);
+    if (more) {
+      all.href = more;
+      all.textContent = (total ? fill(T.all, total) : (T.more || '')) + ' →';
+      all.hidden = false;
+    }
+  }
+
+  function run(now) {
+    clearTimeout(timer);
+    var q = input.value.replace(/\s+/g, ' ').trim();
+    if (q.length < 2 && !/^\d$/.test(q)) {   // одной буквы мало, одна цифра — можно
+      seq++;
+      if (ctrl) ctrl.abort();
+      reset();
+      status.textContent = '';
+      return;
+    }
+    if (cache[q]) {
+      seq++;
+      render(cache[q]);
+      return;
+    }
+    timer = setTimeout(function () {
+      var my = ++seq;
+      if (ctrl) ctrl.abort();
+      ctrl = window.AbortController ? new AbortController() : null;
+      if (!opts.length) status.textContent = T.loading || '';
+      fetch(form.action + '?q=' + encodeURIComponent(q) + '&json=1', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        cache[q] = data;
+        if (my === seq) render(data);
+      }).catch(function (err) {
+        if (my === seq && !(err && err.name === 'AbortError')) status.textContent = '';
+      });
+    }, now ? 0 : 200);
+  }
+
+  input.addEventListener('input', function () { run(false); });
+  // очистка поля, о которой браузер сообщает только событием search (крестик, Esc в Safari)
+  input.addEventListener('search', function () { run(true); });
+  input.addEventListener('keydown', function (e) {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!opts.length) {
+        if (e.key === 'ArrowDown') run(true);
+        return;
+      }
+      e.preventDefault();
+      var i = active + (e.key === 'ArrowDown' ? 1 : -1);
+      if (i >= opts.length) i = -1;          // после последней — обратно в поле
+      else if (i < -1) i = opts.length - 1;
+      highlight(i);
+    } else if (e.key === 'Enter' && opts[active]) {
+      e.preventDefault();                     // выбранная подсказка — сразу на торт
+      track();
+      location.href = opts[active].href;
+    }                                          // иначе Enter отправляет форму: все результаты
+  });
+  list.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[role="option"]')) track();
+  });
+  list.addEventListener('mousemove', function (e) {
+    var a = e.target.closest && e.target.closest('[role="option"]');
+    if (a && opts.indexOf(a) !== active) highlight(opts.indexOf(a));
+  });
+})();
+
 // Product configurator (size / sponge / filling -> price + WhatsApp message)
 (function () {
   var cfg = window.PROD_CFG;

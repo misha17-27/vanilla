@@ -15,3 +15,5 @@ site/data/bot/
 site/data/users.json
 site/data/security.json
 site/data/blog/
+# готовый словарь поиска (includes/search.php) — собирается сам
+site/data/search-index.cache*

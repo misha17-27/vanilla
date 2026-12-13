@@ -135,8 +135,8 @@ $graph  = [
     ],
     [
         '@type'       => $page_schema ?? 'WebPage',
-        '@id'         => canonical_url() . '#webpage',
-        'url'         => canonical_url(),
+        '@id'         => ($page_url ?? canonical_url()) . '#webpage',
+        'url'         => $page_url ?? canonical_url(),
         'name'        => $page_title,
         'description' => $page_meta,
         'isPartOf'    => ['@id' => $siteId],

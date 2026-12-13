@@ -1,5 +1,7 @@
 <?php
 // Expects: $page (slug for nav highlight), $page_title, $page_meta; optional $og_image
+// Поиск (search.php): $page_noalt — без canonical и hreflang, $LANG_QS — запрос для ссылок на другие языки,
+// $page_url — адрес страницы с запросом (og:url и разметка в подвале)
 require_once __DIR__ . '/config.php';
 // Подменю «Бенто-торты»: свои категории со своей страницей + бантики и сеты,
 // у каждой — фото первого торта категории
@@ -23,6 +25,7 @@ $nav = [
 $NY_DECOR = ny_on('ny_decor');
 $nyLink = $NY_DECOR && isset(categories()['yeniil']) ? cat_link('yeniil') : '';
 $canonical = canonical_url();
+$page_url  = $page_url ?? $canonical;
 $og_image  = $og_image ?? (CANON_HOST . '/assets/og-cover.jpg');
 $og_type   = $og_type ?? 'website';
 $OG_LOCALE = ['ru' => 'ru_RU', 'az' => 'az_AZ', 'en' => 'en_US'];
@@ -34,7 +37,7 @@ $OG_LOCALE = ['ru' => 'ru_RU', 'az' => 'az_AZ', 'en' => 'en_US'];
 <title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_meta) ?>">
 <meta name="robots" content="<?= e($page_robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1') ?>">
-<?php if (http_response_code() !== 404): ?>
+<?php if (http_response_code() !== 404 && empty($page_noalt)): ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach ($LANGS as $l): ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e(canonical_url($l)) ?>">
@@ -49,7 +52,7 @@ $OG_LOCALE = ['ru' => 'ru_RU', 'az' => 'az_AZ', 'en' => 'en_US'];
 <?php endforeach; ?>
 <meta property="og:title" content="<?= e($page_title) ?>">
 <meta property="og:description" content="<?= e($page_meta) ?>">
-<meta property="og:url" content="<?= e($canonical) ?>">
+<meta property="og:url" content="<?= e($page_url) ?>">
 <meta property="og:image" content="<?= e($og_image) ?>">
 <meta property="og:image:alt" content="<?= e($page_title) ?>">
 <?php if (!empty($og_article)): ?>
@@ -122,7 +125,7 @@ if (GA_ID !== '' && !in_array($gaHost, ['localhost', '127.0.0.1', '::1'], true))
               </summary>
               <div class="lang-menu">
                 <?php foreach ($LANGS as $l): ?>
-                <a href="<?= e(lang_url($l)) ?>" class="<?= $l === $lang ? 'active' : '' ?>" hreflang="<?= e($l) ?>"><?= strtoupper($l) ?></a>
+                <a href="<?= e(lang_url($l) . ($LANG_QS ?? '')) ?>" class="<?= $l === $lang ? 'active' : '' ?>" hreflang="<?= e($l) ?>"><?= strtoupper($l) ?></a>
                 <?php endforeach; ?>
               </div>
             </details>
@@ -167,6 +170,26 @@ if (GA_ID !== '' && !in_array($gaHost, ['localhost', '127.0.0.1', '::1'], true))
       </ul>
     </nav>
     <div class="nav-right">
+      <?php // Поиск: без JS — обычная форма GET на /axtaris/, с JS — подсказки по мере ввода (assets/site.js) ?>
+      <details class="nav-srch" id="nav-srch">
+        <summary class="nav-srch-btn" aria-label="<?= e($t['srch_btn']) ?>" title="<?= e($t['srch_btn']) ?>">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+        </summary>
+        <div class="nav-srch-panel">
+          <form class="nav-srch-form" action="<?= e(u('/axtaris/')) ?>" method="get" role="search"
+                data-found="<?= e($t['srch_found']) ?>" data-none="<?= e($t['srch_none']) ?>" data-all="<?= e($t['srch_all']) ?>" data-loading="<?= e($t['srch_loading']) ?>"
+                data-partial="<?= e($t['srch_partial_s']) ?>" data-more="<?= e($t['srch_none_more']) ?>">
+            <input type="search" name="q" maxlength="100" placeholder="<?= e($t['srch_ph']) ?>" aria-label="<?= e($t['srch_lbl']) ?>" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="submit" class="nav-srch-go" aria-label="<?= e($t['srch_submit']) ?>">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3"/></svg>
+            </button>
+          </form>
+          <p class="nav-srch-status" role="status" aria-live="polite"></p>
+          <div class="nav-srch-list" id="nav-srch-list" role="listbox" tabindex="-1" aria-label="<?= e($t['srch_lbl']) ?>" hidden></div>
+          <?php // адрес ссылке даёт site.js вместе с запросом: на каждой странице лишняя ссылка на закрытую от индекса страницу не нужна ?>
+          <a class="nav-srch-all" hidden></a>
+        </div>
+      </details>
       <details class="lang" id="lang">
         <summary aria-label="Language">
           <span><?= strtoupper($lang) ?></span>
@@ -174,7 +197,7 @@ if (GA_ID !== '' && !in_array($gaHost, ['localhost', '127.0.0.1', '::1'], true))
         </summary>
         <div class="lang-menu">
           <?php foreach ($LANGS as $l): ?>
-          <a href="<?= e(lang_url($l)) ?>" class="<?= $l === $lang ? 'active' : '' ?>" hreflang="<?= e($l) ?>"><?= strtoupper($l) ?></a>
+          <a href="<?= e(lang_url($l) . ($LANG_QS ?? '')) ?>" class="<?= $l === $lang ? 'active' : '' ?>" hreflang="<?= e($l) ?>"><?= strtoupper($l) ?></a>
           <?php endforeach; ?>
         </div>
       </details>

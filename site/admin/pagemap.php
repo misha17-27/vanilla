@@ -118,6 +118,18 @@ return [
             'Если торт не найден'    => ['nf_text'],
         ],
     ],
+    'search' => [
+        'label'  => 'Поиск',
+        'url'    => '/axtaris/',
+        'seo'    => null,          // страница поиска закрыта от индексации (noindex)
+        'groups' => [
+            'Заголовок и вкладка' => ['srch_h', 'srch_title', 'srch_title_empty', 'srch_meta'],
+            'Поле поиска'         => ['srch_btn', 'srch_lbl', 'srch_ph', 'srch_submit'],
+            'Результаты'          => ['srch_count', 'srch_partial', 'srch_cats', 'srch_found', 'srch_all', 'srch_loading', 'srch_none', 'srch_partial_s', 'srch_none_more'],
+            'Если ничего нет'     => ['srch_none_t', 'srch_none_d', 'srch_empty_d', 'srch_popular'],
+            'Блок в конце'        => ['srch_own_t', 'srch_own_d', 'srch_konstr'],
+        ],
+    ],
     'common' => [
         'label'  => 'Общие блоки',
         'url'    => null,

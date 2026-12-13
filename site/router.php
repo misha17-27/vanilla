@@ -82,11 +82,16 @@ $lcPath = $isFileUri ? $path : (string)preg_replace_callback('/%[0-9A-Fa-f]{2}|[
 // Исключение — метки рекламы и аналитики (utm_*, gclid, fbclid…): с ними страница
 // открывается как есть, а canonical и так указывает на адрес без параметров.
 const TRACK_RE = '/^(utm_[a-z_]+|gad_[a-z_]+|gclid|gclsrc|gbraid|wbraid|dclid|fbclid|srsltid|yclid|ysclid|msclkid|ttclid|twclid|igshid|igsh|_openstat|_ga|_gl|mc_cid|mc_eid)$/i';
+// Поиск по каталогу (/axtaris/) — единственная страница со своими параметрами:
+// q — запрос, json=1 — короткий ответ для подсказок в шапке. Их не отбрасываем, в том
+// числе на /AZ/axtaris/ и /RU/axtaris/ (приставку в другом регистре выше не узнали).
+$ownKeys = preg_match('#^(?:/(?:az|en|ru))?/axtaris/$#', $lcPath) ? ['q', 'json'] : [];
+$keepKey = fn($k) => in_array((string)$k, $ownKeys, true) || preg_match(TRACK_RE, (string)$k);
 $qsKeys = array_keys($_GET);
-$onlyTracking = $qsKeys && !array_filter($qsKeys, fn($k) => !preg_match(TRACK_RE, (string)$k));
+$onlyTracking = $qsKeys && !array_filter($qsKeys, fn($k) => !$keepKey($k));
 if (($_SERVER['QUERY_STRING'] ?? '') !== '' && $isGet && !$onlyTracking) {
     // убираем только лишнее, метки рекламы оставляем; сразу в нижний регистр — без второго перехода
-    $keep = array_filter($_GET, fn($k) => preg_match(TRACK_RE, (string)$k), ARRAY_FILTER_USE_KEY);
+    $keep = array_filter($_GET, $keepKey, ARRAY_FILTER_USE_KEY);
     header('Location: ' . $pfx . $lcPath . ($keep ? '?' . http_build_query($keep) : ''), true, 301);
     exit;
 }
@@ -201,6 +206,7 @@ $routes = [
     '/haqqimizda/'         => 'about.php',
     '/faq/'                => 'faq.php',
     '/elaqe/'              => 'contact.php',
+    '/axtaris/'            => 'search.php',
 ];
 
 if (preg_match('#^/bolme/bento-tort/page/\d+/$#', $path)) {
