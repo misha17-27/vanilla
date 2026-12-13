@@ -46,6 +46,9 @@ $here = strtok($_SERVER['REQUEST_URI'] ?? '', '?');
 $isOn = function (string $href) use ($here): bool {
     return $href === '/admin/' ? in_array($here, ['/admin/', '/admin'], true) : str_starts_with($here, $href);
 };
+// название открытого раздела — для кнопки меню на телефоне
+$hereLabel = 'Меню';
+foreach ($nav as $links) foreach ($links as [$href, , $label]) if ($isOn($href)) $hereLabel = $label;
 ?><!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -54,7 +57,7 @@ $isOn = function (string $href) use ($here): bool {
 <meta name="robots" content="noindex, nofollow">
 <title><?= e($title) ?> — Vanilla Cake</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="stylesheet" href="/admin/assets/admin.css?v=14">
+<link rel="stylesheet" href="/admin/assets/admin.css?v=17">
 </head>
 <body class="<?= $bare ? 'bare' : '' ?>">
 
@@ -64,11 +67,18 @@ $isOn = function (string $href) use ($here): bool {
   </main>
 <?php else: ?>
   <div class="shell">
-    <aside class="side">
+    <aside class="side" id="side">
       <a class="brand" href="/admin/">
         <img src="/assets/logo.svg" alt="Vanilla Cake" width="130" height="30">
         <span>Admin</span>
       </a>
+      <button type="button" class="side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side-menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span><?= e($hereLabel) ?></span>
+        <?php if ($newOrders && !$isOn('/admin/orders')): ?><i class="tally hot" title="Новые заказы"><?= $newOrders ?></i><?php endif; ?>
+        <svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="side-menu" id="side-menu">
       <nav>
         <?php foreach ($nav as $group => $links): ?>
           <?php $visible = array_filter($links, fn($l) => can($l[1] === 'dashboard' ? 'dashboard' : $l[1])); ?>
@@ -99,6 +109,7 @@ $isOn = function (string $href) use ($here): bool {
         <?php endif; ?>
         <a href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
         <form method="post"><input type="hidden" name="action" value="logout"><button class="linkish">Выйти</button></form>
+      </div>
       </div>
     </aside>
 
@@ -139,6 +150,53 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-confirm]');
   if (el && !confirm(el.dataset.confirm)) e.preventDefault();
 });
+// Глазик в полях пароля: показывает и снова прячет введённый пароль
+(function () {
+  var EYE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  document.querySelectorAll('input[type=password]:not(.in-cell)').forEach(function (inp) {
+    var wrap = document.createElement('span');
+    wrap.className = 'pw-wrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pw-eye';
+    function set(show) {
+      inp.type = show ? 'text' : 'password';
+      b.innerHTML = show ? EYE_OFF : EYE;
+      b.setAttribute('aria-label', show ? 'Скрыть пароль' : 'Показать пароль');
+      b.setAttribute('aria-pressed', show ? 'true' : 'false');
+      b.title = b.getAttribute('aria-label');
+    }
+    set(false);
+    b.addEventListener('click', function () {
+      var pos = inp.selectionStart;
+      set(inp.type === 'password');
+      inp.focus();
+      try { inp.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    wrap.appendChild(b);
+    // перед отправкой возвращаем обычное поле пароля, чтобы браузер предложил его сохранить
+    if (inp.form) inp.form.addEventListener('submit', function () { set(false); });
+  });
+})();
+// Меню разделов на телефоне: кнопка раскрывает список, Esc или нажатие мимо — сворачивают
+(function () {
+  var side = document.getElementById('side'), btn = document.getElementById('side-toggle');
+  if (!side || !btn) return;
+  function setOpen(on) {
+    side.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setOpen(!side.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && side.classList.contains('open')) { setOpen(false); btn.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (side.classList.contains('open') && !side.contains(e.target)) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>
