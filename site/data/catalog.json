@@ -1,5 +1,5 @@
 {
-    "updated": "2026-11-25T18:09:14+00:00",
+    "updated": "2026-12-13T11:35:20+00:00",
     "products": [
         {
             "slug": "bento-tort-yeni-il-happy-new-year-celeng",
@@ -244,9 +244,9 @@
             "seo_title": "Yeni il bento tortu «Qar Dənələri» — Vanilla.az",
             "seo_desc": "Qırmızı krem, iri ağ-qızılı qar dənələri və ağ ad yazısı — Yeni il üçün bento tort. Adı pulsuz yazırıq. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1795630151,
-            "desc": "Красный торт с четырьмя крупными бело-золотыми снежинками, золотыми блёстками и белой надписью с именем и «10 months». Имя и возраст меняем — яркий вариант для зимнего дня рождения.",
-            "desc_az": "Dörd iri ağ-qızılı qar dənəsi, qızılı parıltı və adla ağ «10 months» yazısı olan qırmızı tort. Adı və yaşı dəyişirik — qış ad günü üçün parlaq variant.",
-            "desc_en": "A red cake with four large white-and-gold snowflakes, a dusting of gold and a white name with “10 months”. We change the name and age — a bright pick for a winter birthday."
+            "desc": "Красный торт с крупными бело-золотыми снежинками, золотыми блёстками и белой надписью с именем и «10 months». Имя и возраст меняем — яркий вариант для зимнего дня рождения.",
+            "desc_az": "İri ağ-qızılı qar dənələri, qızılı parıltı və adla ağ «10 months» yazısı olan qırmızı tort. Adı və yaşı dəyişirik — qış ad günü üçün parlaq variant.",
+            "desc_en": "A red cake with large white-and-gold snowflakes, a dusting of gold and a white name with “10 months”. We change the name and age — a bright pick for a winter birthday."
         },
         {
             "slug": "bento-tort-yeni-il-happy-birthday-celeng",
@@ -598,11 +598,11 @@
             "price": "25 – 60 ₼",
             "type": "8mart",
             "seo_title": "8 Mart bento tortu «I Love You» — Vanilla.az",
-            "seo_desc": "Pudra rəngli krem, «i love you» yazısı və şəkər ürəklər — 8 Mart üçün sevgi tortu. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
+            "seo_desc": "Pudra rəngli krem, «i ♥ you» yazısı, love yerinə krem ürək — 8 Mart üçün sevgi tortu. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
-            "desc": "Пудрово-розовый торт с надписью «i love you» и двумя сахарными сердечками. Один из самых лаконичных — три детали на весь торт.",
-            "desc_az": "«i love you» yazısı və iki şəkər ürəklə pudra-çəhrayı tort. Ən lakoniklərdən biri — bütün tortda üç detal.",
-            "desc_en": "A powder-pink cake with “i love you” and two sugar hearts. One of the most laconic — three details in all."
+            "desc": "Пудрово-розовый торт с надписью «i ♥ you»: вместо слова love — кремовое сердечко. Один из самых лаконичных — три детали на весь торт.",
+            "desc_az": "«i ♥ you» yazısı ilə pudra-çəhrayı tort — love sözünün yerinə krem ürəkcik. Ən lakoniklərdən biri — bütün tortda üç detal.",
+            "desc_en": "A powder-pink cake with “i ♥ you”, a cream heart standing in for “love”. One of the most laconic — three details in all."
         },
         {
             "slug": "bento-tort-8-mart-qirmizi-urekler",
@@ -637,11 +637,11 @@
             "price": "25 – 60 ₼",
             "type": "8mart",
             "seo_title": "8 Mart bento tortu «Galaxy Love» — Vanilla.az",
-            "seo_desc": "Lavanda-mavi mərmər krem, qızılı ulduzlar və «love you» yazısı — kosmik dizaynlı bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
+            "seo_desc": "Lavanda-çəhrayı mərmər, qızılı ulduzlar və «love you» yazısı — kosmik dizaynlı bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
-            "desc": "Лавандово-голубой мраморный крем с золотыми звёздами и надписью «love you». Каждый торт получается разным — разводы не повторить.",
-            "desc_az": "Qızılı ulduzlar və «love you» yazısı ilə lavanda-mavi mərmər krem. Hər tort fərqli alınır — ləkələri təkrarlamaq olmur.",
-            "desc_en": "Lavender-blue marbled cream with gold stars and “love you”. Every cake turns out different — the swirls can’t be repeated."
+            "desc": "Лавандово-розовый мраморный крем с золотыми звёздами и надписью «love you». Каждый торт получается разным — разводы не повторить.",
+            "desc_az": "Qızılı ulduzlar və «love you» yazısı ilə lavanda-çəhrayı mərmər krem. Hər tort fərqli alınır — ləkələri təkrarlamaq olmur.",
+            "desc_en": "Lavender-pink marbled cream with gold stars and “love you”. Every cake turns out different — the swirls can’t be repeated."
         },
         {
             "slug": "bento-tort-8-mart-horme-hasiye",
@@ -702,11 +702,11 @@
             "price": "25 – 60 ₼",
             "type": "8mart",
             "seo_title": "8 Mart bento tortu «Love Forever» — Vanilla.az",
-            "seo_desc": "Krem rəngli tort, qızılı «love forever» yazısı və qırmızı ürək — ildönümü və 8 Mart üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
+            "seo_desc": "Krem rəngli tort, qızılı «love», tünd «forever» yazısı və qırmızı ürək — ildönümü və 8 Mart üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1789111613,
-            "desc": "Кремовый торт с золотой надписью «love forever» и красным сердцем. Золото на светлом — заметно, но не броско.",
-            "desc_az": "Qızılı «love forever» yazısı və qırmızı ürəklə krem tort. Açıq fonda qızıl — görünür, amma göz almır.",
-            "desc_en": "A cream cake with “love forever” in gold and a red heart. Gold on a pale base — visible without shouting."
+            "desc": "Кремовый торт с золотым «love», тёмным «forever» и красным сердцем. Золото на светлом — заметно, но не броско.",
+            "desc_az": "Qızılı «love», tünd «forever» yazısı və qırmızı ürəklə krem tort. Açıq fonda qızıl — görünür, amma göz almır.",
+            "desc_en": "A cream cake with “love” in gold, “forever” in dark script and a red heart. Gold on a pale base — visible without shouting."
         },
         {
             "slug": "bento-tort-8-mart-to-the-moon",
@@ -728,12 +728,12 @@
             "price": "25 – 30 ₼",
             "type": "8mart",
             "seo_title": "Cake to go «Sevgi Mesajı» — 8 Mart dəsti | Vanilla.az",
-            "seo_desc": "Stəkanlarda mini tortlar: ağ krem, qırmızı ürəklər, ayıcıq rəsmi və sevgi yazısı. Taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼.",
+            "seo_desc": "Stəkanlarda mini tortlar: ağ krem, qırmızı ürəklər, adamcıq rəsmi və sevgi yazısı. Taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼.",
             "created": 1789111613,
             "kind": "ctg",
-            "desc": "Два стаканчика: на одном рисованный мишка, на другом «I love you» с сердечками. Текст на втором пишем ваш.",
-            "desc_az": "İki stəkan: birində çəkilmiş ayıcıq, digərində ürəklərlə «I love you». İkincidəki mətni siz deyirsiniz.",
-            "desc_en": "Two cups: a drawn bear on one, “I love you” with hearts on the other. We write your own text on the second."
+            "desc": "Два стаканчика: на одном рисованный человечек, на другом «I love you» с сердечками. Текст на втором пишем ваш.",
+            "desc_az": "İki stəkan: birində çəkilmiş adamcıq, digərində ürəklərlə «I love you». İkincidəki mətni siz deyirsiniz.",
+            "desc_en": "Two cups: a drawn little figure on one, “I love you” with hearts on the other. We write your own text on the second."
         },
         {
             "slug": "bento-tort-8-mart-urek-love",
@@ -823,9 +823,9 @@
             "seo_title": "8 Mart bento tortu «Dovşanlar» — Vanilla.az",
             "seo_desc": "Ağ krem üzərində qucaqlaşan dovşanlar və kiçik ürəklər — şirin əhvalda bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
-            "desc": "Два зайчика обнимаются на белом креме, розовые сердечки над ними. Простой рисунок в две линии — без цвета и лишних деталей.",
-            "desc_az": "Ağ krem üzərində qucaqlaşan iki dovşan, üstlərində çəhrayı ürəklər. İki xəttlə sadə rəsm.",
-            "desc_en": "Two bunnies hugging on white cream with pink hearts above. A two-line drawing — no colour, no clutter."
+            "desc": "Два зайчика обнимаются на белом креме, красные сердечки над ними. Простой рисунок в две линии — без цвета и лишних деталей.",
+            "desc_az": "Ağ krem üzərində qucaqlaşan iki dovşan, üstlərində qırmızı ürəklər. İki xəttlə sadə rəsm.",
+            "desc_en": "Two bunnies hugging on white cream with red hearts above. A two-line drawing — no colour, no clutter."
         },
         {
             "slug": "cake-to-go-8-mart-urekli-stekanlar",
@@ -851,9 +851,9 @@
             "seo_desc": "İki stəkanda qırmızı ürəklər və zarafatlı sevgi yazıları — istədiyiniz mətni yazırıq. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
             "kind": "ctg",
-            "desc": "Два стаканчика с шуточными признаниями в две строки и красными сердцами. Фразы пишем ваши — чем неожиданнее, тем лучше.",
-            "desc_az": "İki sətirlik zarafat etirafları və qırmızı ürəklərlə iki stəkan. İfadələri siz deyirsiniz.",
-            "desc_en": "Two cups with two-line joke declarations and red hearts. We write your own phrases — the more unexpected, the better."
+            "desc": "Два стаканчика с шуточными признаниями и красными сердцами. Фразы пишем ваши — чем неожиданнее, тем лучше.",
+            "desc_az": "Zarafat etirafları və qırmızı ürəklərlə iki stəkan. İfadələri siz deyirsiniz.",
+            "desc_en": "Two cups with joke declarations and red hearts. We write your own phrases — the more unexpected, the better."
         },
         {
             "slug": "bento-tort-8-mart-love-you-urekler",
@@ -903,12 +903,12 @@
             "price": "25 – 30 ₼",
             "type": "8mart",
             "seo_title": "Cake to go «LOVE Ürəklər» — 8 Mart dəsti | Vanilla.az",
-            "seo_desc": "İki stəkanda qırmızı ürəklərdən yığılmış LOVE sözü. Taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼. Bakıda sifarişlə.",
+            "seo_desc": "İki stəkanda qırmızı ürəklər arasında LOVE sözü. Taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
             "kind": "ctg",
-            "desc": "Два стаканчика, на которых красными сердечками выложено слово «LOVE». Ставите рядом — читается целиком, порознь остаются сердца.",
-            "desc_az": "Qırmızı ürəklərlə «LOVE» sözü yığılmış iki stəkan. Yan-yana qoyanda söz oxunur, ayrı qoyanda ürəklər qalır.",
-            "desc_en": "Two cups with the word “LOVE” spelled out in red hearts. Side by side it reads whole; apart, they are just hearts."
+            "desc": "Два стаканчика, на которых среди красных сердечек написано слово «LOVE». Ставите рядом — читается целиком, порознь — «LO» и «VE».",
+            "desc_az": "Qırmızı ürəklər arasında «LOVE» sözü yazılmış iki stəkan. Yan-yana qoyanda söz oxunur, ayrı qoyanda «LO» və «VE» qalır.",
+            "desc_en": "Two cups with the word “LOVE” piped among red hearts. Side by side it reads whole; apart, it splits into “LO” and “VE”."
         },
         {
             "slug": "bento-tort-8-mart-mini-love",
@@ -919,9 +919,9 @@
             "seo_title": "8 Mart bento tortu «Mini Love» — Vanilla.az",
             "seo_desc": "Ağ krem, xırda qırmızı və ağ ürəklər, «i love u» yazısı — 1–2 nəfərlik kiçik sevgi tortu. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
-            "desc": "Кремовый торт с красными сердцами, жемчужинами и надписью «i love u». Мелкий декор — смотрится аккуратно вблизи.",
-            "desc_az": "Qırmızı ürəklər, incilər və «i love u» yazısı ilə krem tort. Xırda bəzək — yaxından səliqəli görünür.",
-            "desc_en": "A cream cake with red hearts, pearls and “i love u”. Fine decoration that reads neatly up close."
+            "desc": "Кремовый торт с красными и белыми сердцами и надписью «i love u». Мелкий декор — смотрится аккуратно вблизи.",
+            "desc_az": "Qırmızı və ağ ürəklər, «i love u» yazısı ilə krem tort. Xırda bəzək — yaxından səliqəli görünür.",
+            "desc_en": "A cream cake with red and white hearts and “i love u”. Fine decoration that reads neatly up close."
         },
         {
             "slug": "bento-tort-8-mart-womens-day",
@@ -930,11 +930,11 @@
             "price": "25 – 60 ₼",
             "type": "8mart",
             "seo_title": "8 Mart bento tortu «Women's Day» — Vanilla.az",
-            "seo_desc": "Ağ krem, krem naxışlar, qara atlaz lent və «Happy Women's day» yazısı — Qadınlar Günü üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
+            "seo_desc": "Ağ krem, krem naxışlar, qara atlaz bantlar və «Happy Women's day» yazısı — Qadınlar Günü üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1789111613,
-            "desc": "Белый торт с кремовыми завитками, чёрной атласной лентой и надписью «Happy Women's day». Строгий вариант без цветов.",
-            "desc_az": "Krem burulmalar, qara atlaz lent və «Happy Women's day» yazısı ilə ağ tort. Çiçəksiz ciddi variant.",
-            "desc_en": "A white cake with piped scrolls, a black satin ribbon and “Happy Women’s day”. A formal option with no flowers."
+            "desc": "Белый торт с кремовыми завитками, чёрными атласными бантами и надписью «Happy Women's day». Строгий вариант без цветов.",
+            "desc_az": "Krem burulmalar, qara atlaz bantlar və «Happy Women's day» yazısı ilə ağ tort. Çiçəksiz ciddi variant.",
+            "desc_en": "A white cake with piped scrolls, black satin bows and “Happy Women’s day”. A formal option with no flowers."
         },
         {
             "slug": "bento-tort-8-mart-ana-cicekleri",
@@ -1023,9 +1023,9 @@
             "seo_title": "8 Mart bento tortu «Şərab Kimi» — Vanilla.az",
             "seo_desc": "Ağ krem, şərab qədəhi rəsmi və zarafatlı təbrik — 8 Mart və ad günü üçün bento tort. Mətni dəyişirik. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1789111613,
-            "desc": "Белый торт с бокалом вина и шуточным поздравлением в три строки. Текст меняем — напишем вашу фразу той же рукой.",
-            "desc_az": "Şərab qədəhi və üç sətirlik zarafat təbriki ilə ağ tort. Mətni dəyişirik — sizin ifadənizi eyni əllə yazırıq.",
-            "desc_en": "A white cake with a wine glass and a three-line joke greeting. We swap the text for your own phrase in the same hand."
+            "desc": "Белый торт с бокалом вина и шуточным поздравлением. Текст меняем — напишем вашу фразу той же рукой.",
+            "desc_az": "Şərab qədəhi və zarafat təbriki ilə ağ tort. Mətni dəyişirik — sizin ifadənizi eyni əllə yazırıq.",
+            "desc_en": "A white cake with a wine glass and a joke greeting. We swap the text for your own phrase in the same hand."
         },
         {
             "slug": "bento-tort-8-mart-mavi-papatya",
@@ -1140,9 +1140,9 @@
             "seo_title": "Bento tort Qış 1 month - Vanilla.az",
             "seo_desc": "Bento tort Qış 1 month — ad günü və aylıq üçün bento tort. Dizaynı təkrarlayırıq, yazını sizin istəyinizlə yazırıq.",
             "created": 1788459538,
-            "desc": "Зимний торт на сером фоне: варежки, санки, ёлочки, пряничный человечек и надпись «1 month». Много мелких деталей из крема.",
-            "desc_az": "Boz fonda qış tortu: əlcəklər, xizək, şam ağacları, zəncəfilli adam və «1 month» yazısı. Kremdən çoxlu xırda detal.",
-            "desc_en": "A winter cake on grey: mittens, a sled, fir trees, a gingerbread man and “1 month”. Lots of fine piped detail."
+            "desc": "Зимний торт на сером фоне: варежки, красная машинка, ёлочки, пряничный человечек и надпись «1 month». Много мелких деталей из крема.",
+            "desc_az": "Boz fonda qış tortu: əlcəklər, qırmızı maşın, şam ağacları, zəncəfilli adam və «1 month» yazısı. Kremdən çoxlu xırda detal.",
+            "desc_en": "A winter cake on grey: mittens, a red car, fir trees, a gingerbread man and “1 month”. Lots of fine piped detail."
         },
         {
             "slug": "bento-tort-milad-aylin-8-months",
@@ -1153,9 +1153,9 @@
             "seo_title": "Bento tort Milad Aylin 8 months - Vanilla.az",
             "seo_desc": "Bento tort Milad Aylin 8 months — Vanilla Cake-dən uşaq tortu. Ölçünü, biskviti və içliyi seçin — qalanını biz edirik. 25–60 ₼.",
             "created": 1788459538,
-            "desc": "Новогодний декор с именем ребёнка и месяцем, ёлочки и леденцы по кругу. Имя и месяц пишем в одну строку.",
-            "desc_az": "Uşağın adı və ayı ilə yeni il bəzəyi, dairə boyu şam ağacları və konfetlər. Adı və ayı bir sətirdə yazırıq.",
-            "desc_en": "Festive decoration with the child’s name and month, fir trees and candy canes around. Name and month on a single line."
+            "desc": "Новогодний декор с именем ребёнка и месяцем, пряничные человечки и леденцы по кругу. Имя и месяц пишем в две строки.",
+            "desc_az": "Uşağın adı və ayı ilə yeni il bəzəyi, dairə boyu zəncəfilli adamlar və konfetlər. Adı və ayı iki sətirdə yazırıq.",
+            "desc_en": "Festive decoration with the child’s name and month, gingerbread men and candy canes around. Name and month on two lines."
         },
         {
             "slug": "bento-tort-yasil-4-months",
@@ -1167,7 +1167,7 @@
             "seo_desc": "Bento tort Yaşıl 4 months — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459538,
             "desc": "Оливково-зелёный торт с белыми гипсофилами и надписью «4 months». Приглушённый зелёный — один из самых взрослых детских тортов.",
-            "desc_az": "Ağ qıpqırmızı çiçəklərlə zeytun-yaşıl tort və «4 months» yazısı. Sakit yaşıl — uşaq tortlarının ən yetkini.",
+            "desc_az": "Ağ gipsofila çiçəkləri ilə zeytun-yaşıl tort və «4 months» yazısı. Sakit yaşıl — uşaq tortlarının ən yetkini.",
             "desc_en": "An olive-green cake with white gypsophila and “4 months”. A muted green — one of the most grown-up baby cakes."
         },
         {
@@ -1257,9 +1257,9 @@
             "seo_title": "Bento tort Ağ ayı yarım il - Vanilla.az",
             "seo_desc": "Bento tort Ağ ayı yarım il — uşaq tortu Bakıda: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Əvvəlcədən sifarişlə.",
             "created": 1788459539,
-            "desc": "Голубой торт с двумя медведями в колпаках и посыпкой, надпись «Полгодика до годика». Отмечают шесть месяцев малыша.",
-            "desc_az": "Papaqlı iki ayı və səpmə ilə mavi tort, yarım il təbriki. Körpənin altı ayını qeyd edirlər.",
-            "desc_en": "A blue cake with two bears in party hats and sprinkles, marking half a year. For a baby’s six-month milestone."
+            "desc": "Голубой торт с белым медведем в колпаке и посыпкой, надпись «Полгодика до годика». Отмечают шесть месяцев малыша.",
+            "desc_az": "Papaqlı ağ ayı və səpmə ilə mavi tort, yarım il təbriki. Körpənin altı ayını qeyd edirlər.",
+            "desc_en": "A blue cake with a polar bear in a party hat and sprinkles, marking half a year. For a baby’s six-month milestone."
         },
         {
             "slug": "bento-tort-ayaq-izleri-mirel",
@@ -1348,9 +1348,9 @@
             "seo_title": "Bento tort Göy qurşağı Amira - Vanilla.az",
             "seo_desc": "Bento tort Göy qurşağı Amira — Vanilla Cake-dən uşaq tortu. Ölçünü, biskviti və içliyi seçin — qalanını biz edirik. 25–60 ₼.",
             "created": 1788459540,
-            "desc": "Радуга, зайчик, цветочки и смайлики вокруг имени с возрастом. Много мелких деталей — нравится детям 2–5 лет.",
-            "desc_az": "Ad və yaşın ətrafında göy qurşağı, dovşan, çiçəklər və gülüşlər. Çoxlu xırda detal — 2–5 yaş uşaqlara xoş gəlir.",
-            "desc_en": "A rainbow, a bunny, flowers and smileys around a name and age. Lots of small details — children of two to five love it."
+            "desc": "Радуга, зайчик, цветочки и смайлик вокруг имени с возрастом. Много мелких деталей — нравится детям 2–5 лет.",
+            "desc_az": "Ad və yaşın ətrafında göy qurşağı, dovşan, çiçəklər və gülən üz. Çoxlu xırda detal — 2–5 yaş uşaqlara xoş gəlir.",
+            "desc_en": "A rainbow, a bunny, flowers and a smiley around a name and age. Lots of small details — children of two to five love it."
         },
         {
             "slug": "bento-tort-arilar-lena-5-months",
@@ -1426,9 +1426,9 @@
             "seo_title": "Bento tort Meyvələr 4 months - Vanilla.az",
             "seo_desc": "Bento tort Meyvələr 4 months — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459541,
-            "desc": "Фрукты с рожицами — яблоки, бананы, груша — вокруг красной надписи «4 months». Каждый фрукт со своим выражением лица.",
-            "desc_az": "Gülümsəyən meyvələr — alma, banan, armud — qırmızı «4 months» yazısının ətrafında. Hər meyvənin öz ifadəsi var.",
-            "desc_en": "Fruit with faces — apples, bananas, a pear — around “4 months” in red. Each piece has its own expression."
+            "desc": "Фрукты с рожицами — яблоки, бананы, груши — вокруг красной надписи «4 months». Два фрукта улыбаются.",
+            "desc_az": "Gülümsəyən meyvələr — alma, banan, armud — qırmızı «4 months» yazısının ətrafında. İki meyvə gülümsəyir.",
+            "desc_en": "Fruit with faces — apples, bananas, pears — around “4 months” in red. Two of them are smiling."
         },
         {
             "slug": "bento-tort-ayiciq-1-yas",
@@ -1621,9 +1621,9 @@
             "seo_title": "Bento tort Diş pərisi 1 month - Vanilla.az",
             "seo_desc": "Bento tort Diş pərisi 1 month — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459543,
-            "desc": "Зубик с крылышками и волшебной палочкой на белом креме, звёздочки вокруг. Отмечают первый зуб — повод, о котором часто забывают.",
-            "desc_az": "Ağ krem üzərində qanadlı və sehrli çubuqlu diş, ətrafında ulduzlar. İlk dişi qeyd edirlər — çox vaxt unudulan hadisə.",
-            "desc_en": "A tooth with wings and a wand on white cream, stars around it. For the first tooth — a milestone people often forget."
+            "desc": "Зубик с крылышками и волшебной палочкой на белом креме, сердечки вокруг. Отмечают первый зуб — повод, о котором часто забывают.",
+            "desc_az": "Ağ krem üzərində qanadlı və sehrli çubuqlu diş, ətrafında ürəklər. İlk dişi qeyd edirlər — çox vaxt unudulan hadisə.",
+            "desc_en": "A tooth with wings and a wand on white cream, hearts around it. For the first tooth — a milestone people often forget."
         },
         {
             "slug": "bento-tort-i-tcikler-8-months",
@@ -1647,9 +1647,9 @@
             "seo_title": "Bento tort Ağ ayı yarım il 2 - Vanilla.az",
             "seo_desc": "Bento tort Ağ ayı yarım il 2 — uşaq tortu Bakıda: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Əvvəlcədən sifarişlə.",
             "created": 1788459543,
-            "desc": "Тот же сюжет с медведями в розово-сиреневой гамме с посыпкой. Цвет выбираем под пол ребёнка или под фотозону.",
+            "desc": "Тот же сюжет с медведем в розово-сиреневой гамме с посыпкой. Цвет выбираем под пол ребёнка или под фотозону.",
             "desc_az": "Eyni süjet çəhrayı-yasəmən rənglərdə, səpmə ilə. Rəngi uşağın cinsinə və ya foto zonaya uyğun seçirik.",
-            "desc_en": "The same bears in a pink and lilac palette with sprinkles. We pick the colour to match the child or the photo backdrop."
+            "desc_en": "The same bear in a pink and lilac palette with sprinkles. We pick the colour to match the child or the photo backdrop."
         },
         {
             "slug": "bento-tort-masinlar-7-months",
@@ -1751,9 +1751,9 @@
             "seo_title": "Bento tort Çiçəklər 12 months - Vanilla.az",
             "seo_desc": "Bento tort Çiçəklər 12 months — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459544,
-            "desc": "Венок из белых ромашек и зелени, оранжевая надпись «12 months» в центре. На год — нарядно, но без детских персонажей.",
-            "desc_az": "Ağ papatyalar və yaşıllıqdan çələng, mərkəzdə narıncı «12 months» yazısı. Bir yaş üçün — zərif, amma uşaq personajlarısız.",
-            "desc_en": "A wreath of white daisies and greenery with “12 months” in orange at the centre. Dressy for a first year, without cartoon characters."
+            "desc": "Венок из белых цветов и зелени, оранжевая надпись «12 months» в центре. На год — нарядно, но без детских персонажей.",
+            "desc_az": "Ağ çiçəklər və yaşıllıqdan çələng, mərkəzdə narıncı «12 months» yazısı. Bir yaş üçün — zərif, amma uşaq personajlarısız.",
+            "desc_en": "A wreath of white flowers and greenery with “12 months” in orange at the centre. Dressy for a first year, without cartoon characters."
         },
         {
             "slug": "bento-tort-sehrbaz-aylin",
@@ -1764,9 +1764,9 @@
             "seo_title": "Bento tort Sehrbaz Aylin - Vanilla.az",
             "seo_desc": "Bento tort Sehrbaz Aylin — körpənin ayını qeyd etmək üçün tort. Biskvit və içlik seçimi, üzərində istədiyiniz ad. 25 ₼-dən.",
             "created": 1788459544,
-            "desc": "Гарри Поттер: сова, шляпа, метла, палочка и очки на розовом фоне, имя красным. Все атрибуты волшебника на одном торте.",
-            "desc_az": "Harri Potter: bayquş, papaq, süpürgə, çubuq və eynək çəhrayı fonda, qırmızı ilə ad. Bütün sehrbaz atributları bir tortda.",
-            "desc_en": "Harry Potter: an owl, a hat, a broom, a wand and glasses on a pink base, the name in red. All the wizard’s props on one cake."
+            "desc": "Гарри Поттер: сова, шляпа, метла и палочка на розовом фоне, имя красным. Все атрибуты волшебника на одном торте.",
+            "desc_az": "Harri Potter: bayquş, papaq, süpürgə və çubuq çəhrayı fonda, qırmızı ilə ad. Bütün sehrbaz atributları bir tortda.",
+            "desc_en": "Harry Potter: an owl, a hat, a broom and a wand on a pink base, the name in red. All the wizard’s props on one cake."
         },
         {
             "slug": "bento-tort-dinozavr-two-months",
@@ -1933,9 +1933,9 @@
             "seo_title": "Bento tort Ağ naxışlar 18 ay - Vanilla.az",
             "seo_desc": "Bento tort Ağ naxışlar 18 ay — Vanilla Cake-dən uşaq tortu. Ölçünü, biskviti və içliyi seçin — qalanını biz edirik. 25–60 ₼.",
             "created": 1788459546,
-            "desc": "Белый торт с рельефным кремовым рисунком: облака, звёзды и надпись в том же тоне. Тон в тон — весь декор белый на белом.",
-            "desc_az": "Relyefli krem rəsmlə ağ tort: buludlar, ulduzlar və eyni tonda yazı. Bütün bəzək ağ üzərində ağdır.",
-            "desc_en": "A white cake with raised cream decoration: clouds, stars and lettering in the same tone. All white on white."
+            "desc": "Белый торт с рельефным кремовым рисунком: облака, солнышки и золотая надпись. Тон в тон — весь рисунок белый на белом.",
+            "desc_az": "Relyefli krem rəsmlə ağ tort: buludlar, günəşlər və qızılı yazı. Bütün rəsm ağ üzərində ağdır.",
+            "desc_en": "A white cake with raised cream decoration: clouds, suns and gold lettering. The pattern is all white on white."
         },
         {
             "slug": "bento-tort-qara-pisik-11",
@@ -2077,7 +2077,7 @@
             "seo_desc": "Bento tort Yaşıl Iren 2 months — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459548,
             "desc": "Зелёный торт с гипсофилой по всей поверхности, имя и «2 months». Тот же фон, что и в серии — меняются только надписи.",
-            "desc_az": "Bütün səth boyu qıpqırmızı çiçəklərlə yaşıl tort, ad və «2 months». Seriyada fon eyni — yalnız yazılar dəyişir.",
+            "desc_az": "Bütün səth boyu ağ gipsofila ilə yaşıl tort, ad və «2 months». Seriyada fon eyni — yalnız yazılar dəyişir.",
             "desc_en": "A green cake with gypsophila over the whole surface, a name and “2 months”. The same base as the series — only the lettering changes."
         },
         {
@@ -2232,9 +2232,9 @@
             "seo_title": "Bento tort Maral 6 months - Vanilla.az",
             "seo_desc": "Bento tort Maral 6 months — uşaq tortu Bakıda: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Əvvəlcədən sifarişlə.",
             "created": 1788459549,
-            "desc": "Оленёнок с красным носом, ягодами и зелёными веточками, надпись «6 months». Зимняя серия — хорошо ложится на декабрьские месяцы.",
-            "desc_az": "Qırmızı burunlu maral balası, giləmeyvələr və yaşıl budaqlar, «6 months» yazısı. Qış seriyası — dekabr ayları üçün.",
-            "desc_en": "A fawn with a red nose, berries and green sprigs, with “6 months”. A winter series that fits December milestones."
+            "desc": "Оленёнок с красным носом и гирляндой из цветных бусин на рогах, надпись «6 months». Зимняя серия — хорошо ложится на декабрьские месяцы.",
+            "desc_az": "Qırmızı burunlu maral balası, buynuzlarında rəngli muncuqlu girlyand, «6 months» yazısı. Qış seriyası — dekabr ayları üçün.",
+            "desc_en": "A fawn with a red nose and a string of coloured beads on its antlers, with “6 months”. A winter series that fits December milestones."
         },
         {
             "slug": "bento-tort-qaz-5-months",
@@ -2427,9 +2427,9 @@
             "seo_title": "Bento tort Mavi traktor Mirk - Vanilla.az",
             "seo_desc": "Bento tort Mavi traktor Mirk — uşaq tortu Bakıda: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Əvvəlcədən sifarişlə.",
             "created": 1788459552,
-            "desc": "Синий трактор с солнцем и облаками, поздравление с именем красным. Фон расписан акварелью — небо и трава.",
-            "desc_az": "Günəş və buludlarla mavi traktor, qırmızı ilə adlı təbrik. Fon akvarellə boyanıb — göy və ot.",
-            "desc_en": "The blue tractor with a sun and clouds, a named greeting in red. The background is painted like sky and grass."
+            "desc": "Синий трактор с солнцем и облаками, поздравление с именем разноцветными буквами. Фон расписан акварелью — небо и трава.",
+            "desc_az": "Günəş və buludlarla mavi traktor, rəngbərəng hərflərlə adlı təbrik. Fon akvarellə boyanıb — göy və ot.",
+            "desc_en": "The blue tractor with a sun and clouds, a named greeting in multicoloured letters. The background is painted like sky and grass."
         },
         {
             "slug": "bento-tort-qu-qusu-8-months",
@@ -2544,9 +2544,9 @@
             "seo_title": "Bento tort Status dəyişikliyi - Vanilla.az",
             "seo_desc": "Bento tort Status dəyişikliyi — körpənin ayını qeyd etmək üçün tort. Biskvit və içlik seçimi, üzərində istədiyiniz ad. 25 ₼-dən.",
             "created": 1788459553,
-            "desc": "Торт-объявление: список статусов с галочкой напротив «дедушка» и голубая с розовой ножки. Для сообщения о беременности родителям.",
-            "desc_az": "Elan tortu: statuslar siyahısı, «baba»nın qarşısında işarə, mavi və çəhrayı ayaq izləri. Hamiləliyi valideynlərə demək üçün.",
-            "desc_en": "An announcement cake: a list of statuses with a tick beside “grandad”, plus blue and pink footprints. For telling parents about a pregnancy."
+            "desc": "Торт-объявление: список статусов с галочками напротив «баба» и «деда», а также голубая с розовой ножки. Для сообщения о беременности родителям.",
+            "desc_az": "Elan tortu: statuslar siyahısı, «nənə» və «baba»nın qarşısında işarələr, mavi və çəhrayı ayaq izləri. Hamiləliyi valideynlərə demək üçün.",
+            "desc_en": "An announcement cake: a list of statuses with ticks beside “granny” and “grandad”, plus blue and pink footprints. For telling parents about a pregnancy."
         },
         {
             "slug": "bento-tort-dinozavr-malik-2-years",
@@ -2570,9 +2570,9 @@
             "seo_title": "Bento tort Maşınlar Rauf - Vanilla.az",
             "seo_desc": "Bento tort Maşınlar Rauf — ad günü və aylıq üçün bento tort. Dizaynı təkrarlayırıq, yazını sizin istəyinizlə yazırıq.",
             "created": 1788459553,
-            "desc": "Синие машинки и грузовик на белом креме, имя и возраст в центре. Монохромный вариант — только оттенки синего.",
-            "desc_az": "Ağ krem üzərində mavi maşınlar və yük maşını, mərkəzdə ad və yaş. Monoxrom variant — yalnız mavi çalarları.",
-            "desc_en": "Blue cars and a truck on white cream with a name and age in the centre. A monochrome version — shades of blue only."
+            "desc": "Синие машинки и грузовики на белом креме, имя и возраст в центре. Монохромный вариант — в основном оттенки синего.",
+            "desc_az": "Ağ krem üzərində mavi maşınlar və yük maşınları, mərkəzdə ad və yaş. Monoxrom variant — əsasən mavi çalarları.",
+            "desc_en": "Blue cars and trucks on white cream with a name and age in the centre. A monochrome version — mostly shades of blue."
         },
         {
             "slug": "bento-tort-guller-maryam",
@@ -2583,9 +2583,9 @@
             "seo_title": "Bento tort Güllər Maryam - Vanilla.az",
             "seo_desc": "Bento tort Güllər Maryam — Vanilla Cake-dən uşaq tortu. Ölçünü, biskviti və içliyi seçin — qalanını biz edirik. 25–60 ₼.",
             "created": 1788459553,
-            "desc": "Розовый торт с рядами кремовых роз и именем с надписью «1 month». Однотонный розовый — розы отличаются только рельефом.",
-            "desc_az": "Krem gül sıraları, ad və «1 month» yazısı ilə çəhrayı tort. Bir tonda çəhrayı — güllər yalnız relyeflə seçilir.",
-            "desc_en": "A pink cake with rows of piped roses, a name and “1 month”. All one shade of pink — only the relief distinguishes the roses."
+            "desc": "Розовый торт с рядами кремовых роз и именем с надписью «1 month». Два оттенка розового — розы ярче фона.",
+            "desc_az": "Krem gül sıraları, ad və «1 month» yazısı ilə çəhrayı tort. İki çalarda çəhrayı — güllər fondan parlaqdır.",
+            "desc_en": "A pink cake with rows of piped roses, a name and “1 month”. Two shades of pink — the roses are brighter than the background."
         },
         {
             "slug": "bento-tort-mamont-amine",
@@ -2609,9 +2609,9 @@
             "seo_title": "Bento tort Yarım il çəhrayı - Vanilla.az",
             "seo_desc": "Bento tort Yarım il çəhrayı — körpənin ayını qeyd etmək üçün tort. Biskvit və içlik seçimi, üzərində istədiyiniz ad. 25 ₼-dən.",
             "created": 1788459553,
-            "desc": "Розовый торт с пляжными деталями: солнце, мяч, зонтик, купальник и надпись про полгода. Летний вариант на шесть месяцев.",
-            "desc_az": "Çimərlik detalları ilə çəhrayı tort: günəş, top, çətir, mayo və yarım il yazısı. Altı ay üçün yay variantı.",
-            "desc_en": "A pink cake with beach details — sun, ball, parasol, swimsuit — and a half-year message. A summery six-month design."
+            "desc": "Розовый торт с пляжными деталями: солнце, мяч, зонтик, боди и надпись про полгода. Летний вариант на шесть месяцев.",
+            "desc_az": "Çimərlik detalları ilə çəhrayı tort: günəş, top, çətir, bodi və yarım il yazısı. Altı ay üçün yay variantı.",
+            "desc_en": "A pink cake with beach details — sun, ball, parasol, bodysuit — and a half-year message. A summery six-month design."
         },
         {
             "slug": "bento-tort-portagal-8-months",
@@ -2661,9 +2661,9 @@
             "seo_title": "Bento tort Göy qurşağı Selya - Vanilla.az",
             "seo_desc": "Bento tort Göy qurşağı Selya — uşaq üçün bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Ad və yazını pulsuz əlavə edirik.",
             "created": 1788459554,
-            "desc": "Кремовый торт, расписанный радугами, вишнями и звёздочками, с поздравлением по центру. Рисунок идёт и по бокам торта.",
-            "desc_az": "Göy qurşağı, albalı və ulduzlarla bəzədilmiş krem tort, mərkəzdə təbrik. Rəsm tortun yanlarına da keçir.",
-            "desc_en": "A cream cake painted with rainbows, cherries and stars, a greeting in the centre. The drawing continues down the sides."
+            "desc": "Кремовый торт, расписанный радугами, вишнями и цветочками, с поздравлением по центру. Рисунок идёт и по бокам торта.",
+            "desc_az": "Göy qurşağı, albalı və çiçəklərlə bəzədilmiş krem tort, mərkəzdə təbrik. Rəsm tortun yanlarına da keçir.",
+            "desc_en": "A cream cake painted with rainbows, cherries and flowers, a greeting in the centre. The drawing continues down the sides."
         },
         {
             "slug": "bento-tort-paltarlar-jeyla",
@@ -2674,9 +2674,9 @@
             "seo_title": "Bento tort Paltarlar Jeyla - Vanilla.az",
             "seo_desc": "Bento tort Paltarlar Jeyla — körpənin ayını qeyd etmək üçün tort. Biskvit və içlik seçimi, üzərində istədiyiniz ad. 25 ₼-dən.",
             "created": 1788459554,
-            "desc": "Детские вещи на верёвочке — боди, носочки, платьице — на пудровом торте. Нежный вариант на первый месяц и крестины.",
-            "desc_az": "İpdə uşaq paltarları — bodi, corab, don — pudra rəngli tort üzərində. İlk ay və vəftiz üçün zərif variant.",
-            "desc_en": "Baby clothes on a line — a bodysuit, socks, a dress — on a powder-toned cake. A gentle design for a first month or a christening."
+            "desc": "Детские вещи на верёвочке — боди, носочки, штанишки — на пудровом торте. Нежный вариант на первый месяц и крестины.",
+            "desc_az": "İpdə uşaq paltarları — bodi, corab, şalvar — pudra rəngli tort üzərində. İlk ay və vəftiz üçün zərif variant.",
+            "desc_en": "Baby clothes on a line — a bodysuit, socks, trousers — on a powder-toned cake. A gentle design for a first month or a christening."
         },
         {
             "slug": "bento-tort-dovsan-soraya",
@@ -2817,9 +2817,9 @@
             "seo_title": "Bento tort Boy or Girl Mavi və çəhrayı - Vanilla.az",
             "seo_desc": "Bento tort Boy or Girl Mavi və çəhrayı — körpənin cinsini elan etmək üçün tort. 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼.",
             "created": 1788287993,
-            "desc": "Голубые и розовые мазки крема и надпись «Boy or Girl?» с сердцем. Самый узнаваемый вариант для объявления пола.",
-            "desc_az": "Mavi və çəhrayı krem ləkələri, ürəklə «Boy or Girl?» yazısı. Cinsi elan etmək üçün ən tanınan variant.",
-            "desc_en": "Blue and pink brushstrokes of cream with “Boy or Girl?” and a heart. The most recognisable design for a gender reveal."
+            "desc": "Голубые и розовые мазки крема и надпись «Boy or Girl?» с сердечками. Самый узнаваемый вариант для объявления пола.",
+            "desc_az": "Mavi və çəhrayı krem ləkələri, ürəklərlə «Boy or Girl?» yazısı. Cinsi elan etmək üçün ən tanınan variant.",
+            "desc_en": "Blue and pink brushstrokes of cream with “Boy or Girl?” and two hearts. The most recognisable design for a gender reveal."
         },
         {
             "slug": "bento-tort-boy-or-girl-baba-olursan",
@@ -2921,9 +2921,9 @@
             "seo_title": "Bento tort foto Ürəklərlə - Vanilla.az",
             "seo_desc": "Bento tort foto Ürəklərlə — fotolu bento tort Bakıda: şəkli göndərin, üzərinə istədiyiniz yazını əlavə edək. Qiymət 25 ₼-dən.",
             "created": 1788286740,
-            "desc": "Фото во весь торт в кремовой рамке, красные сердца по бокам и поздравление. Рамку из крема делаем белой, розовой или цветной.",
-            "desc_az": "Krem çərçivədə bütün tortu tutan şəkil, yanlarda qırmızı ürəklər və təbrik. Çərçivəni ağ, çəhrayı və ya rəngli edirik.",
-            "desc_en": "A photo filling the cake inside a piped frame, red hearts at the sides and a greeting. The frame can be white, pink or coloured."
+            "desc": "Фото на половину торта в кремовой рамке, красные сердца по бокам и поздравление. Рамку из крема делаем белой, розовой или цветной.",
+            "desc_az": "Krem çərçivədə tortun yarısını tutan şəkil, yanlarda qırmızı ürəklər və təbrik. Çərçivəni ağ, çəhrayı və ya rəngli edirik.",
+            "desc_en": "A photo filling half the cake inside a piped frame, red hearts at the sides and a greeting. The frame can be white, pink or coloured."
         },
         {
             "slug": "bento-tort-foto-to-my-hero",
@@ -3038,9 +3038,9 @@
             "seo_title": "Bento tort foto Şahzadə - Vanilla.az",
             "seo_desc": "Bento tort foto Şahzadə — öz şəklinizlə bento tort. Krem üzərində yeməli boya ilə çap. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1788286741,
-            "desc": "Нарисованная принцесса в короне и красном платье, имя розовым сверху. Портрет можно сделать похожим на именинницу.",
-            "desc_az": "Taclı və qırmızı donlu şahzadə rəsmi, yuxarıda çəhrayı ilə ad. Portreti ad günü sahibinə oxşar edə bilərik.",
-            "desc_en": "A drawn princess in a crown and red dress, with a name in pink above. The portrait can be made to resemble the birthday girl."
+            "desc": "Нарисованная принцесса в короне и красном платье, имя красным сверху. Портрет можно сделать похожим на именинницу.",
+            "desc_az": "Taclı və qırmızı donlu şahzadə rəsmi, yuxarıda qırmızı ilə ad. Portreti ad günü sahibinə oxşar edə bilərik.",
+            "desc_en": "A drawn princess in a crown and red dress, with a name in red above. The portrait can be made to resemble the birthday girl."
         },
         {
             "slug": "bento-tort-foto-anime",
@@ -3220,9 +3220,9 @@
             "seo_title": "Bento tort foto Taro kartları - Vanilla.az",
             "seo_desc": "Bento tort foto Taro kartları — bento tort öz fotonuzla. Ölçünü, biskviti və içliyi seçin — şəkli yeməli boya ilə çap edirik.",
             "created": 1788286742,
-            "desc": "Три карты таро — Влюблённые, Солнце и Мир — с красными надписями сверху и снизу. Необычный подарок для тех, кто увлекается картами.",
-            "desc_az": "Üç taro kartı — Aşiqlər, Günəş və Dünya — yuxarıda və aşağıda qırmızı yazılarla. Kartlarla maraqlananlara qeyri-adi hədiyyə.",
-            "desc_en": "Three tarot cards — the Lovers, the Sun and the World — with red lettering above and below. An unusual gift for anyone into the cards."
+            "desc": "Три карты таро — Влюблённые, Солнце и Императрица — с красными надписями сверху и снизу. Необычный подарок для тех, кто увлекается картами.",
+            "desc_az": "Üç taro kartı — Aşiqlər, Günəş və İmperatriça — yuxarıda və aşağıda qırmızı yazılarla. Kartlarla maraqlananlara qeyri-adi hədiyyə.",
+            "desc_en": "Three tarot cards — the Lovers, the Sun and the Empress — with red lettering above and below. An unusual gift for anyone into the cards."
         },
         {
             "slug": "bento-tort-foto-precious-kitty",
@@ -3259,9 +3259,9 @@
             "seo_title": "Bento tort foto Şəkilli hədiyyə - Vanilla.az",
             "seo_desc": "Bento tort foto Şəkilli hədiyyə — şəkilli bento tort. Yeməli çap, biskvit və içlik seçimi, şəxsi yazı. 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼.",
             "created": 1788286743,
-            "desc": "Фотография во весь торт и поздравление рукописным шрифтом сверху. Кадр печатаем как есть — можно и в полный рост.",
-            "desc_az": "Bütün tortu tutan şəkil və yuxarıda əlyazma şriftlə təbrik. Kadrı olduğu kimi çap edirik.",
-            "desc_en": "A photograph filling the whole cake with a handwritten greeting above. We print the shot as it is, full-length if you like."
+            "desc": "Фотография на полторта и поздравление рукописным шрифтом сбоку. Кадр печатаем как есть — можно и в полный рост.",
+            "desc_az": "Tortun yarısını tutan şəkil və yanında əlyazma şriftlə təbrik. Kadrı olduğu kimi çap edirik.",
+            "desc_en": "A photograph filling half the cake with a handwritten greeting beside it. We print the shot as it is, full-length if you like."
         },
         {
             "slug": "bento-tort-love",
@@ -3311,9 +3311,9 @@
             "seo_title": "Bento tort bantik Rose - Vanilla.az",
             "seo_desc": "Bento tort bantik Rose — atlaz bantlı bento tort. 750–800 q (3–4 nəfər) 35 ₼, 1200–1500 q (7–8 nəfər) 60 ₼. Krem və lent rəngini öz tədbirinizə uyğun seçirik.",
             "created": 1788079525,
-            "desc": "Кремовый торт с розовыми атласными лентами и розовой надписью с именем. Нежная версия серии — без чёрного.",
-            "desc_az": "Çəhrayı atlaz lentlər və adlı çəhrayı yazı ilə krem tort. Seriyanın zərif versiyası — qarasız.",
-            "desc_en": "A cream cake with pink satin ribbons and a name in pink. The gentle version of the series — no black at all."
+            "desc": "Кремовый торт с розовыми атласными лентами и золотой надписью с именем. Нежная версия серии — без чёрного.",
+            "desc_az": "Çəhrayı atlaz lentlər və adlı qızılı yazı ilə krem tort. Seriyanın zərif versiyası — qarasız.",
+            "desc_en": "A cream cake with pink satin ribbons and a name in gold. The gentle version of the series — no black at all."
         },
         {
             "slug": "bento-tort-bantik-ivory",
@@ -3376,9 +3376,9 @@
             "seo_title": "Bento set Sky - Vanilla.az",
             "seo_desc": "Bento set Sky — bento set: hər qonağa öz dizaynı və öz yazısı. 3 mini bento 75 ₼, 4 mini bento 100 ₼. Bakıda əvvəlcədən sifarişlə hazırlanır.",
             "created": 1788079433,
-            "desc": "Сет из четырёх мини-бенто в голубой гамме: портрет, знак зодиака, горы и поздравление. Собираем под характер того, кому дарите.",
-            "desc_az": "Mavi rənglərdə dörd mini bento dəsti: portret, bürc, dağlar və təbrik. Hədiyyə alanın xarakterinə uyğun yığırıq.",
-            "desc_en": "A set of four mini bentos in blue: a portrait, a star sign, mountains and a greeting. We assemble it around the character of the person receiving it."
+            "desc": "Сет из трёх мини-бенто в голубой гамме: портрет, знак зодиака, лыжи и поздравление. Собираем под характер того, кому дарите.",
+            "desc_az": "Mavi rənglərdə üç mini bento dəsti: portret, bürc, xizəklər və təbrik. Hədiyyə alanın xarakterinə uyğun yığırıq.",
+            "desc_en": "A set of three mini bentos in blue: a portrait, a star sign, skis and a greeting. We assemble it around the character of the person receiving it."
         },
         {
             "slug": "cake-to-go-minimal",
@@ -3389,9 +3389,9 @@
             "seo_title": "Cake to go Minimal - Vanilla.az",
             "seo_desc": "Cake to go Minimal — cake to go: stəkanda mini tort, taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼. Bakı üzrə çatdırılma.",
             "created": 1788079788,
-            "desc": "Набор стаканчиков с чёрной каллиграфией: «happy birthday», имя, дата и свечи. Без цвета — только линия и текст.",
-            "desc_az": "Qara kalliqrafiya ilə stəkan dəsti: «happy birthday», ad, tarix və şamlar. Rəngsiz — yalnız xətt və mətn.",
-            "desc_en": "A cup set in black calligraphy: “happy birthday”, a name, a date and candles. No colour — just line and text."
+            "desc": "Набор стаканчиков с чёрной каллиграфией: «happy birthday», имя, дата и свечи. Почти без цвета — линия, текст и красные акценты.",
+            "desc_az": "Qara kalliqrafiya ilə stəkan dəsti: «happy birthday», ad, tarix və şamlar. Az rəng — xətt, mətn və qırmızı detallar.",
+            "desc_en": "A cup set in black calligraphy: “happy birthday”, a name, a date and candles. Barely any colour — line, text and a few red accents."
         },
         {
             "slug": "cake-to-go-princess",
@@ -3415,9 +3415,9 @@
             "seo_title": "Cake to go Daisy - Vanilla.az",
             "seo_desc": "Cake to go Daisy — cake to go: stəkanda mini tort, taxta qaşıq və şam komplektdə. 2 ədəd 170–190 q 25 ₼, 2 ədəd 270–290 q 30 ₼. Bakı üzrə çatdırılma.",
             "created": 1788079788,
-            "desc": "Стаканчик с зелёным полем и белыми ромашками, надпись «hello 5 months». Летний вариант с деревянной ложечкой в комплекте.",
-            "desc_az": "Yaşıl sahə və ağ papatyalarla stəkan, «hello 5 months» yazısı. Komplektdə taxta qaşıqla yay variantı.",
-            "desc_en": "A cup with a green meadow and white daisies, reading “hello 5 months”. A summery design, wooden spoon included."
+            "desc": "Два стаканчика: зелёное поле с белыми ромашками и надпись «hello 6 months». Летний вариант с деревянной ложечкой в комплекте.",
+            "desc_az": "İki stəkan: ağ papatyalı yaşıl sahə və «hello 6 months» yazısı. Komplektdə taxta qaşıqla yay variantı.",
+            "desc_en": "Two cups: a green meadow with white daisies, and “hello 6 months”. A summery design, wooden spoon included."
         },
         {
             "slug": "cake-to-go-blue",
@@ -3597,9 +3597,9 @@
             "seo_title": "Bento tort Baby 1 month - Vanilla.az",
             "seo_desc": "Bento tort Baby 1 month — tədbiriniz üçün bento tort: 3 ölçü (25, 35 və 60 ₼), vanil, şokolad və ya red velvet biskvit, şəxsi yazı.",
             "created": 1788189529,
-            "desc": "Малыш на лошадке-качалке в голубом и сиреневом, с именем и надписью «1 month». Имя пишем любое — кириллицей или латиницей.",
-            "desc_az": "Mavi və yasəmən rənglərdə yellənən atda körpə, adı və «1 month» yazısı. Adı istənilən əlifba ilə yazırıq.",
-            "desc_en": "A baby on a rocking horse in blue and lilac, with a name and a “1 month” message. We write any name, in Cyrillic or Latin letters."
+            "desc": "Сиреневый динозаврик в голубой скорлупке, с именем и надписью «1 month». Имя пишем любое — кириллицей или латиницей.",
+            "desc_az": "Mavi yumurta qabığında yasəməni dinozavr balası, adı və «1 month» yazısı. Adı istənilən əlifba ilə yazırıq.",
+            "desc_en": "A lilac baby dinosaur in a blue eggshell, with a name and a “1 month” message. We write any name, in Cyrillic or Latin letters."
         },
         {
             "slug": "bento-tort-baby-4-months",
@@ -3623,9 +3623,9 @@
             "seo_title": "Bento tort Baby 10 months — dizayn 2 - Vanilla.az",
             "seo_desc": "Bento tort Baby 10 months — tədbiriniz üçün bento tort: 3 ölçü (25, 35 və 60 ₼), vanil, şokolad və ya red velvet biskvit, şəxsi yazı.",
             "created": 1788189530,
-            "desc": "Зелёный лягушонок с цветком в лапке на белом торте, надпись «10 months». Тот случай, когда торт смешит гостей ещё до разрезания.",
-            "desc_az": "Ağ tort üzərində əlində çiçək tutan yaşıl qurbağa və «10 months» yazısı. Kəsilməmişdən qonaqları güldürən tort.",
-            "desc_en": "A green frog holding a flower on a white cake, with “10 months”. The kind of cake that makes guests smile before it is even cut."
+            "desc": "Зелёный лягушонок с ростком-листиком на белом торте, надпись «10 months». Тот случай, когда торт смешит гостей ещё до разрезания.",
+            "desc_az": "Ağ tort üzərində başında cücərti olan yaşıl qurbağa və «10 months» yazısı. Kəsilməmişdən qonaqları güldürən tort.",
+            "desc_en": "A green frog with a leafy sprout on a white cake, with “10 months”. The kind of cake that makes guests smile before it is even cut."
         },
         {
             "slug": "bento-tort-baby-1-year",
@@ -3844,9 +3844,9 @@
             "seo_title": "Bento tort Happy Birthday 4-X — dizayn 12 - Vanilla.az",
             "seo_desc": "Bento tort Happy Birthday 4-X — mini bento tortlardan ibarət set. 75 ₼ (3 ədəd) və ya 100 ₼ (4 ədəd), Bakıda sifarişlə. Şəxsi yazı ilə.",
             "created": 1788189536,
-            "desc": "Тёмно-синий сет из четырёх мини-бенто с белыми надписями и жемчужной каймой. Строгая гамма — часто заказывают мужчинам.",
-            "desc_az": "Ağ yazılar və inci haşiyə ilə tünd mavi dörd mini bento dəsti. Ciddi rəng — çox vaxt kişilərə sifariş edirlər.",
-            "desc_en": "A navy set of four mini bentos with white lettering and pearl borders. A formal palette — frequently ordered for men."
+            "desc": "Тёмно-синий сет из четырёх мини-бенто с белыми надписями и каймой из кремовых звёздочек. Строгая гамма — часто заказывают мужчинам.",
+            "desc_az": "Ağ yazılar və ulduz formalı krem haşiyə ilə tünd mavi dörd mini bento dəsti. Ciddi rəng — çox vaxt kişilərə sifariş edirlər.",
+            "desc_en": "A navy set of four mini bentos with white lettering and piped star borders. A formal palette — frequently ordered for men."
         },
         {
             "slug": "bento-tort-happy-birthday-4-x-3",
@@ -3935,9 +3935,9 @@
             "seo_title": "Bento tort bantik heart - Vanilla.az",
             "seo_desc": "Bento tort bantik heart — bant bəzəkli bento tort, 35–60 ₼. Rəng, biskvit və içlik seçimi, üzərində şəxsi yazı.",
             "created": 1788189537,
-            "desc": "Кремовое сердце с золотой надписью и двумя чёрными атласными бантами. Юбилейный вариант — цифру ставим любую.",
-            "desc_az": "Qızılı yazı və iki qara atlaz bantla krem ürək. Yubiley variantı — istənilən rəqəmi qoyuruq.",
-            "desc_en": "A cream heart with gold lettering and two black satin bows. An anniversary design — any number you like."
+            "desc": "Кремовое сердце с золотой надписью и пятью чёрными атласными бантами. Юбилейный вариант — цифру ставим любую.",
+            "desc_az": "Qızılı yazı və beş qara atlaz bantla krem ürək. Yubiley variantı — istənilən rəqəmi qoyuruq.",
+            "desc_en": "A cream heart with gold lettering and five black satin bows. An anniversary design — any number you like."
         },
         {
             "slug": "bento-tort-bantik-4",
@@ -3948,9 +3948,9 @@
             "seo_title": "Bento tort bantik — dizayn 4 - Vanilla.az",
             "seo_desc": "Bento tort bantik — bantlı bento tort Bakıda. İki ölçü: 3–4 nəfər 35 ₼, 7–8 nəfər 60 ₼. Əvvəlcədən sifarişlə.",
             "created": 1788189537,
-            "desc": "Кремовый торт с розовым бантом и розовой надписью-пожеланием. Мягкая гамма — светлый крем плюс один акцентный цвет.",
-            "desc_az": "Çəhrayı bant və çəhrayı arzu yazısı ilə krem tort. Yumşaq rənglər — açıq krem üstəgəl bir vurğu rəngi.",
-            "desc_en": "A cream cake with a pink bow and a pink wish written across it. A soft palette: pale cream plus one accent colour."
+            "desc": "Кремовый торт с розовыми бантами и розовой надписью-пожеланием. Мягкая гамма — светлый крем плюс один акцентный цвет.",
+            "desc_az": "Çəhrayı bantlar və çəhrayı arzu yazısı ilə krem tort. Yumşaq rənglər — açıq krem üstəgəl bir vurğu rəngi.",
+            "desc_en": "A cream cake with pink bows and a pink wish written across it. A soft palette: pale cream plus one accent colour."
         },
         {
             "slug": "bento-tort-bantik-heart",
@@ -3974,8 +3974,8 @@
             "seo_title": "Bento tort bantik — dizayn 5 - Vanilla.az",
             "seo_desc": "Bento tort bantik — zərif bantikli bento tort. 35 ₼-dən 60 ₼-dək, lentin rəngini özünüz seçirsiniz.",
             "created": 1788189538,
-            "desc": "Белый торт с крупной цифрой чёрным и двумя атласными бантами по бокам. Цифру ставим любую — от 18 до 60.",
-            "desc_az": "Qara iri rəqəm və yanlarda iki atlaz bantla ağ tort. İstənilən rəqəmi qoyuruq — 18-dən 60-a.",
+            "desc": "Белый торт с крупной цифрой чёрным и четырьмя атласными бантами по бокам. Цифру ставим любую — от 18 до 60.",
+            "desc_az": "Qara iri rəqəm və yanlarda dörd atlaz bantla ağ tort. İstənilən rəqəmi qoyuruq — 18-dən 60-a.",
             "desc_en": "A white cake with a large black number and satin bows at the sides. Any number you like, from 18 to 60."
         },
         {
@@ -4000,9 +4000,9 @@
             "seo_title": "Bento tort bantik — dizayn 7 - Vanilla.az",
             "seo_desc": "Bento tort bantik — zərif bantikli bento tort. 35 ₼-dən 60 ₼-dək, lentin rəngini özünüz seçirsiniz. Fərdi dizayn.",
             "created": 1788189538,
-            "desc": "Кремовый торт в винтажном стиле: рельефные завитки, жемчужная кайма и два чёрных атласных банта. Число или надпись — золотом по центру.",
-            "desc_az": "Vintage üslubda krem tort: relyefli burulmalar, inci haşiyə və iki qara atlaz bant. Rəqəm və ya yazı — mərkəzdə qızılı ilə.",
-            "desc_en": "A cream cake in vintage style: piped scrolls, a pearl border and two black satin bows. A number or message in gold at the centre."
+            "desc": "Кремовый торт в винтажном стиле: рельефные завитки, рюши и пять чёрных атласных бантов. Число или надпись — золотом по центру.",
+            "desc_az": "Vintage üslubda krem tort: relyefli burulmalar, büzməli haşiyə və beş qara atlaz bant. Rəqəm və ya yazı — mərkəzdə qızılı ilə.",
+            "desc_en": "A cream cake in vintage style: piped scrolls, ruffles and five black satin bows. A number or message in gold at the centre."
         },
         {
             "slug": "bento-tort-baby-3-months",
@@ -4078,9 +4078,9 @@
             "seo_title": "Bento tort Bear - Vanilla.az",
             "seo_desc": "Bento tort Bear — hər tədbir üçün bento tort. Qiymət 25–60 ₼, içlik seçimi, tortun üzərində şəxsi yazı.",
             "created": 1788189540,
-            "desc": "Бирюзовый торт с медвежонком в праздничном колпаке и звёздочками вокруг. В комплекте делаем второй мини-торт с поздравлением на крышке коробки.",
-            "desc_az": "Bayram papağında ayıcıq və ulduzlarla firuzəyi tort. Qutunun qapağında təbrik yazılan ikinci mini tortu da edirik.",
-            "desc_en": "A turquoise cake with a bear in a party hat and little stars around. We can add a second mini cake with a greeting on the box lid."
+            "desc": "Бирюзовый торт с медвежонком в праздничном колпаке и звёздочками вокруг. В комплекте делаем второй мини-торт с поздравлением.",
+            "desc_az": "Bayram papağında ayıcıq və ulduzlarla firuzəyi tort. Üzərində təbrik yazılan ikinci mini tortu da edirik.",
+            "desc_en": "A turquoise cake with a bear in a party hat and little stars around. We can add a second mini cake with a greeting on top."
         },
         {
             "slug": "bento-tort-hbd-color",
@@ -4117,9 +4117,9 @@
             "seo_title": "Bento tort Sən hamıdan yaxşısan - Vanilla.az",
             "seo_desc": "Bento tort Sən hamıdan yaxşısan — əl işi bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Biskvit, içlik və yazı sizin seçiminizlə.",
             "created": 1788189541,
-            "desc": "Белый торт с надписью в три строки и красным сердцем — только слова, без рисунка. Текст пишем ваш, на русском или азербайджанском.",
-            "desc_az": "Üç sətirlik yazı və qırmızı ürəklə ağ tort — yalnız söz, şəkilsiz. Mətni siz deyirsiniz.",
-            "desc_en": "A white cake with a three-line message and a red heart — words only, no picture. We write your own text, in Russian or Azerbaijani."
+            "desc": "Белый торт с надписью в четыре строки и красным сердцем — только слова, без рисунка. Текст пишем ваш, на русском или азербайджанском.",
+            "desc_az": "Dörd sətirlik yazı və qırmızı ürəklə ağ tort — yalnız söz, şəkilsiz. Mətni siz deyirsiniz.",
+            "desc_en": "A white cake with a four-line message and a red heart — words only, no picture. We write your own text, in Russian or Azerbaijani."
         },
         {
             "slug": "bento-tort-vinni-pux",
@@ -4130,9 +4130,9 @@
             "seo_title": "Bento tort Vinni Pux - Vanilla.az",
             "seo_desc": "Bento tort Vinni Pux — bento tort Bakıda: ölçünü, biskviti və içliyi seçin, üzərinə istədiyiniz yazını yazaq. 25 ₼-dən.",
             "created": 1788189541,
-            "desc": "Винни-Пух на жёлтом торте с именем и надписью «3 месяца». Месяц и имя меняем — дизайн подходит до трёх лет.",
-            "desc_az": "Sarı tort üzərində Vinni Pux, ad və «3 ay» yazısı. Ayı və adı dəyişirik — dizayn üç yaşadək uyğundur.",
-            "desc_en": "Winnie-the-Pooh on a yellow cake with a name and “3 months”. We change the month and the name — the design works up to age three."
+            "desc": "Винни-Пух на белом торте с именем и надписью «3 месяца». Месяц и имя меняем — дизайн подходит до трёх лет.",
+            "desc_az": "Ağ tort üzərində Vinni Pux, ad və «3 ay» yazısı. Ayı və adı dəyişirik — dizayn üç yaşadək uyğundur.",
+            "desc_en": "Winnie-the-Pooh on a white cake with a name and “3 months”. We change the month and the name — the design works up to age three."
         },
         {
             "slug": "bento-tort-pig-pepa",
@@ -4169,9 +4169,9 @@
             "seo_title": "Bento tort Bear — dizayn 2 - Vanilla.az",
             "seo_desc": "Bento tort Bear — Vanilla Cake bento tortu. 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Bakıda sifarişlə hazırlanır.",
             "created": 1788189542,
-            "desc": "Розовый торт с медвежонком-мороженым и разноцветной посыпкой. Яркий и простой — частый выбор на детский день рождения.",
-            "desc_az": "Dondurma şəklində ayıcıq və rəngli səpmə ilə çəhrayı tort. Parlaq və sadə — uşaq ad günlərinin tez-tez seçimi.",
-            "desc_en": "A pink cake with an ice-cream bear and colourful sprinkles. Bright and simple — a frequent pick for a child’s birthday."
+            "desc": "Розовый торт с белым медвежонком и разноцветной посыпкой. Яркий и простой — частый выбор на детский день рождения.",
+            "desc_az": "Ağ ayıcıq və rəngli səpmə ilə çəhrayı tort. Parlaq və sadə — uşaq ad günlərinin tez-tez seçimi.",
+            "desc_en": "A pink cake with a white bear and colourful sprinkles. Bright and simple — a frequent pick for a child’s birthday."
         },
         {
             "slug": "bento-tort-chicken",
@@ -4182,9 +4182,9 @@
             "seo_title": "Bento tort chicken - Vanilla.az",
             "seo_desc": "Bento tort chicken — əl işi bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Biskvit, içlik və yazı sizin seçiminizlə.",
             "created": 1788189542,
-            "desc": "Жёлтый цыплёнок с розовыми щёчками — торт-мордочка без лишнего декора. Делаем парой: два одинаковых мини-бенто в двух коробках.",
-            "desc_az": "Çəhrayı yanaqlı sarı cücə — artıq bəzəksiz üz tortu. Cüt edirik: iki eyni mini bento, iki qutuda.",
-            "desc_en": "A yellow chick with pink cheeks — a face cake with no extra decor. We can make it as a pair: two identical mini bentos in two boxes."
+            "desc": "Жёлтый цыплёнок с розовыми щёчками — торт-мордочка без лишнего декора. Делаем парой: большой торт и мини-бенто в двух коробках.",
+            "desc_az": "Çəhrayı yanaqlı sarı cücə — artıq bəzəksiz üz tortu. Cüt edirik: böyük tort və mini bento, iki qutuda.",
+            "desc_en": "A yellow chick with pink cheeks — a face cake with no extra decor. We can make it as a pair: a larger cake and a mini bento in two boxes."
         },
         {
             "slug": "bento-tort-goat",
@@ -4234,9 +4234,9 @@
             "seo_title": "Bento tort Grass - Vanilla.az",
             "seo_desc": "Bento tort Grass — hər tədbir üçün bento tort. Qiymət 25–60 ₼, içlik seçimi, tortun üzərində şəxsi yazı.",
             "created": 1788189543,
-            "desc": "Фиолетовый торт, целиком покрытый кремовыми розетками, с глазами-жемчужинами. Фактурный вариант — выглядит объёмнее обычной ровной заливки.",
-            "desc_az": "Tamamilə krem rozetlərlə örtülmüş bənövşəyi tort, inci gözlərlə. Fakturalı variant — adi hamar səthdən daha həcmli görünür.",
-            "desc_en": "A purple cake covered entirely in cream rosettes, with pearl eyes. A textured design that looks fuller than a smooth finish."
+            "desc": "Фиолетовый торт, целиком покрытый кремовыми нитями, с сахарными глазками. Фактурный вариант — выглядит объёмнее обычной ровной заливки.",
+            "desc_az": "Tamamilə krem tellərlə örtülmüş bənövşəyi tort, şəkər gözlərlə. Fakturalı variant — adi hamar səthdən daha həcmli görünür.",
+            "desc_en": "A purple cake covered entirely in cream strands, with candy eyes. A textured design that looks fuller than a smooth finish."
         },
         {
             "slug": "bento-tort-lion",
@@ -4312,9 +4312,9 @@
             "seo_title": "Bento tort Kreativ — dizayn 2 - Vanilla.az",
             "seo_desc": "Bento tort Kreativ — tədbiriniz üçün bento tort: 3 ölçü (25, 35 və 60 ₼), vanil, şokolad və ya red velvet biskvit, şəxsi yazı.",
             "created": 1788189545,
-            "desc": "Сиреневый торт с шуточной надписью в две строки — вместо картинки только текст. Фразу пишем вашу: от поддержки до дружеской подколки.",
-            "desc_az": "İki sətirlik zarafat yazısı ilə yasəmən rəngli tort — şəkil yox, yalnız mətn. İfadəni siz seçirsiniz.",
-            "desc_en": "A lilac cake with a two-line joke instead of a picture — text only. We write your own phrase, from encouragement to a friendly jab."
+            "desc": "Сиреневый торт с шуточной надписью из двух фраз — вместо картинки только текст. Фразу пишем вашу: от поддержки до дружеской подколки.",
+            "desc_az": "İki cümləlik zarafat yazısı ilə yasəmən rəngli tort — şəkil yox, yalnız mətn. İfadəni siz seçirsiniz.",
+            "desc_en": "A lilac cake with a two-part joke instead of a picture — text only. We write your own phrase, from encouragement to a friendly jab."
         },
         {
             "slug": "bento-tort-pink-heart",
@@ -4325,9 +4325,9 @@
             "seo_title": "Bento tort Pink Heart - Vanilla.az",
             "seo_desc": "Bento tort Pink Heart — tədbiriniz üçün bento tort: 3 ölçü (25, 35 və 60 ₼), vanil, şokolad və ya red velvet biskvit, şəxsi yazı.",
             "created": 1788189545,
-            "desc": "Торт-сердце в розовом креме с именем и датой красным. Дату ставим вашу — день знакомства, свадьбы или рождения.",
-            "desc_az": "Çəhrayı kremdə ürək tortu, qırmızı ilə ad və tarix. Tarixi siz deyirsiniz — tanışlıq, toy və ya doğum günü.",
-            "desc_en": "A heart-shaped cake in pink cream with a name and a date in red. We put in your date — when you met, married or were born."
+            "desc": "Торт-сердце в розовом креме с надписью «SHMILY» и датой красным. Дату ставим вашу — день знакомства, свадьбы или рождения.",
+            "desc_az": "Çəhrayı kremdə ürək tortu, qırmızı ilə «SHMILY» yazısı və tarix. Tarixi siz deyirsiniz — tanışlıq, toy və ya doğum günü.",
+            "desc_en": "A heart-shaped cake in pink cream with “SHMILY” and a date in red. We put in your date — when you met, married or were born."
         },
         {
             "slug": "bento-tort-hbd-blue",
@@ -4403,9 +4403,9 @@
             "seo_title": "Bento tort White dog - Vanilla.az",
             "seo_desc": "Bento tort White dog — hər tədbir üçün bento tort. Qiymət 25–60 ₼, içlik seçimi, tortun üzərində şəxsi yazı.",
             "created": 1788189547,
-            "desc": "Белая собачка с высунутым языком и кремовой «шерстью» по краю. Фактурный торт — вся поверхность в мелких завитках.",
-            "desc_az": "Dili çıxmış ağ it və kənarında krem «tük». Fakturalı tort — bütün səth xırda burulmalarda.",
-            "desc_en": "A white dog with its tongue out and piped cream “fur” around the rim. A textured cake — the whole surface is tiny curls."
+            "desc": "Белая собачка с высунутым языком и кремовой «шерстью» по краю. Лаконичный торт — гладкая поверхность без лишнего декора.",
+            "desc_az": "Dili çıxmış ağ it və kənarında krem «tük». Lakonik tort — hamar səth, artıq bəzək yoxdur.",
+            "desc_en": "A white dog with its tongue out and piped cream “fur” around the rim. A minimal cake — a smooth surface with no extra decoration."
         },
         {
             "slug": "bento-tort-sweety-dog",
@@ -4455,9 +4455,9 @@
             "seo_title": "Bento tort Thank you with love - Vanilla.az",
             "seo_desc": "Bento tort Thank you with love — əl işi bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Biskvit, içlik və yazı sizin seçiminizlə.",
             "created": 1788189549,
-            "desc": "Кремовый торт с жемчужной каймой и красной надписью «thank you with love». Торт-благодарность: учителю, врачу, коллеге.",
-            "desc_az": "İnci haşiyə və qırmızı «thank you with love» yazısı ilə krem tort. Təşəkkür tortu: müəllimə, həkimə, kollegaya.",
-            "desc_en": "A cream cake with a pearl border and “thank you with love” in red. A thank-you cake for a teacher, a doctor or a colleague."
+            "desc": "Кремовый торт с россыпью мелких сердечек и красной надписью «thank you with love». Торт-благодарность: учителю, врачу, коллеге.",
+            "desc_az": "Xırda ağ ürəkciklər və qırmızı «thank you with love» yazısı ilə krem tort. Təşəkkür tortu: müəllimə, həkimə, kollegaya.",
+            "desc_en": "A cream cake scattered with tiny hearts and “thank you with love” in red. A thank-you cake for a teacher, a doctor or a colleague."
         },
         {
             "slug": "bento-tort-hbd-my-man",
@@ -4520,9 +4520,9 @@
             "seo_title": "Bento tort Love you - Vanilla.az",
             "seo_desc": "Bento tort Love you — əl işi bento tort. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Biskvit, içlik və yazı sizin seçiminizlə.",
             "created": 1788189551,
-            "desc": "Кремовый торт с голубым пятном и надписью «love you» синим кремом. Минимализм: две детали и ничего лишнего.",
-            "desc_az": "Krem rəngli tort, mavi ləkə və mavi kremlə «love you» yazısı. Minimalizm: iki detal, artıq heç nə.",
-            "desc_en": "A cream cake with a blue wash and “love you” piped in blue. Minimal: two details and nothing more."
+            "desc": "Кремовый торт с голубым пятном и надписью «love you» белым кремом. Минимализм: две детали и ничего лишнего.",
+            "desc_az": "Krem rəngli tort, mavi ləkə və ağ kremlə «love you» yazısı. Minimalizm: iki detal, artıq heç nə.",
+            "desc_en": "A cream cake with a blue wash and “love you” piped in white. Minimal: two details and nothing more."
         },
         {
             "slug": "bento-tort-baby",
@@ -4533,9 +4533,9 @@
             "seo_title": "Bento tort Baby - Vanilla.az",
             "seo_desc": "Bento tort Baby — tədbiriniz üçün bento tort: 3 ölçü (25, 35 və 60 ₼), vanil, şokolad və ya red velvet biskvit, şəxsi yazı.",
             "created": 1788189551,
-            "desc": "Персиковый бенто-торт с лицом малыша: пухлые щёки, соска и синий хохолок. Забирают на выписку из роддома и на первый месяц.",
-            "desc_az": "Körpə üzü ilə şaftalı rəngli bento tort: dolu yanaqlar, əmzik və mavi saç. Doğum evindən çıxış və ilk ay üçün alırlar.",
-            "desc_en": "A peach bento cake with a baby’s face: round cheeks, a dummy and a blue tuft of hair. Ordered for coming home from hospital and for the first month."
+            "desc": "Персиковый бенто-торт с лицом малыша: пухлые щёки, хохолок и голубая надпись «I love u sooo much». Забирают на выписку из роддома и на первый месяц.",
+            "desc_az": "Körpə üzü ilə şaftalı rəngli bento tort: dolu yanaqlar, saç qıvrımı və mavi «I love u sooo much» yazısı. Doğum evindən çıxış və ilk ay üçün alırlar.",
+            "desc_en": "A peach bento cake with a baby’s face: round cheeks, a tuft of hair and “I love u sooo much” in blue. Ordered for coming home from hospital and for the first month."
         },
         {
             "slug": "bento-tort-our-365-days",
@@ -4598,9 +4598,9 @@
             "seo_title": "Bento tort Sevgilim - Vanilla.az",
             "seo_desc": "Bento tort Sevgilim — hər tədbir üçün bento tort. Qiymət 25–60 ₼, içlik seçimi, tortun üzərində şəxsi yazı.",
             "created": 1788189554,
-            "desc": "Белый торт, засыпанный красными сердцами, с розовой надписью в центре. Подан в крафтовой обёртке — фотогеничный вариант для сюрприза.",
-            "desc_az": "Qırmızı ürəklərlə örtülmüş ağ tort, mərkəzdə çəhrayı yazı. Kraft bükümdə — sürpriz üçün fotogenik variant.",
-            "desc_en": "A white cake covered in red hearts with pink lettering in the middle. Served in kraft wrapping — a photogenic surprise."
+            "desc": "Белый торт, засыпанный красными сердцами, с красной надписью в центре. Подан в крафтовой обёртке — фотогеничный вариант для сюрприза.",
+            "desc_az": "Qırmızı ürəklərlə örtülmüş ağ tort, mərkəzdə qırmızı yazı. Kraft bükümdə — sürpriz üçün fotogenik variant.",
+            "desc_en": "A white cake covered in red hearts with red lettering in the middle. Served in kraft wrapping — a photogenic surprise."
         },
         {
             "slug": "bento-tort-urek-2",
@@ -4650,9 +4650,9 @@
             "seo_title": "Bento tort sevgi - Vanilla.az",
             "seo_desc": "Bento tort sevgi — bento tort Bakıda: ölçünü, biskviti və içliyi seçin, üzərinə istədiyiniz yazını yazaq. 25 ₼-dən.",
             "created": 1788189556,
-            "desc": "Мятный торт с парой влюблённых ёжиков и сердечками между ними. Поздравление пишем на русском, азербайджанском или английском.",
-            "desc_az": "Aralarında ürəklər olan aşiq kirpi cütlüyü ilə nanə rəngli tort. Təbriki üç dildən istənilənində yazırıq.",
-            "desc_en": "A mint cake with a pair of hedgehogs in love and hearts between them. We write the greeting in Russian, Azerbaijani or English."
+            "desc": "Мятный торт с парой влюблённых совушек и сердечками между ними. Поздравление пишем на русском, азербайджанском или английском.",
+            "desc_az": "Aralarında ürəklər olan aşiq bayquş cütlüyü ilə nanə rəngli tort. Təbriki üç dildən istənilənində yazırıq.",
+            "desc_en": "A mint cake with a pair of owls in love and hearts between them. We write the greeting in Russian, Azerbaijani or English."
         },
         {
             "slug": "bento-tort-happy-birthday",
@@ -4689,9 +4689,9 @@
             "seo_title": "Bento tort qalaktika - Vanilla.az",
             "seo_desc": "Bento tort qalaktika — Vanilla Cake bento tortu. 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Bakıda sifarişlə hazırlanır.",
             "created": 1788189557,
-            "desc": "Тёмно-синий торт-космос: золотые звёзды, месяц, красные сердечки и надпись «to the moon and back». Для признания, годовщины или дня рождения того, кто любит небо.",
-            "desc_az": "Tünd mavi kosmos tortu: qızılı ulduzlar, ay, qırmızı ürəklər və «to the moon and back» yazısı. Sevgi etirafı, ildönümü və ad günü üçün.",
-            "desc_en": "A deep blue galaxy cake: gold stars, a crescent moon, red hearts and a “to the moon and back” message. For a confession, an anniversary or a stargazer’s birthday."
+            "desc": "Тёмно-синий торт-космос: золотые звёзды, месяц, красное сердечко и надпись «to the moon and back». Для признания, годовщины или дня рождения того, кто любит небо.",
+            "desc_az": "Tünd mavi kosmos tortu: qızılı ulduzlar, ay, qırmızı ürək və «to the moon and back» yazısı. Sevgi etirafı, ildönümü və ad günü üçün.",
+            "desc_en": "A deep blue galaxy cake: gold stars, a crescent moon, a red heart and a “to the moon and back” message. For a confession, an anniversary or a stargazer’s birthday."
         },
         {
             "slug": "cake-to-go-baby-born",
@@ -4702,9 +4702,9 @@
             "seo_title": "Cake to go «Baby born» — körpə üçün dəst | Vanilla.az",
             "seo_desc": "Cake To Go mini tort sifarişi – vanil, şokolad və red velvet əsaslı fərdi mini tortlar. Bakı üzrə sifarişlə hazırlanır.",
             "created": 1788189558,
-            "desc": "Набор стаканчиков на рождение малыша: коляска, погремушка, соска и мишки в голубой и розовой гамме. Берут в роддом и на выписку.",
-            "desc_az": "Körpənin doğumu üçün stəkan dəsti: uşaq arabası, zınqırov, əmzik və ayıcıqlar, mavi və çəhrayı rənglərdə. Doğum evinə aparırlar.",
-            "desc_en": "A cup set for a new baby: a pram, a rattle, a dummy and teddies in blue and pink. Taken to the maternity hospital and for coming home."
+            "desc": "Набор стаканчиков на рождение малыша: бутылочка, кубики, соска и мишки в голубой и белой гамме. Берут в роддом и на выписку.",
+            "desc_az": "Körpənin doğumu üçün stəkan dəsti: süd şüşəsi, kubiklər, əmzik və ayıcıqlar, mavi və ağ rənglərdə. Doğum evinə aparırlar.",
+            "desc_en": "A cup set for a new baby: a bottle, baby blocks, a dummy and teddies in blue and white. Taken to the maternity hospital and for coming home."
         },
         {
             "slug": "cake-to-go-halloween",
@@ -4728,9 +4728,9 @@
             "seo_title": "Cake to go – Flowers | Vanilla.az",
             "seo_desc": "Cake to go – Flowers — cake to go: stəkanda mini tort, taxta qaşıq və şam komplektdə. 2 ədəd 25 ₼-dən.",
             "created": 1788189559,
-            "desc": "Два стаканчика с мелкими цветами — мятными и жёлтыми — на белом креме. Самый спокойный набор: без надписей, только цветы.",
-            "desc_az": "Ağ krem üzərində xırda nanə və sarı çiçəklərlə iki stəkan. Ən sakit dəst: yazısız, yalnız çiçəklər.",
-            "desc_en": "Two cups with small mint and yellow flowers on white cream. The calmest set: no lettering, just blossoms."
+            "desc": "Два стаканчика с мелкими цветами — голубыми и розовыми — на белом креме. Самый спокойный набор: без надписей, только цветы.",
+            "desc_az": "Ağ krem üzərində xırda mavi və çəhrayı çiçəklərlə iki stəkan. Ən sakit dəst: yazısız, yalnız çiçəklər.",
+            "desc_en": "Two cups with small blue and pink flowers on white cream. The calmest set: no lettering, just blossoms."
         },
         {
             "slug": "cake-to-go-school-2",
@@ -4810,9 +4810,9 @@
             "seo_title": "Cake to go – Happi birthday 6x | Vanilla.az",
             "seo_desc": "Cake to go – Happi birthday 6x — stəkanda mini tort, dəstdə 2 ədəd. 170–190 q 25 ₼, 270–290 q 30 ₼. Qaşıq və şam daxildir.",
             "created": 1788079787,
-            "desc": "Набор из шести стаканчиков в пастельной гамме: свечи, шарики, мороженое и пожелания. Хватает на небольшую компанию.",
-            "desc_az": "Pastel rənglərdə altı stəkanlıq dəst: şamlar, şarlar, dondurma və arzular. Kiçik şirkət üçün kifayətdir.",
-            "desc_en": "A set of six cups in pastel shades: candles, balloons, ice cream and good wishes. Enough for a small group."
+            "desc": "Набор из шести стаканчиков в пастельной гамме: свечи, шарик, хлопушка и пожелания. Хватает на небольшую компанию.",
+            "desc_az": "Pastel rənglərdə altı stəkanlıq dəst: şamlar, şar, konfetti fişəngi və arzular. Kiçik şirkət üçün kifayətdir.",
+            "desc_en": "A set of six cups in pastel shades: candles, a balloon, a party popper and good wishes. Enough for a small group."
         },
         {
             "slug": "cake-to-go-happi-birthday-3",
@@ -4849,9 +4849,9 @@
             "seo_title": "Cake to go – Hearts | Vanilla.az",
             "seo_desc": "Cake to go – Hearts — özünlə götürmək üçün stəkanda tort. Dəst 2 ədəd: 170–190 q 25 ₼ və ya 270–290 q 30 ₼.",
             "created": 1788189561,
-            "desc": "Два стаканчика в пудрово-розовом с парой кремовых сердец на каждом. Минимальный набор для романтического повода.",
-            "desc_az": "Hər birində bir cüt krem ürək olan pudra-çəhrayı iki stəkan. Romantik hal üçün minimal dəst.",
-            "desc_en": "Two cups in powder pink, each with a pair of cream hearts. A minimal set for a romantic occasion."
+            "desc": "Два стаканчика — розовый и белый — с парой кремовых сердец на каждом. Минимальный набор для романтического повода.",
+            "desc_az": "Hər birində bir cüt krem ürək olan iki stəkan: biri çəhrayı, biri ağ. Romantik hal üçün minimal dəst.",
+            "desc_en": "Two cups, one pink and one white, each with a pair of cream hearts. A minimal set for a romantic occasion."
         },
         {
             "slug": "cake-to-go-happi-birthday",
