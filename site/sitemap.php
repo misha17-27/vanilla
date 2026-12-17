@@ -42,6 +42,7 @@ $add('/reyler/',           $pageStamp('reviews.php'),     'weekly',  '0.6');
 $add('/faq/',              $pageStamp('faq.php'),         'monthly', '0.5');
 $add('/haqqimizda/',       $pageStamp('about.php'),       'monthly', '0.5');
 $add('/elaqe/',            $pageStamp('contact.php'),     'monthly', '0.5');
+$add('/tort-catdirilmasi/', $pageStamp('delivery.php'),    'monthly', '0.7');
 
 // Блог: список статей меняется с каждой новой статьёй
 $posts = blog_posts();

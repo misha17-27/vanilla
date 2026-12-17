@@ -361,8 +361,9 @@ function search_product_docs(): array
     $names = search_lang_names();
     $docs = [];
     foreach ($PRODUCTS as $i => $p) {
-        $cats = array_unique(array_merge([(string)$p['type']], array_map('strval', (array)($p['also'] ?? [])),
-            isset($p['kind']) ? [(string)$p['kind']] : []));
+        // свой раздел, дополнительные (also), списки items разделов и вид (kind):
+        // торт из списка раздела «14 февраля» находится и по «14 февраля»
+        $cats = array_unique(array_merge(product_cats($p), isset($p['kind']) ? [(string)$p['kind']] : []));
         $f = [];
         for ($l = 0; $l < 3; $l++) {
             [$core, $label] = $names['p'][$i][$l] ?? ['', ''];

@@ -87,11 +87,13 @@ if (burger && menu) {
   function apply(cat, scroll) {
     var shown = 0;
     cards.forEach(function (c) {
-      var ok = !cat || c.dataset.cat === cat;
+      // data-cat — все разделы торта через пробел: торт может стоять в нескольких
+      var ok = !cat || (' ' + (c.dataset.cat || '') + ' ').indexOf(' ' + cat + ' ') > -1;
       c.hidden = !ok;
       if (ok) shown++;
     });
-    tiles.forEach(function (tl) { tl.classList.toggle('on', (tl.dataset.cat || '') === cat); });
+    // плитка data-link (раздел-подборка) ведёт на свою страницу и в фильтре не участвует
+    tiles.forEach(function (tl) { tl.classList.toggle('on', !tl.hasAttribute('data-link') && (tl.dataset.cat || '') === cat); });
     if (empty) empty.hidden = shown > 0;
     if (scroll) {
       var top = nav.getBoundingClientRect().top + window.pageYOffset - 90;
@@ -101,7 +103,7 @@ if (burger && menu) {
 
   nav.addEventListener('click', function (e) {
     var tile = e.target.closest('.cat-tile');
-    if (!tile || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (!tile || tile.hasAttribute('data-link') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     var cat = tile.dataset.cat || '';
     history.replaceState(null, '', cat ? '#' + cat : location.pathname);
@@ -392,14 +394,33 @@ if (langBoxes.length) {
   var fText = document.getElementById('f-text');
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtDate(d) { return pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  // Особые часы в отдельные дни (8 Марта и т.п.): {"2027-03-08": ["14:00", "19:00"]}.
+  // Перекрывают правила дня недели и открывают день, если это не разовый выходной.
+  var special = cfg.special || {};
+  function specialOf(d) {
+    var sp = d ? special[isoDate(d)] : null;
+    return sp && sp.length === 2 ? sp : null;
+  }
+  var dayNote = document.getElementById('day-note');
   // Слоты времени: будни/по умолчанию 11:00–20:00, суббота — только 11:00–14:00
   function refreshSlots() {
     var wd = selDate ? selDate.getDay() : -1;
+    var sp = specialOf(selDate);
     var lastStart  = wd === 6 ? 13 : 19;   // суббота — выдача до 14:00
     var firstStart = wd === 1 ? 17 : 11;   // понедельник — не раньше 17:00
+    if (sp) {                               // особый день — свои часы
+      firstStart = parseInt(sp[0], 10);
+      lastStart = parseInt(sp[1], 10) - 1;
+    }
     var cur = timeSel.value;
     var html = '<option value="">' + timeSel.options[0].textContent + '</option>';
-    if (monNote) monNote.hidden = wd !== 1;
+    if (monNote) monNote.hidden = wd !== 1 || !!sp;
+    if (dayNote) {
+      dayNote.hidden = !sp;
+      if (sp) dayNote.querySelector('span').textContent = (dayNote.getAttribute('data-tpl') || '')
+        .replace('{date}', fmtDate(selDate)).replace('{from}', sp[0]).replace('{to}', sp[1]);
+    }
     for (var h = firstStart; h <= lastStart; h++) {
       var v = h + ':00–' + (h + 1) + ':00';
       html += '<option' + (v === cur ? ' selected' : '') + '>' + v + '</option>';
@@ -407,12 +428,14 @@ if (langBoxes.length) {
     timeSel.innerHTML = html;
   }
   var boltNote = document.getElementById('bolt-note');
+  var otherHint = document.getElementById('other-hint');
   function toggleFields() {
     rowAddress.hidden = dlSel.value !== 'courier';
     if (boltNote) boltNote.hidden = dlSel.value !== 'bolt';
     var other = fOther.checked;
     rowRname.hidden = !other;
     rowRphone.hidden = !other;
+    if (otherHint) otherHint.hidden = !other;   // ссылка «как заказать из другой страны»
   }
   function update() {
     var size = cfg.sizes[sizeSel.selectedIndex];
@@ -674,13 +697,14 @@ if (langBoxes.length) {
   update();
 
   // Календарь желаемой даты. Выходные приходят из админки: постоянные дни недели
-  // и разовые даты — их клиент выбрать не может.
+  // и разовые даты — их клиент выбрать не может. День с особыми часами открыт,
+  // если его не закрыли разовым выходным (те же правила — day_closed() в config.php).
   var offWeekly = cfg.weekly || [0];
   var offDates  = cfg.closed || [];
   function isClosed(dt) {
-    if (offWeekly.indexOf(dt.getDay()) > -1) return true;
-    var iso = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
-    return offDates.indexOf(iso) > -1;
+    if (offDates.indexOf(isoDate(dt)) > -1) return true;
+    if (specialOf(dt)) return false;
+    return offWeekly.indexOf(dt.getDay()) > -1;
   }
 
   var dateBtn = document.getElementById('opt-date');
@@ -691,7 +715,17 @@ if (langBoxes.length) {
   var calPrev = document.getElementById('cal-prev');
   var calNext = document.getElementById('cal-next');
   if (dateBtn && cal) {
-    var today = new Date(); today.setHours(0, 0, 0, 0);
+    // «Сегодня» — по времени Баку (GMT+4), а не по часам посетителя: так из другой страны
+    // ближайшая и последняя даты те же, что в текстах сайта и в чат-боте
+    var today = (function () {
+      try {
+        var v = {};
+        new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Baku', year: 'numeric', month: 'numeric', day: 'numeric' })
+          .formatToParts(new Date()).forEach(function (x) { v[x.type] = x.value; });
+        if (+v.year && +v.month && +v.day) return new Date(+v.year, +v.month - 1, +v.day);
+      } catch (err) {}
+      var d = new Date(); d.setHours(0, 0, 0, 0); return d;
+    })();
     // Минимум 1 полный день на подготовку: сегодня заказ — завтра нельзя, ближайшая дата — послезавтра
     var minD = new Date(today); minD.setDate(minD.getDate() + 2);
     var maxD = new Date(today); maxD.setDate(maxD.getDate() + 60);

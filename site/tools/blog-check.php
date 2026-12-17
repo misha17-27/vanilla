@@ -25,7 +25,7 @@ foreach (glob($SITE . '/content/blog/*.json') as $f) {
 }
 $cats = categories();
 // Все адреса сайта, на которые можно ссылаться из статьи
-$PATHS = array_fill_keys(['/', '/bolme/bento-tort/', '/bolme/cake-to-go/', '/terkibler/', '/reyler/', '/konstruktor/', '/haqqimizda/', '/faq/', '/elaqe/', '/blog/'], 1);
+$PATHS = array_fill_keys(['/', '/bolme/bento-tort/', '/bolme/cake-to-go/', '/terkibler/', '/reyler/', '/konstruktor/', '/haqqimizda/', '/faq/', '/elaqe/', '/tort-catdirilmasi/', '/blog/'], 1);
 foreach ($cats as $c) if (($c['page'] ?? '') === 'own') $PATHS[cat_path($c)] = 1;
 foreach ($PRODUCTS_BY_SLUG as $s => $_) $PATHS["/mehsul/$s/"] = 1;
 foreach ($all as $s => $_) $PATHS["/blog/$s/"] = 1;

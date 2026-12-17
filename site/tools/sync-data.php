@@ -5,6 +5,9 @@
  * Правило простое: всё, что правили в админке, остаётся серверным — такие
  * записи помечены полем edited. Остальное подтягивается из репозитория:
  * новые товары и категории добавляются, нетронутые — обновляются.
+ * В правленых записях категорий и SEO новые поля из репозитория всё равно
+ * добавляются (существующие не перезаписываются), а поля категорий, которых
+ * в админке нет (items, faq, abroad, h1 — CAT_REPO_FIELDS), всегда берутся из репозитория.
  *
  * Запускается из .cpanel.yml:  php tools/sync-data.php /home/vanilla/public_html
  * Заказы, пользователи, расписание и настройки не трогаются никогда.
@@ -77,6 +80,9 @@ if ($a && $b) {
 }
 
 // ---------- категории: добавляем новые ключи ----------
+// Поля раздела, которые правятся только в репозитории (в админке их нет): список тортов
+// items, вопросы faq*, блок «из другой страны» abroad, заголовок страницы h1*
+const CAT_REPO_FIELDS = ['items', 'faq', 'faq_ru', 'faq_az', 'faq_en', 'abroad', 'h1', 'h1_ru', 'h1_az', 'h1_en'];
 $a = readJson("$src/categories.json");
 $b = readJson("$dst/categories.json");
 if ($a && $b) {
@@ -87,8 +93,14 @@ if ($a && $b) {
         if (!isset($byRepo[$c['key']])) continue;
         if (!empty($c['edited'])) {
             // правили в админке: свои поля не трогаем, но новые поля (например, cover) добавляем
-            $missing = array_diff_key($byRepo[$c['key']], $c);
-            if ($missing) { $c += $missing; $upd++; }
+            $before = json_encode($c);
+            $c += array_diff_key($byRepo[$c['key']], $c);
+            // поля, которых в админке нет, ведём только в репозитории: обновляем и убираем вслед за ним
+            foreach (CAT_REPO_FIELDS as $rf) {
+                if (array_key_exists($rf, $byRepo[$c['key']])) $c[$rf] = $byRepo[$c['key']][$rf];
+                else unset($c[$rf]);
+            }
+            if (json_encode($c) !== $before) $upd++;
             continue;
         }
         if (json_encode($c) !== json_encode($byRepo[$c['key']])) { $c = $byRepo[$c['key']]; $upd++; }
@@ -109,7 +121,11 @@ if ($a && $b) {
 
 // ---------- SEO и тексты ----------
 // Новые ключи добавляем. Существующие обновляем из репозитория, но только если
-// их не правили в админке: при сохранении она ставит пометку edited.
+// их не правили в админке: при сохранении она ставит пометку edited. В правленом ключе
+// добавляем только поля, которых на сервере нет (например, title_ru и desc_ru), — свои
+// не трогаем. Поле SEO, очищенное в админке, хранится пустым (seo_row() в admin/index.php),
+// поэтому деплой его не вернёт. В ключах, сохранённых в админке до декабря 2026, пустых
+// полей RU/EN нет: туда деплой допишет RU/EN, если они есть в репозитории.
 foreach (['seo.json', 'texts.json'] as $file) {
     $a = readJson("$src/$file");
     $b = readJson("$dst/$file");
@@ -118,7 +134,12 @@ foreach (['seo.json', 'texts.json'] as $file) {
     $added = $upd = 0;
     foreach ($a as $k => $v) {
         if (!array_key_exists($k, $b)) { $b[$k] = $v; $added++; continue; }
-        if (is_array($b[$k]) && !empty($b[$k]['edited'])) continue;   // правил человек — не трогаем
+        if (is_array($b[$k]) && !empty($b[$k]['edited'])) {   // правил человек — его поля не трогаем
+            if (is_array($v)) foreach ($v as $k2 => $v2) {
+                if (!array_key_exists($k2, $b[$k])) { $b[$k][$k2] = $v2; $added++; }
+            }
+            continue;
+        }
         if (is_array($v) && is_array($b[$k])) {
             foreach ($v as $k2 => $v2) {
                 if (!array_key_exists($k2, $b[$k])) { $b[$k][$k2] = $v2; $added++; }

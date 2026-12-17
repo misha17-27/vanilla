@@ -136,11 +136,12 @@ $catTiles[] = [u('/bolme/cake-to-go/'), $t['nav_ctg'], cat_cover('ctg')];
 </section>
 
 <?php
-// Секции в порядке из админки (home_order() в config.php). У секций с тортами фон
+// Секции в порядке из админки (home_order() в config.php; в сезон его раздел — первым,
+// home_order_view()). У секций с тортами фон
 // чередуется сам — кремовый / белый, как бы их ни переставили.
 $bandN = 0;
 $band = function () use (&$bandN): string { return $bandN++ % 2 ? '' : ' band-cream'; };
-foreach (home_order() as $sec):
+foreach (home_order_view() as $sec):
 if ($sec === 'occasions'): ?>
 <!-- Occasions -->
 <section class="section" style="padding-bottom:80px">
@@ -167,7 +168,8 @@ if ($sec === 'occasions'): ?>
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v9M12 21c0-3-2-5-5-5M12 21c0-3 2-5 5-5"/><circle cx="12" cy="7.5" r="2"/><circle cx="8.7" cy="5.8" r="2"/><circle cx="15.3" cy="5.8" r="2"/><circle cx="10" cy="9.4" r="2"/><circle cx="14" cy="9.4" r="2"/></svg></span>
         <span><?= e($t['occ4']) ?></span>
       </a>
-      <a class="occ" href="<?= e(u('/blog/sevgililer-gunu-tortu/')) ?>">
+      <?php // 14 Февраля: раздел, если он есть, иначе статья блога ?>
+      <a class="occ" href="<?= e(isset(categories()['14fevral']) ? cat_link('14fevral') : u('/blog/sevgililer-gunu-tortu/')) ?>">
         <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11Z"/></svg></span>
         <span><?= e($t['occ5']) ?></span>
       </a>
@@ -258,10 +260,11 @@ if ($sec === 'occasions'): ?>
         <?php $ownDesc = trim((string)($ownCat['desc_' . $lang] ?? $ownCat['desc'] ?? '')); ?>
         <?php if ($ownDesc !== ''): ?><p><?= e($ownDesc) ?></p><?php endif; ?>
       </div>
-      <a class="btn btn-ghost" href="<?= e(cat_url($ownCat)) ?>"><?= e($t['btn_all_bento']) ?></a>
+      <?php // у сезонного раздела кнопка ведёт в сам раздел и так и называется ?>
+      <a class="btn btn-ghost" href="<?= e(cat_url($ownCat)) ?>"><?= e($t[isset(SEASONS[$ownCat['key']]) ? 'btn_all_cat' : 'btn_all_bento']) ?></a>
     </div>
     <div class="pgrid">
-      <?php foreach (array_slice($ownItems, 0, 8) as $p) product_card($p); ?>
+      <?php foreach (array_slice($ownItems, 0, 8) as $p) product_card($p, true, null, (string)$ownCat['key']); ?>
     </div>
   </div>
 </section>

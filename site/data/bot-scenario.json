@@ -22,9 +22,9 @@
             "en": "That's too long — please keep it under {max} characters."
         },
         "bad_phone": {
-            "ru": "Похоже, в номере ошибка. Напишите его в виде +994 55 123 45 67.",
-            "az": "Deyəsən, nömrədə səhv var. Onu +994 55 123 45 67 şəklində yazın.",
-            "en": "That number doesn't look right. Please write it like +994 55 123 45 67."
+            "ru": "Похоже, в номере ошибка. Напишите номер с кодом страны после «+»: например +994 55 123 45 67 или +44 7700 900123. Местный номер можно и без кода: 055 123 45 67.",
+            "az": "Deyəsən, nömrədə səhv var. Nömrəni ölkə kodu ilə, «+» işarəsindən sonra yazın: məsələn, +994 55 123 45 67 və ya +44 7700 900123. Yerli nömrəni kodsuz da yaza bilərsiniz: 055 123 45 67.",
+            "en": "That number doesn't look right. Please write it with the country code after “+”, for example +994 55 123 45 67 or +44 7700 900123. A local Azerbaijani number also works without the code: 055 123 45 67."
         },
         "bad_date": {
             "ru": "Не получилось разобрать дату. Напишите её так: 31.10 — или выберите из списка.",
@@ -45,6 +45,11 @@
             "ru": "{date} у нас выходной. Выберите, пожалуйста, другой день.",
             "az": "{date} istirahət günümüzdür. Zəhmət olmasa, başqa gün seçin.",
             "en": "We're closed on {date}. Please choose another day."
+        },
+        "special_note": {
+            "ru": "В этот день у нас особые часы: выдача с {from} до {to}.",
+            "az": "Həmin gün xüsusi iş saatlarımız var: təhvil vaxtı {from}–{to}.",
+            "en": "We have special hours that day: handover from {from} to {to}."
         },
         "monday_note": {
             "ru": "В понедельник самая ранняя выдача — 17:00: в воскресенье выходной, торты печём с утра.",

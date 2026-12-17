@@ -1,5 +1,5 @@
-/* Новогоднее оформление: гирлянда под шапкой, снег и ссылка в верхней строке.
-   Подключается, только когда оно включено в админке («Контакты и карта» → «Новый год»). */
+/* Новогоднее оформление: гирлянда под шапкой и снег (ссылка в верхней строке — в style.css).
+   Подключается, только когда оно включено в админке («Контакты и карта» → «Сезоны»). */
 
 /* Гирлянда: провод — повторяющийся узор с шагом 56px, лампочка — в нижней точке каждого провиса */
 .ny-garland{position:absolute;left:0;right:0;top:100%;height:28px;display:flex;overflow:hidden;pointer-events:none;z-index:2;
@@ -20,10 +20,6 @@ html.menu-open .ny-garland{display:none}
 
 /* Снег рисует assets/ny.js; холст под шапкой (у неё z-index 80) и под окнами */
 .ny-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:79}
-
-/* Ссылка на новогодний раздел в верхней розовой строке */
-.ny-bar{display:inline-flex;align-items:center;gap:7px}
-.ny-bar svg{width:14px;height:14px;flex:none}
 
 @media (prefers-reduced-motion: reduce){.ny-garland i{animation:none}}
 @media print{.ny-garland,.ny-snow{display:none}}

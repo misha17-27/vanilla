@@ -15,5 +15,8 @@ site/data/bot/
 site/data/users.json
 site/data/security.json
 site/data/blog/
+# настройки из админки (контакты, сезоны, порядок секций главной) живут только на сервере;
+# файл в репозитории деплой скопировал бы на сервер, где его ещё нет (cp -n)
+site/data/settings.json
 # готовый словарь поиска (includes/search.php) — собирается сам
 site/data/search-index.cache*

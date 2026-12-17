@@ -206,6 +206,7 @@ $routes = [
     '/haqqimizda/'         => 'about.php',
     '/faq/'                => 'faq.php',
     '/elaqe/'              => 'contact.php',
+    '/tort-catdirilmasi/'  => 'delivery.php',   // доставка по Баку и заказ из другой страны
     '/axtaris/'            => 'search.php',
 ];
 

@@ -87,8 +87,11 @@ schema_add([
     ],
 ]);
 
-// похожие: тот же тип, без текущего
-$related = array_values(array_filter(products_of($prod['type']), fn($p) => $p['slug'] !== $slug));
+// похожие: тот же тип (и торты, кому этот тип добавлен в also), без текущего. Не через
+// products_of(): список items праздничного раздела сюда не берём — ссылки «Похожие дизайны»
+// на страницах товаров от него не меняются
+$related = array_values(array_filter($PRODUCTS, fn($p) => $p['slug'] !== $slug
+    && ($p['type'] === $prod['type'] || in_array($prod['type'], (array)($p['also'] ?? []), true))));
 // порядок постоянный для каждого торта: одни и те же ссылки при каждом заходе поискового робота
 usort($related, fn($a, $b) => crc32($slug . $a['slug']) <=> crc32($slug . $b['slug']));
 $related = array_slice($related, 0, 4);
@@ -179,6 +182,20 @@ require __DIR__ . '/includes/header.php';
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="17" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
           <span><?= e($t['pd_note']) ?></span>
         </div>
+        <?php
+        // Под заказом: как заказать из другой страны и праздничные разделы, в чьём списке
+        // items стоит этот торт («Подходит к 14 февраля →», текст — lang-ключ pd_fits_{ключ})
+        $prodFits = [];
+        foreach (cat_items_index()[$prod['slug']] ?? [] as $fk) {
+            $fc = categories()[$fk] ?? null;
+            if ($fk === $prod['type'] || !isset($t['pd_fits_' . $fk]) || !$fc || ($fc['page'] ?? '') !== 'own') continue;
+            $prodFits[] = [cat_url($fc), $t['pd_fits_' . $fk]];
+        }
+        ?>
+        <p class="prod-links">
+          <a href="<?= e(u('/tort-catdirilmasi/')) ?>"><?= e($t['pd_abroad']) ?> →</a>
+          <?php foreach ($prodFits as [$fUrl, $fLbl]): ?><a href="<?= e($fUrl) ?>"><?= e($fLbl) ?> →</a><?php endforeach; ?>
+        </p>
         <ul class="prod-perks">
           <li><?= e($t['u1t']) ?></li>
           <li><?= e($t['u2t']) ?></li>
@@ -231,7 +248,7 @@ require __DIR__ . '/includes/header.php';
       <h2><?= e($t['related_h']) ?></h2>
     </div>
     <div class="pgrid">
-      <?php foreach ($related as $p) product_card($p); ?>
+      <?php foreach ($related as $p) product_card($p, true, null, (string)$prod['type']); ?>
     </div>
     <?php endif; ?>
   </div>
@@ -276,6 +293,7 @@ window.PROD_CFG = <?= json_encode([
     'csrf'    => $_SESSION['csrf'],
     'closed'  => load_schedule()['closed'],
     'weekly'  => load_schedule()['weekly'],
+    'special' => (object)load_schedule()['special'],   // особые часы: дата => [с, до]
     'design'  => $t['wa_design'],
     'errors'  => [
         'type'    => $t['up_e_type'],

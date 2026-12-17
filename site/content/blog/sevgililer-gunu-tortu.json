@@ -59,7 +59,7 @@
       },
       {
         "type": "p",
-        "text": "Цена бенто зависит только от размера, а не от сложности рисунка: торт с одним сердцем и торт с нарисованной парой стоят одинаково. Торт с фотографией — тоже по цене обычного бенто, а надпись мы делаем бесплатно. Все дизайны собраны в [каталоге бенто-тортов](/bolme/bento-tort/) — любой из них повторим с вашей надписью."
+        "text": "Цена бенто зависит только от размера, а не от сложности рисунка: торт с одним сердцем и торт с нарисованной парой стоят одинаково. Торт с фотографией — тоже по цене обычного бенто, а надпись мы делаем бесплатно. Все дизайны собраны в [каталоге бенто-тортов](/bolme/bento-tort/), а торты к празднику — в подборке [бенто-тортов на 14 февраля](/bolme/14-fevral-tortlari/); любой из них повторим с вашей надписью."
       },
       {
         "type": "h2",
@@ -93,6 +93,12 @@
           "bento-tort-mozaika",
           "bento-tort-love-you"
         ]
+      },
+      {
+        "type": "cta",
+        "target": "cat:14fevral",
+        "title": "Все бенто-торты на 14 февраля",
+        "text": "Сердца, «люблю», фото пары и Cake to go на двоих — любой бенто-дизайн сделаем в нужном размере и с вашей надписью."
       },
       {
         "type": "h2",
@@ -189,7 +195,7 @@
       },
       {
         "type": "p",
-        "text": "Проверьте, на какой день недели выпадает праздник: воскресенье у нас выходной. Если 14 февраля приходится на воскресенье, как в 2027 году, закажите торт на субботу, 13 февраля, — в этот день его можно получить с 11:00 до 14:00, — или на вечер понедельника, 15 февраля, начиная с 17:00."
+        "text": "Проверьте, на какой день недели выпадает праздник: воскресенье у нас выходной. В 2027 году 14 февраля — воскресенье, поэтому торты ко Дню влюблённых мы доставляем в субботу, 13 февраля, с 11:00 до 14:00. Заказ принимаем минимум за два дня, так что последний день, чтобы заказать торт к 13 февраля, — 11 февраля."
       },
       {
         "type": "ol",
@@ -202,6 +208,10 @@
       {
         "type": "p",
         "text": "Курьер, Bolt Delivery или самовывоз, часы получения и подтверждение заказа — всё это по шагам разобрано в статье [как заказать торт в Баку](/blog/tort-sifarisi/). А если вы отмечаете не 14 февраля, а свою дату — день знакомства или свадьбы, — загляните в статью о [тортах на годовщину отношений и свадьбы](/blog/ildonumu-tortu/)."
+      },
+      {
+        "type": "p",
+        "text": "А если вслед за 14 февраля вы готовите подарок к 8 Марта, идеи собраны в статье [о торте на 8 марта](/blog/8-mart-tortu/), а готовые дизайны — в разделе [бенто-тортов на 8 марта](/bolme/8-mart-tortlari/)."
       },
       {
         "type": "cta",
@@ -219,7 +229,7 @@
         "items": [
           {
             "q": "За сколько дней заказывать торт на 14 февраля?",
-            "a": "Самая ранняя дата в форме — через два дня, но к 14 февраля лучше бронировать раньше: в праздничную неделю свободные дни разбирают быстрее. И проверьте день недели — в воскресенье мы не работаем."
+            "a": "Самая ранняя дата в форме — через два дня, но к 14 февраля лучше бронировать раньше: в праздничную неделю свободные дни разбирают быстрее. В 2027 году 14 февраля — воскресенье, наш выходной: торты к празднику доставляем в субботу, 13 февраля, а последний день заказа — 11 февраля."
           },
           {
             "q": "Сколько стоит торт на День святого Валентина?",
@@ -227,11 +237,15 @@
           },
           {
             "q": "Можно ли заказать торт в форме сердца?",
-            "a": "Да, в каталоге есть торты в форме сердца — например, в розовом креме с именем и датой. Форма сердца стоит дороже круглого бенто, поэтому точную цену уточним при заказе."
+            "a": "Да, в каталоге есть торты в форме сердца — например в розовом креме с именем и датой. Стоит такой торт столько же, сколько круглый бенто того же размера."
           },
           {
             "q": "Можно ли напечатать на торте наше совместное фото?",
             "a": "Да. Фото печатаем съедобной краской на креме, а стоит такой торт столько же, сколько обычный бенто. Можно поставить один снимок или два рядом, в полароидных рамках."
+          },
+          {
+            "q": "Можно ли заказать торт на 14 февраля, если я живу в другой стране?",
+            "a": "Да. Выберите торт, в форме заказа отметьте «Получатель — другой человек» и укажите его имя и телефон, а свой номер — с кодом страны. Перед доставкой пришлём вам фото торта, а получатель цену не увидит; если не знаете точный адрес, мы позвоним получателю и уточним его. Подробнее — на странице о [доставке торта по Баку из любой страны](/tort-catdirilmasi/)."
           }
         ]
       },
@@ -297,7 +311,7 @@
       },
       {
         "type": "p",
-        "text": "Bentonun qiyməti yalnız ölçüdən asılıdır, rəsmin mürəkkəbliyindən yox: bir ürəkli tort da, cütlük rəsmi olan tort da eyni qiymətədir. Fotolu tort adi bento ilə eyni qiymətədir, yazı isə pulsuzdur. Bütün dizaynlar [bento tortlar kataloqunda](/bolme/bento-tort/) toplanıb — istənilənini sizin yazınızla hazırlayarıq."
+        "text": "Bentonun qiyməti yalnız ölçüdən asılıdır, rəsmin mürəkkəbliyindən yox: bir ürəkli tort da, cütlük rəsmi olan tort da eyni qiymətədir. Fotolu tort adi bento ilə eyni qiymətədir, yazı isə pulsuzdur. Bütün dizaynlar [bento tortlar kataloqunda](/bolme/bento-tort/), bayrama uyğun tortlar isə [14 Fevral bento tortları](/bolme/14-fevral-tortlari/) bölməsində toplanıb — istənilənini sizin yazınızla hazırlayarıq."
       },
       {
         "type": "h2",
@@ -331,6 +345,12 @@
           "bento-tort-mozaika",
           "bento-tort-love-you"
         ]
+      },
+      {
+        "type": "cta",
+        "target": "cat:14fevral",
+        "title": "Bütün 14 Fevral bento tortları",
+        "text": "Ürəklər, «sevirəm», cütlük fotosu və iki nəfərlik Cake to go — istənilən bento dizaynını lazımi ölçüdə və sizin yazınızla hazırlayarıq."
       },
       {
         "type": "h2",
@@ -427,7 +447,7 @@
       },
       {
         "type": "p",
-        "text": "Bayramın həftənin hansı gününə düşdüyünə baxın: bazar günü istirahət edirik. 14 fevral, 2027-ci ildə olduğu kimi, bazar gününə düşürsə, tortu şənbəyə, 13 fevrala sifariş edin — həmin gün onu 11:00-dan 14:00-dək almaq olar — və ya bazar ertəsi axşamına, 15 fevrala, saat 17:00-dan sonraya."
+        "text": "Bayramın həftənin hansı gününə düşdüyünə baxın: bazar günü istirahət edirik. 2027-ci ildə 14 fevral bazar gününə düşür, ona görə Sevgililər Günü tortlarını 13 fevral, şənbə günü 11:00-dan 14:00-dək çatdırırıq. Sifarişi ən azı iki gün əvvəl qəbul edirik, yəni 13 fevrala tort sifariş etmək üçün son gün 11 fevraldır."
       },
       {
         "type": "ol",
@@ -440,6 +460,10 @@
       {
         "type": "p",
         "text": "Kuryer, Bolt Delivery və ya özün götür, təhvil saatları və sifarişin təsdiqi — bütün bunları [Bakıda tort sifarişi](/blog/tort-sifarisi/) haqqında məqaləmizdə addım-addım izah etmişik. 14 fevralı deyil, öz tarixinizi — tanışlıq və ya toy gününüzü — qeyd edirsinizsə, [münasibət və toy ildönümü tortları](/blog/ildonumu-tortu/) haqqında məqaləmizə baxın."
+      },
+      {
+        "type": "p",
+        "text": "14 fevraldan sonra 8 Mart hədiyyəsinə hazırlaşırsınızsa, ideyalar [8 Mart tortu](/blog/8-mart-tortu/) haqqında məqalədə, hazır dizaynlar isə [8 Mart bento tortları](/bolme/8-mart-tortlari/) bölməsindədir."
       },
       {
         "type": "cta",
@@ -457,7 +481,7 @@
         "items": [
           {
             "q": "14 fevral tortunu neçə gün əvvəl sifariş etmək lazımdır?",
-            "a": "Formada ən erkən tarix iki gün sonradır, amma 14 fevral üçün daha tez bron etmək yaxşıdır: bayram həftəsində boş günlər tez tutulur. Həftənin gününə də baxın — bazar günü işləmirik."
+            "a": "Formada ən erkən tarix iki gün sonradır, amma 14 fevral üçün daha tez bron etmək yaxşıdır: bayram həftəsində boş günlər tez tutulur. 2027-ci ildə 14 fevral bazar gününə, yəni istirahət günümüzə düşür: bayram tortlarını 13 fevral, şənbə günü çatdırırıq, sifariş üçün son gün isə 11 fevraldır."
           },
           {
             "q": "Sevgililər günü tortunun qiyməti nə qədərdir?",
@@ -465,11 +489,15 @@
           },
           {
             "q": "Ürək formalı tort sifariş etmək olarmı?",
-            "a": "Bəli, kataloqda ürək formalı tortlar var — məsələn, çəhrayı kremdə ad və tarix yazılmış tort. Ürək forması dairəvi bentodan baha başa gəlir, ona görə dəqiq qiyməti sifariş zamanı deyəcəyik."
+            "a": "Bəli, kataloqda ürək formalı tortlar var — məsələn, çəhrayı kremdə ad və tarix yazılmış tort. Belə tort eyni ölçülü dəyirmi bento ilə eyni qiymətədir."
           },
           {
             "q": "Tortun üzərinə birgə fotomuzu çap etmək olarmı?",
             "a": "Bəli. Şəkli yeməli boya ilə kremin üzərinə çap edirik, belə tort adi bento ilə eyni qiymətədir. Bir şəkil və ya polaroid çərçivələrdə yan-yana iki şəkil qoymaq olar."
+          },
+          {
+            "q": "Başqa ölkədə yaşayıramsa, 14 fevral tortunu sifariş edə bilərəm?",
+            "a": "Bəli. Tortu seçin, sifariş formasında «Qəbul edən başqa şəxsdir» xanasını işarələyin və onun adını, telefonunu yazın, öz nömrənizi isə ölkə kodu ilə göstərin. Çatdırılmadan əvvəl tortun şəklini sizə göndərəcəyik, qəbul edən isə qiyməti görməyəcək; dəqiq ünvanı bilmirsinizsə, qəbul edənə zəng edib ünvanı dəqiqləşdirəcəyik. Ətraflı — [xaricdən sifarişlə Bakıda tort çatdırılması](/tort-catdirilmasi/) səhifəsində."
           }
         ]
       },
@@ -535,7 +563,7 @@
       },
       {
         "type": "p",
-        "text": "The price of a bento depends only on its size, not on how complex the design is: a cake with a single heart costs the same as one with a drawn couple. A photo cake is priced like a regular bento too, and the lettering is free. All our designs are in the [bento cake catalogue](/bolme/bento-tort/) — we can recreate any of them with your own lettering."
+        "text": "The price of a bento depends only on its size, not on how complex the design is: a cake with a single heart costs the same as one with a drawn couple. A photo cake is priced like a regular bento too, and the lettering is free. All our designs are in the [bento cake catalogue](/bolme/bento-tort/), and the ones for the holiday are gathered in our [Valentine’s Day bento cakes](/bolme/14-fevral-tortlari/) — we can recreate any of them with your own lettering."
       },
       {
         "type": "h2",
@@ -569,6 +597,12 @@
           "bento-tort-mozaika",
           "bento-tort-love-you"
         ]
+      },
+      {
+        "type": "cta",
+        "target": "cat:14fevral",
+        "title": "All Valentine’s Day bento cakes",
+        "text": "Hearts, “love you”, couple photos and Cake to go for two — we make any bento design in the size you need, with your own lettering."
       },
       {
         "type": "h2",
@@ -665,7 +699,7 @@
       },
       {
         "type": "p",
-        "text": "Check which day of the week the holiday falls on: Sunday is our day off. If 14 February is a Sunday, as it is in 2027, order the cake for Saturday 13 February, when it can be received between 11:00 and 14:00, or for Monday evening, 15 February, from 17:00."
+        "text": "Check which day of the week the holiday falls on: Sunday is our day off. In 2027, 14 February is a Sunday, so we deliver Valentine’s cakes on Saturday 13 February, between 11:00 and 14:00. Orders need at least two days’ notice, so the last day to order a cake for 13 February is 11 February."
       },
       {
         "type": "ol",
@@ -678,6 +712,10 @@
       {
         "type": "p",
         "text": "Courier, Bolt Delivery or pick-up, handover hours and order confirmation are all covered step by step in our guide on [how to order a cake in Baku](/blog/tort-sifarisi/). And if you are celebrating your own date rather than 14 February — the day you met or your wedding day — have a look at our article on [relationship and wedding anniversary cakes](/blog/ildonumu-tortu/)."
+      },
+      {
+        "type": "p",
+        "text": "And if 8 March is next on your gift list, you will find ideas in our article on the [8 March cake](/blog/8-mart-tortu/) and ready-made designs among our [Women’s Day bento cakes](/bolme/8-mart-tortlari/)."
       },
       {
         "type": "cta",
@@ -695,7 +733,7 @@
         "items": [
           {
             "q": "How far in advance should I order a cake for 14 February?",
-            "a": "The earliest date in the form is two days ahead, but for 14 February it is wise to book sooner: free days go faster in the week of the holiday. Check the day of the week too — we do not work on Sundays."
+            "a": "The earliest date in the form is two days ahead, but for 14 February it is wise to book sooner: free days go faster in the week of the holiday. In 2027, 14 February is a Sunday, our day off: we deliver Valentine’s cakes on Saturday 13 February, and the last day to order is 11 February."
           },
           {
             "q": "How much is a Valentine’s Day cake?",
@@ -703,11 +741,15 @@
           },
           {
             "q": "Can I order a heart-shaped cake?",
-            "a": "Yes, the catalogue has heart-shaped cakes — for example, one in pink cream with a name and a date. The heart shape costs more than a round bento, so we will confirm the exact price when you order."
+            "a": "Yes, the catalogue has heart-shaped cakes — for example, one in pink cream with a name and a date. It costs the same as a round bento of the same size."
           },
           {
             "q": "Can you print a photo of us on the cake?",
             "a": "Yes. We print the photo in edible ink on the cream, and the cake costs the same as a regular bento. You can have one picture or two side by side in Polaroid frames."
+          },
+          {
+            "q": "Can I order a Valentine’s cake if I live in another country?",
+            "a": "Yes. Pick a cake, tick “The recipient is someone else” in the order form and add their name and phone number, giving your own number with the country code. Before delivery we send you a photo of the cake, and the recipient never sees the price; if you don’t know the exact address, we call the recipient and check it. More on our page about [cake delivery in Baku from abroad](/tort-catdirilmasi/)."
           }
         ]
       },

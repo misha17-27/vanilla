@@ -62,9 +62,9 @@
             "seo_title": "Yeni il bento tortu «Merry Christmas Ürək» — Vanilla.az",
             "seo_desc": "Qırmızı ürək formalı tort, yaşıl şam budağı və ağ «MERRY CHRISTMAS» yazısı — Yeni il bento tortu. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼.",
             "created": 1795630151,
-            "desc": "Красный торт-сердце с зелёной еловой веткой и белой надписью «MERRY CHRISTMAS». Поздравление для любимого человека — надпись можно заменить. Форма сердца стоит дороже круглого — уточним при заказе.",
-            "desc_az": "Yaşıl şam budağı və ağ «MERRY CHRISTMAS» yazısı ilə qırmızı ürək formalı tort. Sevdiyiniz insan üçün təbrik — yazını dəyişə bilərik. Ürək forması dairəvidən baha başa gəlir — sifarişdə dəqiqləşdiririk.",
-            "desc_en": "A red heart-shaped cake with a green fir sprig and “MERRY CHRISTMAS” in white. A greeting for someone you love — the lettering can be changed. The heart shape costs more than the round one — we confirm when ordering."
+            "desc": "Красный торт-сердце с зелёной еловой веткой и белой надписью «MERRY CHRISTMAS». Поздравление для любимого человека — надпись можно заменить. Торт в форме сердца стоит столько же, сколько круглый того же размера.",
+            "desc_az": "Yaşıl şam budağı və ağ «MERRY CHRISTMAS» yazısı ilə qırmızı ürək formalı tort. Sevdiyiniz insan üçün təbrik — yazını dəyişə bilərik. Ürək formalı tort eyni ölçülü dəyirmi tortla eyni qiymətədir.",
+            "desc_en": "A red heart-shaped cake with a green fir sprig and “MERRY CHRISTMAS” in white. A greeting for someone you love — the lettering can be changed. A heart-shaped cake costs the same as a round one of the same size."
         },
         {
             "slug": "bento-tort-yeni-il-bej-maral",
@@ -744,9 +744,9 @@
             "seo_title": "8 Mart bento tortu «Ürək Love» — Vanilla.az",
             "seo_desc": "Ürək formalı tort, qırmızı «love» yazısı və şəkər ürəklər — 8 Mart və sevgililər günü üçün. 300–350 q 25 ₼, 750–800 q 35 ₼, 1200–1500 q 60 ₼. Bakıda sifarişlə.",
             "created": 1789111613,
-            "desc": "Торт-сердце в белом креме с красной надписью «love» и сахарными сердечками. Форма сердца стоит дороже круглого — уточним при заказе.",
-            "desc_az": "Ağ kremdə ürək tortu, qırmızı «love» yazısı və şəkər ürəklər. Ürək forması dairəvidən baha başa gəlir — sifarişdə dəqiqləşdiririk.",
-            "desc_en": "A heart-shaped cake in white cream with “love” in red and sugar hearts. The heart shape costs more than the round one — we confirm when ordering."
+            "desc": "Торт-сердце в белом креме с красной надписью «love» и сахарными сердечками. Торт в форме сердца стоит столько же, сколько круглый того же размера.",
+            "desc_az": "Ağ kremdə ürək tortu, qırmızı «love» yazısı və şəkər ürəklər. Ürək formalı tort eyni ölçülü dəyirmi tortla eyni qiymətədir.",
+            "desc_en": "A heart-shaped cake in white cream with “love” in red and sugar hearts. A heart-shaped cake costs the same as a round one of the same size."
         },
         {
             "slug": "bento-tort-8-mart-sevimli-ana",

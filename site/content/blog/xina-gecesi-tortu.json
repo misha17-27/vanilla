@@ -59,7 +59,7 @@
       },
       {
         "type": "p",
-        "text": "Платите вы за размер, а не за сложность: торт с одним именем стоит столько же, сколько торт того же размера с детальным рисунком или вашим фото. Дороже обойдётся только торт в форме сердца — точную цену назовём при заказе. Гостей больше восьми? Форматы удобно сочетать: большой торт с именем невесты — на общий стол, а для остальных — набор стаканчиков Cake to go."
+        "text": "Платите вы за размер, а не за сложность: торт с одним именем стоит столько же, сколько торт того же размера с детальным рисунком или вашим фото. Торт в форме сердца стоит столько же, сколько круглый того же размера. Гостей больше восьми? Форматы удобно сочетать: большой торт с именем невесты — на общий стол, а для остальных — набор стаканчиков Cake to go."
       },
       {
         "type": "h2",
@@ -114,7 +114,7 @@
         "items": [
           "**Пудровый с чёрными бантами** — самое частое сочетание в серии: розовый крем, чёрные ленты и надпись по центру;",
           "**Слоновая кость с чёрными бантами** — самый нейтральный из бантиков, если торт будет стоять на семейном столе;",
-          "**Сердце с красными бантами** — торт в форме сердца с кремовой каймой, красными лентами и россыпью алых сердечек; подпись пишем вашу — имя невесты или дату свадьбы. Как любой торт-сердце, он дороже круглого;",
+          "**Сердце с красными бантами** — торт в форме сердца с кремовой каймой, красными лентами и россыпью алых сердечек; подпись пишем вашу — имя невесты или дату свадьбы. Стоит он столько же, сколько круглый бантик того же размера;",
           "**Красные сердечки** — розовый или белый крем, весь в маленьких красных сердцах, и пара слов в центре;",
           "**Азербайджанский ковёр** — ковровый узор во всю поверхность торта и кремовая бахрома по краю: национальный мотив для тех, кому он близок на хне."
         ]
@@ -256,7 +256,7 @@
           },
           {
             "q": "Сколько стоит торт на девичник?",
-            "a": "Зависит от формата: маленький бенто — 25 ₼, на 3–4 персоны — 35 ₼, на 7–8 — 60 ₼; сет из трёх или четырёх мини-тортов — 75 или 100 ₼; два стаканчика Cake to go — 25 или 30 ₼. Надпись бесплатная, фото и сложный рисунок цену не меняют, дороже стоит только торт в форме сердца."
+            "a": "Зависит от формата: маленький бенто — 25 ₼, на 3–4 персоны — 35 ₼, на 7–8 — 60 ₼; сет из трёх или четырёх мини-тортов — 75 или 100 ₼; два стаканчика Cake to go — 25 или 30 ₼. Надпись бесплатная, а фото, сложный рисунок и форма сердца цену не меняют."
           },
           {
             "q": "Можно ли напечатать на торте фото невесты?",
@@ -330,7 +330,7 @@
       },
       {
         "type": "p",
-        "text": "Siz mürəkkəbliyə görə yox, ölçüyə görə ödəyirsiniz: bircə adı olan tort eyni ölçülü incə rəsmli və ya fotolu tortla eyni qiymətədir. Yalnız ürək formalı tort dəyirmi tortdan baha başa gəlir — dəqiq qiyməti sifariş zamanı deyəcəyik. Qonaq səkkiz nəfərdən çoxdur? Formatları birləşdirin: gəlinin adı yazılmış böyük tort ortaq süfrəyə, qalanlar üçün isə Cake to go dəsti."
+        "text": "Siz mürəkkəbliyə görə yox, ölçüyə görə ödəyirsiniz: bircə adı olan tort eyni ölçülü incə rəsmli və ya fotolu tortla eyni qiymətədir. Ürək formalı tort da eyni ölçülü dəyirmi tortla eyni qiymətədir. Qonaq səkkiz nəfərdən çoxdur? Formatları birləşdirin: gəlinin adı yazılmış böyük tort ortaq süfrəyə, qalanlar üçün isə Cake to go dəsti."
       },
       {
         "type": "h2",
@@ -385,7 +385,7 @@
         "items": [
           "**Qara bantlı pudra rəngli tort** — seriyada ən çox seçilən birləşmə: çəhrayı krem, qara lentlər və mərkəzdə yazı;",
           "**Qara bantlı fil dişi rəngli tort** — bantiklərin ən neytralı, tort ailə süfrəsində duracaqsa;",
-          "**Qırmızı bantlı ürək** — krem haşiyəli, qırmızı lentli və üzərinə al ürəkciklər səpələnmiş ürək formalı tort; yazını siz seçirsiniz — gəlinin adı və ya toy tarixi. Hər ürək formalı tort kimi, dəyirmi tortdan bahadır;",
+          "**Qırmızı bantlı ürək** — krem haşiyəli, qırmızı lentli və üzərinə al ürəkciklər səpələnmiş ürək formalı tort; yazını siz seçirsiniz — gəlinin adı və ya toy tarixi. Qiyməti eyni ölçülü dəyirmi bantiklə eynidir;",
           "**Qırmızı ürəkciklər** — çəhrayı və ya ağ krem, üstü xırda qırmızı ürəklərlə dolu, mərkəzdə isə bir-iki söz;",
           "**Azərbaycan xalçası** — tortun bütün səthində xalça naxışı, kənarında krem saçaq: xına gecəsində milli motivi sevənlər üçün."
         ]
@@ -527,7 +527,7 @@
           },
           {
             "q": "Qız gecəsi tortu neçəyədir?",
-            "a": "Formatdan asılıdır: kiçik bento — 25 ₼, 3–4 nəfərlik — 35 ₼, 7–8 nəfərlik — 60 ₼; üç və ya dörd mini tortluq set — 75 və ya 100 ₼; iki Cake to go stəkanı — 25 və ya 30 ₼. Yazı pulsuzdur, foto və mürəkkəb rəsm qiyməti dəyişmir, yalnız ürək formalı tort daha bahadır."
+            "a": "Formatdan asılıdır: kiçik bento — 25 ₼, 3–4 nəfərlik — 35 ₼, 7–8 nəfərlik — 60 ₼; üç və ya dörd mini tortluq set — 75 və ya 100 ₼; iki Cake to go stəkanı — 25 və ya 30 ₼. Yazı pulsuzdur, foto, mürəkkəb rəsm və ürək forması isə qiyməti dəyişmir."
           },
           {
             "q": "Tortun üzərində gəlinin fotosunu çap etmək olar?",
@@ -601,7 +601,7 @@
       },
       {
         "type": "p",
-        "text": "You pay for the size, not the complexity: a cake with just a name costs the same as a cake of the same size with a detailed drawing or your photo. Only a heart-shaped cake costs more, and we confirm the exact price when you order. More than eight guests? Combine formats: a large cake with the bride’s name for the shared table, and a Cake to go set for everyone else."
+        "text": "You pay for the size, not the complexity: a cake with just a name costs the same as a cake of the same size with a detailed drawing or your photo. A heart-shaped cake costs the same as a round one of the same size, too. More than eight guests? Combine formats: a large cake with the bride’s name for the shared table, and a Cake to go set for everyone else."
       },
       {
         "type": "h2",
@@ -656,7 +656,7 @@
         "items": [
           "**Powder pink with black bows** — the most requested combination in the series: pink cream, black ribbons and lettering in the centre;",
           "**Ivory with black bows** — the most neutral of the bow cakes, ideal for a family table;",
-          "**A heart with red bows** — a heart-shaped cake with a piped cream border, red ribbons and a scatter of scarlet hearts; the line is yours — the bride’s name or the wedding date. Like any heart-shaped cake, it costs more than a round one;",
+          "**A heart with red bows** — a heart-shaped cake with a piped cream border, red ribbons and a scatter of scarlet hearts; the line is yours — the bride’s name or the wedding date. It costs the same as a round bow cake of the same size;",
           "**Little red hearts** — pink or white cream covered in tiny red hearts, with a few words in the centre;",
           "**An Azerbaijani carpet** — a carpet pattern across the whole top and a piped cream fringe around the edge: a national motif for those who hold it dear at the henna night."
         ]
@@ -798,7 +798,7 @@
           },
           {
             "q": "How much does a bachelorette cake cost?",
-            "a": "It depends on the format: a small bento is 25 ₼, one for 3–4 people 35 ₼ and one for 7–8 people 60 ₼; a set of three or four mini cakes is 75 or 100 ₼; two Cake to go cups are 25 or 30 ₼. Lettering is free, photos and detailed drawings don’t change the price, and only a heart-shaped cake costs more."
+            "a": "It depends on the format: a small bento is 25 ₼, one for 3–4 people 35 ₼ and one for 7–8 people 60 ₼; a set of three or four mini cakes is 75 or 100 ₼; two Cake to go cups are 25 or 30 ₼. Lettering is free, and photos, detailed drawings or a heart shape don’t change the price."
           },
           {
             "q": "Can you print the bride’s photo on the cake?",

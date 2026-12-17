@@ -301,6 +301,11 @@ select.in-cell{max-width:170px}
 .calx-legend .lg.off{background:var(--brand);border-color:var(--brand)}
 .calx-legend .lg.weekly{background:#f4f6f9;border-style:dashed}
 .calx-legend .lg.work{background:#fff}
+/* особые часы (8 Марта и т.п.): день открыт с другими часами */
+.calx-day.special{background:#FFF6E0;border-color:#E8C46A}
+.calx-day small{display:block;font-size:9.5px;font-weight:700;line-height:1;margin-top:2px;color:#9A6B00}
+.calx-day.off small{color:#fff}
+.calx-legend .lg.special{background:#FFF6E0;border-color:#E8C46A}
 .wdays{display:flex;gap:8px;flex-wrap:wrap}
 .wday input{position:absolute;opacity:0;width:0;height:0}
 .wday span{display:grid;place-items:center;width:52px;height:44px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;transition:.15s}

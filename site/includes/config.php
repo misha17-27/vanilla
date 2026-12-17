@@ -40,7 +40,7 @@ if (empty($_SESSION['csrf'])) {
 // ===== Contacts =====
 // Значения по умолчанию; то, что задано через админку (data/settings.json), их перекрывает.
 const SETTINGS_FILE = __DIR__ . '/../data/settings.json';
-const SETTING_KEYS  = ['phone_display', 'phone_tel', 'wa_number', 'email', 'ig_url', 'ig_handle', 'fb_url', 'map_url', 'map_short', 'map_lat', 'map_lng', 'canon_host', 'review_url', 'ga_id', 'ny_decor', 'ny_slides'];
+const SETTING_KEYS  = ['phone_display', 'phone_tel', 'wa_number', 'email', 'ig_url', 'ig_handle', 'fb_url', 'map_url', 'map_short', 'map_lat', 'map_lng', 'canon_host', 'review_url', 'ga_id', 'ny_decor', 'ny_slides', 'season_14fevral', 'season_8mart'];
 $SETTINGS = (json_decode((string)@file_get_contents(SETTINGS_FILE), true) ?: []) + [
     'phone_display' => '+994 55 215 63 43',
     'phone_tel'     => '+994552156343',
@@ -58,6 +58,8 @@ $SETTINGS = (json_decode((string)@file_get_contents(SETTINGS_FILE), true) ?: [])
     'ga_id'         => 'G-JN004CMVNS',
     'ny_decor'      => 'auto',   // новогоднее оформление: auto | on | off
     'ny_slides'     => 'auto',   // новогодние слайды на главной: auto | on | off
+    'season_14fevral' => 'auto', // сезон 14 февраля (см. SEASONS): auto | on | off
+    'season_8mart'    => 'auto', // сезон 8 марта: auto | on | off
 ];
 define('PHONE_DISPLAY', $SETTINGS['phone_display']);
 define('PHONE_TEL',     $SETTINGS['phone_tel']);
@@ -76,22 +78,76 @@ define('CANON_HOST',    rtrim($SETTINGS['canon_host'], '/')); // production doma
 // Отзыв в Google: ссылка «Попросить отзыв» из Бизнес-профиля. Пока её нет —
 // карточка на Google Картах, там тоже есть кнопка «Написать отзыв»
 define('REVIEW_URL',    preg_match('#^https://#i', trim($SETTINGS['review_url'])) ? trim($SETTINGS['review_url']) : MAP_URL);
+// ===== Сезоны =====
+// Раздел каталога (ключ в data/categories.json), который в своё окно поднимается первым
+// на главной и получает строку со ссылкой в шапке. Окно — месяц и день любого года
+// (ММДД, по времени Баку, включительно); окно через Новый год (начало позже конца)
+// считается через «или». setting — настройка в админке («Контакты и карта» → «Сезоны»):
+// auto — по датам, on / off — вручную. У Нового года, как и раньше, две настройки:
+// ny_slides — слайды и подъём раздела на главной, ny_decor (bar) — гирлянда, снег и строка
+// в шапке. with — секции, которые поднимаются следом (в новогодний сезон — детские).
+// Тексты строки в шапке — lang-ключи season_bar_{ключ} (у Нового года — ny_bar).
+// Праздничные окна кончаются в последний день, когда к празднику ещё можно заказать
+// (минимум за 2 дня): 14 февраля 2027 — воскресенье, торты везём 13-го, заказ до 11-го;
+// к 8 марта — до 6-го. Иначе строка «бронируйте дату заранее» звала бы на дату, которой
+// в форме уже нет. Даты праздников сверять каждый год.
+const SEASONS = [
+    'yeniil'   => ['from' => '1115', 'to' => '0110', 'setting' => 'ny_slides', 'bar' => 'ny_decor', 'with' => ['cat:usaq']],
+    '14fevral' => ['from' => '0111', 'to' => '0211', 'setting' => 'season_14fevral'],
+    '8mart'    => ['from' => '0212', 'to' => '0306', 'setting' => 'season_8mart'],
+];
+
+// Сегодняшняя дата (ММДД по Баку) внутри окна сезона
+function season_window(string $from, string $to): bool
+{
+    $md = (new DateTime('now', new DateTimeZone('Asia/Baku')))->format('md');
+    return $from <= $to ? ($md >= $from && $md <= $to) : ($md >= $from || $md <= $to);
+}
+
 // Новый год: «auto» — с 15 ноября по 10 января по времени Баку, «on»/«off» — вручную
-// в админке («Контакты и карта» → «Новый год»). $key — ny_decor или ny_slides.
+// в админке («Контакты и карта» → «Сезоны»). $key — ny_decor или ny_slides.
 function ny_on(string $key): bool
 {
     global $SETTINGS;
     $v = (string)($SETTINGS[$key] ?? 'auto');
     if ($v === 'on') return true;
     if ($v === 'off') return false;
-    $md = (new DateTime('now', new DateTimeZone('Asia/Baku')))->format('md');
-    return $md >= '1115' || $md <= '0110';
+    return season_window(SEASONS['yeniil']['from'], SEASONS['yeniil']['to']);
 }
+
+// Сезон, который сейчас идёт: ключ раздела или null. $what — 'setting' (подъём на главной)
+// или 'bar' (строка в шапке). Включённый вручную сезон важнее автоматического; окна
+// сезонов не пересекаются. Раздел должен быть со своей страницей и с тортами.
+function season_active(string $what = 'setting'): ?string
+{
+    global $SETTINGS;
+    $auto = null;
+    foreach (SEASONS as $key => $s) {
+        $c = categories()[$key] ?? null;
+        if (!$c || ($c['page'] ?? '') !== 'own' || !products_of($key)) continue;
+        $v = (string)($SETTINGS[$s[$what] ?? $s['setting']] ?? 'auto');
+        if ($v === 'on') return $key;
+        if ($v !== 'off' && $auto === null && season_window($s['from'], $s['to'])) $auto = $key;
+    }
+    return $auto;
+}
+
+// Состояние сезона для админки: включён ли он сейчас (по настройке или по датам)
+function season_on(string $key, string $what = 'setting'): bool
+{
+    global $SETTINGS;
+    $s = SEASONS[$key] ?? null;
+    if (!$s) return false;
+    $v = (string)($SETTINGS[$s[$what] ?? $s['setting']] ?? 'auto');
+    return $v === 'on' || ($v !== 'off' && season_window($s['from'], $s['to']));
+}
+
 // ===== Главная: порядок секций =====
 // Под слайдером, плитками разделов и преимуществами секции идут в порядке home_order().
 // Свой порядок задаётся в админке («Контакты и карта» → «Главная: порядок секций») и
 // хранится в data/settings.json (home_order). Без него — порядок по умолчанию: детские
-// бенто-торты повыше, а в новогодний сезон (как у новогодних слайдов) новогодние — первыми.
+// бенто-торты повыше. Сезонный раздел поднимается наверх только при выводе страницы
+// (home_order_view()), поэтому стрелки в админке сезонный порядок не сохраняют.
 function home_sections(): array
 {
     $s = ['occasions' => 'Торты для любого повода', 'bento' => 'Бенто-торты', 'bantik' => 'Бенто-бантики', 'set' => 'Бенто-сеты'];
@@ -110,19 +166,39 @@ function home_order(): array
     if (!$saved) {
         $order = array_values(array_diff($all, ['cat:usaq']));
         if (in_array('cat:usaq', $all, true)) array_splice($order, (int)array_search('bento', $order, true) + 1, 0, ['cat:usaq']);
-        if (ny_on('ny_slides') && in_array('cat:yeniil', $all, true)) {
-            $order = array_merge(['cat:yeniil', 'cat:usaq'], array_diff($order, ['cat:yeniil', 'cat:usaq']));
-            $order = array_values(array_intersect($order, $all));
-        }
         return $order;
     }
-    // Разделы, которых не было, когда порядок сохраняли, встают после соседа по умолчанию
+    // Разделы, которых не было, когда порядок сохраняли, встают после соседа по умолчанию.
+    // Если сосед — сезонный раздел (или секция из его with), новый раздел встаёт перед
+    // следующим несезонным соседом: порядок могли сохранить в сезон, когда сезонный
+    // раздел стоял первым, и новый раздел (например, «14 февраля» рядом с новогодним)
+    // иначе оказался бы наверху главной.
+    $lifted = [];
+    foreach (SEASONS as $sk => $s) $lifted = array_merge($lifted, ['cat:' . $sk], $s['with'] ?? []);
     foreach ($all as $i => $k) {
         if (in_array($k, $saved, true)) continue;
+        if ($i && in_array($all[$i - 1], $lifted, true)) {
+            $next = null;
+            foreach (array_slice($all, $i + 1) as $n) {
+                if (!in_array($n, $lifted, true) && in_array($n, $saved, true)) { $next = $n; break; }
+            }
+            if ($next !== null) { array_splice($saved, (int)array_search($next, $saved, true), 0, [$k]); continue; }
+        }
         $pos = $i ? array_search($all[$i - 1], $saved, true) : -1;
         array_splice($saved, $pos === false ? count($saved) : $pos + 1, 0, [$k]);
     }
     return $saved;
+}
+
+// Порядок секций для вывода на главной: home_order(), но в сезон его раздел (и секции
+// из with) — первыми. Ничего не сохраняет: после сезона порядок возвращается сам.
+function home_order_view(): array
+{
+    $order = home_order();
+    $s = season_active();
+    if ($s === null) return $order;
+    $lift = array_values(array_intersect(array_merge(['cat:' . $s], SEASONS[$s]['with'] ?? []), $order));
+    return array_merge($lift, array_values(array_diff($order, $lift)));
 }
 
 // Google Analytics: пусто — счётчик не выводится
@@ -211,16 +287,16 @@ function schema_breadcrumbs(array $items): void
     schema_add(['@type' => 'BreadcrumbList', '@id' => canonical_url() . '#breadcrumb', 'itemListElement' => $list]);
 }
 
-// Список товаров раздела для разметки CollectionPage
-function schema_item_list(array $products, string $name): array
+// Список товаров раздела для разметки CollectionPage ($ctx — раздел, см. product_name())
+function schema_item_list(array $products, string $name, ?string $ctx = null): array
 {
     $items = [];
-    foreach ($products as $i => $p) {
+    foreach (array_values($products) as $i => $p) {
         $items[] = [
             '@type'    => 'ListItem',
             'position' => $i + 1,
             'url'      => CANON_HOST . product_url($p),
-            'name'     => product_name($p),
+            'name'     => product_name($p, $ctx),
             'image'    => CANON_HOST . asset($p['img']),
         ];
     }
@@ -246,13 +322,46 @@ function price_range(string $price): array
 // closed — разовые даты в виде ГГГГ-ММ-ДД.
 const SCHEDULE_FILE = __DIR__ . '/../data/schedule.json';
 
+// Особые часы в отдельные дни: дата => [с, до] (выдача в часовых интервалах внутри).
+// Перекрывают обычные правила дня (понедельник — с 17:00, суббота — до 14:00) и открывают
+// день, даже если он постоянный выходной; разовый выходной из календаря важнее.
+// data/schedule.json при деплое на сервер не переносится, поэтому праздничные дни
+// задаём здесь, в коде. Поле special в schedule.json, если оно есть, их дополняет
+// и перекрывает (та же дата — значение из файла).
+const SPECIAL_HOURS = [
+    '2027-03-08' => ['14:00', '19:00'],   // 8 Марта (понедельник, праздник): с 14:00 до 19:00
+];
+
 function load_schedule(): array
 {
     $d = json_decode((string)@file_get_contents(SCHEDULE_FILE), true) ?: [];
     $weekly = array_values(array_filter(array_map('intval', (array)($d['weekly'] ?? [0])), fn($n) => $n >= 0 && $n <= 6));
     $closed = array_values(array_filter((array)($d['closed'] ?? []), fn($x) => is_string($x) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $x)));
     sort($closed);
-    return ['weekly' => $weekly ?: [0], 'closed' => $closed];
+    $special = [];
+    foreach ((array)($d['special'] ?? []) + SPECIAL_HOURS as $date => $hrs) {
+        $hrs = array_values((array)$hrs);
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$date) || count($hrs) !== 2) continue;
+        [$from, $to] = array_map('strval', $hrs);
+        if (!preg_match('/^([01]\d|2[0-3]):00$/', $from) || !preg_match('/^([01]\d|2[0-4]):00$/', $to) || $from >= $to) continue;
+        $special[(string)$date] = [$from, $to];
+    }
+    ksort($special);
+    return ['weekly' => $weekly ?: [0], 'closed' => $closed, 'special' => $special];
+}
+
+// Часовые интервалы выдачи считаются в двух местах — refreshSlots() в assets/site.js
+// (форма заказа) и OrderBot::slots() в includes/bot.php: будни 11–20, суббота до 14,
+// понедельник с 17, особые часы (special) — свои. Правило меняется — в обоих.
+
+// Закрыт ли день для заказа: разовый выходной, иначе особые часы открывают день,
+// иначе — постоянный выходной по дню недели
+function day_closed(string $ymd, ?array $sch = null): bool
+{
+    $sch = $sch ?? load_schedule();
+    if (in_array($ymd, $sch['closed'], true)) return true;
+    if (isset($sch['special'][$ymd])) return false;
+    return in_array((int)date('w', (int)strtotime($ymd . ' 12:00:00')), $sch['weekly'], true);
 }
 
 // ===== Капча Cloudflare Turnstile =====
@@ -436,13 +545,48 @@ foreach ($PRODUCTS as $pp) {
     $PRODUCTS_BY_SLUG[$pp['slug']] = $pp;
 }
 
-// Товары раздела: свой type плюс те, кому этот раздел добавлен в also.
-// Так новогодние Cake to go стоят и в «Новогодних», и в Cake to go; страница
-// товара и хлебные крошки остаются по type.
+// Товары раздела: сначала список items из записи раздела (data/categories.json) в его
+// порядке — так в раздел попадают торты других разделов, а сами товары не меняются;
+// потом товары со своим type и те, кому этот раздел добавлен в also (так новогодние
+// Cake to go стоят и в «Новогодних», и в Cake to go). Каждый торт — один раз;
+// неизвестные адреса в items пропускаются. Страница товара и крошки остаются по type.
 function products_of(string $type): array
 {
-    global $PRODUCTS;
-    return array_values(array_filter($PRODUCTS, fn($p) => $p['type'] === $type || in_array($type, (array)($p['also'] ?? []), true)));
+    global $PRODUCTS, $PRODUCTS_BY_SLUG;
+    $out = [];
+    foreach ((array)(categories()[$type]['items'] ?? []) as $s) {
+        if (is_string($s) && isset($PRODUCTS_BY_SLUG[$s]) && !isset($out[$s])) $out[$s] = $PRODUCTS_BY_SLUG[$s];
+    }
+    foreach ($PRODUCTS as $p) {
+        if (isset($out[$p['slug']])) continue;
+        if ($p['type'] === $type || in_array($type, (array)($p['also'] ?? []), true)) $out[$p['slug']] = $p;
+    }
+    return array_values($out);
+}
+
+// Товары, которые раздел перечисляет у себя в items: slug => [ключи разделов]
+function cat_items_index(): array
+{
+    static $idx = null;
+    if ($idx === null) {
+        $idx = [];
+        foreach (categories() as $k => $c) {
+            foreach ((array)($c['items'] ?? []) as $s) {
+                if (is_string($s) && $s !== '' && !in_array((string)$k, $idx[$s] ?? [], true)) $idx[$s][] = (string)$k;
+            }
+        }
+    }
+    return $idx;
+}
+
+// Все разделы товара: свой type, also и разделы, в чьём списке items он стоит
+function product_cats(array $p): array
+{
+    return array_values(array_unique(array_merge(
+        [(string)$p['type']],
+        array_map('strval', (array)($p['also'] ?? [])),
+        cat_items_index()[$p['slug']] ?? []
+    )));
 }
 
 // ===== Категории каталога =====
@@ -506,6 +650,33 @@ function cat_text(string $key): string
     return $v !== '' ? $v : trim((string)($c['text'] ?? ''));
 }
 
+// Вопросы раздела на языке страницы: faq (русский; можно и faq_ru), faq_az, faq_en —
+// списки {"q": …, "a": …}. Перевода нет — на этом языке блока нет: русские вопросы на
+// азербайджанской странице не показываем. Ответ понимает **жирный** и [ссылки](/путь/).
+function cat_faq(string $key): array
+{
+    global $lang;
+    $c = categories()[$key] ?? [];
+    $list = $c['faq_' . $lang] ?? ($lang === 'ru' ? ($c['faq'] ?? []) : []);
+    $out = [];
+    foreach ((array)$list as $qa) {
+        $q = trim((string)(is_array($qa) ? ($qa['q'] ?? '') : ''));
+        $a = trim((string)(is_array($qa) ? ($qa['a'] ?? '') : ''));
+        if ($q !== '' && $a !== '') $out[] = [$q, $a];
+    }
+    return $out;
+}
+
+// Заголовок H1 страницы раздела: h1 (русский; можно и h1_ru), h1_az, h1_en — если
+// заголовок должен отличаться от названия в меню; иначе название раздела
+function cat_h1(string $key): string
+{
+    global $lang;
+    $c = categories()[$key] ?? [];
+    $v = trim((string)($c['h1_' . $lang] ?? ($lang === 'ru' ? ($c['h1'] ?? '') : '')));
+    return $v !== '' ? $v : cat_name($key);
+}
+
 // Адрес категории без языковой приставки — для сравнения в роутере и карты сайта
 function cat_path(array $c): string
 {
@@ -540,11 +711,17 @@ function product_url(array $p): string
     return u('/mehsul/' . $p['slug'] . '/');
 }
 
-// Локализованное отображаемое имя из WP-названия товара
-function product_name(array $p): string
+// Локализованное отображаемое имя из WP-названия товара.
+// $ctx — раздел, на странице которого показан торт (карточка, alt, разметка ItemList).
+// Торт сезонного раздела (SEASONS: 8 марта, Новый год…) в чужом разделе называется
+// нейтрально — «Бенто-торт «Ürək Love»», без «на 8 марта». Так же — детский торт на странице
+// праздника (не «Детский бенто-торт» среди тортов к 8 Марта). Страница товара — без $ctx.
+function product_name(array $p, ?string $ctx = null): string
 {
     global $t, $lang;
     $title = $p['title'];
+    $neutral = $ctx !== null && $ctx !== $p['type']
+        && (isset(SEASONS[$p['type']]) || ($p['type'] === 'usaq' && isset(SEASONS[$ctx])));
     // kind — формат товара, если он отличается от категории (Cake to go в «8 марта»)
     switch ($p['kind'] ?? $p['type']) {
         case 'bantik':
@@ -560,7 +737,7 @@ function product_name(array $p): string
             // своя категория — берём её название в единственном числе
             $c = categories()[$p['type']] ?? null;
             if ($c && empty($c['builtin'])) {
-                $label = trim((string)($c['name_one_' . $lang] ?? $c['name_one'] ?? '')) ?: cat_name($p['type']);
+                $label = $neutral ? $t['p_bento'] : (trim((string)($c['name_one_' . $lang] ?? $c['name_one'] ?? '')) ?: cat_name($p['type']));
                 $strip = (string)($c['strip'] ?? 'Bento tort');
                 $rest  = trim(preg_replace('/^' . preg_quote($strip, '/') . '\s*/iu', '', $title));
                 return $label . ($rest !== '' ? ' «' . $rest . '»' : '');
@@ -600,10 +777,11 @@ function filling_rows(int $sponge): void
     echo '</div>';
 }
 
-// Render one product card
-function product_card(array $p, bool $lazy = true, ?string $cat = null): void
+// Render one product card. $cat — data-cat для фильтра плиток (ключи разделов через
+// пробел), $ctx — раздел страницы, на которой стоит карточка (см. product_name()).
+function product_card(array $p, bool $lazy = true, ?string $cat = null, ?string $ctx = null): void
 {
-    $name = product_name($p);
+    $name = product_name($p, $ctx);
     $url  = product_url($p);
     $wa   = wa_link($name, CANON_HOST . $url);
     $loading = $lazy ? 'loading="lazy"' : 'fetchpriority="high"';

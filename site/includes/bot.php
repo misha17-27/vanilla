@@ -235,7 +235,8 @@ final class OrderBot
             case 'time':
                 $opts = $this->slots();
                 $d = $this->ymd((string)($this->st['answers']['date'] ?? ''));
-                if ($d && $d->format('w') === '1') $text .= "\n\n" . $this->tx('monday_note');
+                if ($sp = $this->specialHours()) $text .= "\n\n" . str_replace(['{from}', '{to}'], $sp, $this->tx('special_note'));
+                elseif ($d && $d->format('w') === '1') $text .= "\n\n" . $this->tx('monday_note');
                 break;
             case 'summary':
                 $this->askSummary($s);
@@ -555,10 +556,23 @@ final class OrderBot
         return $this->today->modify('+60 days');
     }
 
+    // Разовый выходной, иначе особые часы (8 Марта и т.п.) открывают день, иначе — день недели
     private function closed(DateTimeImmutable $d): bool
     {
-        $sch = $this->env['schedule'];
-        return in_array((int)$d->format('w'), $sch['weekly'], true) || in_array($d->format('Y-m-d'), $sch['closed'], true);
+        return day_closed($d->format('Y-m-d'), $this->schedule());
+    }
+
+    // Расписание из load_schedule(): weekly, closed и особые часы special
+    private function schedule(): array
+    {
+        return $this->env['schedule'] + ['weekly' => [0], 'closed' => [], 'special' => []];
+    }
+
+    // Особые часы на выбранную в разговоре дату: [с, до] или null
+    private function specialHours(): ?array
+    {
+        $d = (string)($this->st['answers']['date'] ?? '');
+        return $this->schedule()['special'][$d] ?? null;
     }
 
     private function dateProblem(DateTimeImmutable $d): ?string
@@ -587,13 +601,18 @@ final class OrderBot
         return $d;
     }
 
-    // Слоты по часу: будни 11:00–20:00, суббота — до 14:00, понедельник — не раньше 17:00
+    // Слоты по часу: будни 11:00–20:00, суббота — до 14:00, понедельник — не раньше 17:00,
+    // в день с особыми часами (special) — свои
     private function slots(): array
     {
         $d  = $this->ymd((string)($this->st['answers']['date'] ?? ''));
         $wd = $d ? (int)$d->format('w') : -1;
         $first = $wd === 1 ? 17 : 11;
         $last  = $wd === 6 ? 13 : 19;
+        if ($sp = $this->specialHours()) {
+            $first = (int)$sp[0];
+            $last  = (int)$sp[1] - 1;
+        }
         $out = [];
         for ($h = $first; $h <= $last; $h++) {
             $v = $h . ':00–' . ($h + 1) . ':00';

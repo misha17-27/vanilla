@@ -12,7 +12,7 @@
     "body": [
       {
         "type": "p",
-        "text": "**Торт-сердце** — это два разных торта, и полезно заранее понять, какой из них нужен вам. Первый — **торт в форме сердца**: сам бенто сделан сердечком, а на креме — признание, имя или дата. Второй — привычный круглый бенто, на котором сердце нарисовано кремом или сердечки рассыпаны по всему торту. Круглый бенто в Vanilla Cake стоит 25, 35 или 60 ₼ в зависимости от размера, а торт в форме сердца дороже круглого — точную цену мы назовём при заказе. Ниже — какие торты-сердца есть в нашем каталоге, кому и к какому поводу их дарят, что написать на креме и как не ошибиться с выбором."
+        "text": "**Торт-сердце** — это два разных торта, и полезно заранее понять, какой из них нужен вам. Первый — **торт в форме сердца**: сам бенто сделан сердечком, а на креме — признание, имя или дата. Второй — привычный круглый бенто, на котором сердце нарисовано кремом или сердечки рассыпаны по всему торту. В Vanilla Cake оба стоят одинаково — 25, 35 или 60 ₼ в зависимости от размера: торт в форме сердца стоит столько же, сколько круглый бенто того же размера. Ниже — какие торты-сердца есть в нашем каталоге, кому и к какому поводу их дарят, что написать на креме и как не ошибиться с выбором."
       },
       {
         "type": "h2",
@@ -34,13 +34,13 @@
           [
             "Торт в форме сердца",
             "Бенто-сердце в розовом, белом или красном креме с надписью, датой или цифрой",
-            "Дороже круглого — точную цену назовём при заказе",
+            "Как у круглого того же размера: 25, 35 или 60 ₼",
             "Признание, годовщина, 14 февраля"
           ],
           [
             "Сердце с бантами",
             "Торт-сердце с рельефной кремовой каймой и атласными бантами",
-            "Только на 3–4 или 7–8 персон, цену за форму сердца назовём при заказе",
+            "Только на 3–4 или 7–8 персон: 35 или 60 ₼, как любой бантик",
             "Юбилей, годовщина, день рождения любимой"
           ],
           [
@@ -59,11 +59,11 @@
       },
       {
         "type": "p",
-        "text": "Круглый бенто оплачивается по размеру, а не по числу сердечек: одно крупное сердце или сотня мелких — цена одна, а надпись мы делаем бесплатно. Цену меняет только форма сердца. Что ещё входит в стоимость, мы собрали в статье [о ценах на торты в Баку](/blog/tort-qiymetleri/)."
+        "text": "Цена зависит от размера, а не от формы или числа сердечек: торт-сердце, одно крупное сердце на круглом бенто или сотня мелких — при одном размере цена одна, а надпись мы делаем бесплатно. Что ещё входит в стоимость, мы собрали в статье [о ценах на торты в Баку](/blog/tort-qiymetleri/)."
       },
       {
         "type": "tip",
-        "text": "**Хотите знать бюджет заранее?** Выберите круглый бенто с крупным сердцем в центре: он говорит то же самое, а цену вы увидите на странице торта сразу, как только выберете размер."
+        "text": "**Бюджет известен заранее.** И у торта-сердца, и у круглого бенто цена видна на странице торта сразу, как только вы выберете размер."
       },
       {
         "type": "h2",
@@ -99,7 +99,7 @@
       },
       {
         "type": "p",
-        "text": "Бантики бывают только на 3–4 или 7–8 персон: маленького размера у них нет, такой отделке нужна высота. Цвет крема и лент подберём под ваш повод, а точную цену за форму сердца назовём при заказе. Всё о серии — в статье [о торте с бантиками](/blog/bantikli-tort/)."
+        "text": "Бантики бывают только на 3–4 или 7–8 персон: маленького размера у них нет, такой отделке нужна высота. Цвет крема и лент подберём под ваш повод, а стоит бантик-сердце столько же, сколько круглый бантик: 35 или 60 ₼. Всё о серии — в статье [о торте с бантиками](/blog/bantikli-tort/)."
       },
       {
         "type": "img",
@@ -120,11 +120,11 @@
       },
       {
         "type": "h2",
-        "text": "Круглый бенто с сердцами: то же признание по обычной цене"
+        "text": "Круглый бенто с сердцами: то же признание в привычной форме"
       },
       {
         "type": "p",
-        "text": "Если хочется сердце, но удобнее знать цену сразу, выбирайте круглый бенто с сердцами: 25 ₼ на 1–2 персоны, 35 ₼ на 3–4 и 60 ₼ на 7–8. Несколько идей из каталога:"
+        "text": "Если хочется сердце, но привычнее круглый торт, выбирайте бенто с сердцами на креме — цены те же: 25 ₼ на 1–2 персоны, 35 ₼ на 3–4 и 60 ₼ на 7–8. Несколько идей из каталога:"
       },
       {
         "type": "ul",
@@ -174,7 +174,7 @@
       {
         "type": "ul",
         "items": [
-          "**Любимой** — белое сердце «love you» или розовое сердце с её именем; идеи для свидания вдвоём собраны в статье [о торте на 14 февраля](/blog/sevgililer-gunu-tortu/);",
+          "**Любимой** — белое сердце «love you» или розовое сердце с её именем; идеи для свидания вдвоём собраны в статье [о торте на 14 февраля](/blog/sevgililer-gunu-tortu/), а готовые торты к празднику — в подборке [бенто-тортов на 14 февраля](/bolme/14-fevral-tortlari/);",
           "**Любимому** — сердце без лишнего декора: [белый торт с синей надписью «happy birthday my man»](/mehsul/bento-tort-hbd-my-man/) и одним красным сердцем или крупное сердце с короткой фразой;",
           "**На годовщину** — дата знакомства или свадьбы со знаком бесконечности на розовом сердце либо бантик-сердце с числом лет, которые вы вместе; больше идей — в статье [о торте на годовщину](/blog/ildonumu-tortu/);",
           "**Маме** — круглый бенто с сердцем и тёплыми словами, например [бело-розовый торт с надписью для мамы](/mehsul/bento-tort-8-mart-ana-evi/); что ещё ей подарить, читайте в статье [о торте для мамы](/blog/anaya-tort/);",
@@ -219,7 +219,7 @@
       },
       {
         "type": "p",
-        "text": "Размер выбирайте по числу гостей, как и для круглого бенто: 300–350 г — на 1–2 персоны, 750–800 г — на 3–4, 1200–1500 г — на 7–8. Для признания вдвоём хватит маленького торта, для годовщины с семьёй или дня рождения с гостями берите размер побольше. Помните, что торт в форме сердца стоит дороже круглого того же размера, а бантик-сердце бывает только на 3–4 или 7–8 персон."
+        "text": "Размер выбирайте по числу гостей, как и для круглого бенто: 300–350 г — на 1–2 персоны, 750–800 г — на 3–4, 1200–1500 г — на 7–8. Для признания вдвоём хватит маленького торта, для годовщины с семьёй или дня рождения с гостями берите размер побольше. Торт в форме сердца стоит столько же, сколько круглый того же размера, а бантик-сердце бывает только на 3–4 или 7–8 персон."
       },
       {
         "type": "p",
@@ -235,19 +235,19 @@
           "**Выберите дизайн** — торт-сердце из каталога или круглый бенто с сердцами. Понравился торт-сердце, которого у нас нет? Прикрепите его фото в поле «Отправьте свой дизайн» на странице любого торта — мы повторим или адаптируем идею.",
           "**Выберите размер, бисквит и начинку**, а признание впишите в поле «Надпись».",
           "**Выберите дату, время и способ получения** и отправьте заказ в WhatsApp — сообщение соберётся автоматически.",
-          "**Дождитесь подтверждения.** Заказ считается принятым только после нашего ответа в WhatsApp, а для торта в форме сердца мы тогда же назовём точную цену.",
+          "**Дождитесь подтверждения.** Заказ считается принятым только после нашего ответа в WhatsApp.",
           "**Торт должен приехать к ней без вас?** Отметьте «Получатель — другой человек» и укажите имя и телефон получателя — подробнее в статье о том, [как отправить торт в подарок](/blog/hediyye-tort/)."
         ]
       },
       {
         "type": "p",
-        "text": "Мы работаем только по предзаказу и готовим каждый торт к конкретному дню, поэтому дату лучше бронировать заранее — особенно перед 14 февраля и 8 Марта. Ближайшие даты, часы работы, доставка курьером, Bolt и самовывоз — по шагам в статье [как заказать торт в Баку](/blog/tort-sifarisi/)."
+        "text": "Мы работаем только по предзаказу и готовим каждый торт к конкретному дню, поэтому дату лучше бронировать заранее — особенно перед 14 февраля и 8 Марта. В 2027 году 14 февраля — воскресенье, наш выходной, поэтому торты ко Дню влюблённых доставляем в субботу, 13 февраля; 8 марта работаем с 14:00 до 19:00, а торты-сердца к Женскому дню есть и среди [бенто-тортов на 8 марта](/bolme/8-mart-tortlari/). Ближайшие даты, часы работы, доставка курьером, Bolt и самовывоз — по шагам в статье [как заказать торт в Баку](/blog/tort-sifarisi/)."
       },
       {
         "type": "cta",
         "target": "wa",
         "title": "Хотите торт в форме сердца?",
-        "text": "Напишите нам в WhatsApp: пришлите дизайн или идею — назовём цену за форму сердца и подтвердим дату.",
+        "text": "Напишите нам в WhatsApp: пришлите дизайн или идею — подскажем размер и подтвердим дату.",
         "button": "Написать в WhatsApp"
       },
       {
@@ -259,11 +259,11 @@
         "items": [
           {
             "q": "Сколько стоит торт в форме сердца?",
-            "a": "Торт в форме сердца дороже круглого бенто того же размера, точную цену назовём при заказе. Для сравнения: круглый бенто стоит 25 ₼ на 1–2 персоны, 35 ₼ на 3–4 и 60 ₼ на 7–8."
+            "a": "Столько же, сколько круглый бенто того же размера: 25 ₼ на 1–2 персоны, 35 ₼ на 3–4 и 60 ₼ на 7–8. Бантик-сердце бывает только на 3–4 или 7–8 персон — 35 или 60 ₼."
           },
           {
             "q": "Чем торт-сердце отличается от круглого торта с сердцем?",
-            "a": "У торта в форме сердца сердцем сделан сам торт, а у круглого бенто сердце нарисовано кремом на поверхности. Круглый торт с сердцами стоит как обычный бенто: цена зависит только от размера."
+            "a": "У торта в форме сердца сердцем сделан сам торт, а у круглого бенто сердце нарисовано кремом на поверхности. Стоят они одинаково: цена зависит только от размера."
           },
           {
             "q": "Можно ли заказать торт-сердце с бантиками?",
@@ -298,7 +298,7 @@
     "body": [
       {
         "type": "p",
-        "text": "**Ürək tort** dedikdə iki fərqli tort nəzərdə tutulur və hansının sizə lazım olduğunu əvvəlcədən bilmək faydalıdır. Birincisi **ürək formalı tortdur**: bentonun özü ürək şəklindədir, kremin üzərində isə etiraf, ad və ya tarix olur. İkincisi tanış dəyirmi bentodur — ürək onun üzərinə kremlə çəkilir və ya xırda ürəkciklər bütün tortun üzərinə səpələnir. Vanilla Cake-də dəyirmi bento ölçüdən asılı olaraq 25, 35 və ya 60 ₼-dır, ürək formalı tort isə dəyirmi tortdan bahadır — dəqiq qiyməti sifariş zamanı deyəcəyik. Aşağıda kataloqumuzdakı ürək tortlar, onları kimə və hansı münasibətlə hədiyyə etmək, kremin üzərinə nə yazmaq və seçimdə necə yanılmamaq barədə oxuyacaqsınız."
+        "text": "**Ürək tort** dedikdə iki fərqli tort nəzərdə tutulur və hansının sizə lazım olduğunu əvvəlcədən bilmək faydalıdır. Birincisi **ürək formalı tortdur**: bentonun özü ürək şəklindədir, kremin üzərində isə etiraf, ad və ya tarix olur. İkincisi tanış dəyirmi bentodur — ürək onun üzərinə kremlə çəkilir və ya xırda ürəkciklər bütün tortun üzərinə səpələnir. Vanilla Cake-də hər ikisinin qiyməti eynidir və ölçüdən asılı olaraq 25, 35 və ya 60 ₼-dır: ürək formalı tort eyni ölçülü dəyirmi bento ilə eyni qiymətədir. Aşağıda kataloqumuzdakı ürək tortlar, onları kimə və hansı münasibətlə hədiyyə etmək, kremin üzərinə nə yazmaq və seçimdə necə yanılmamaq barədə oxuyacaqsınız."
       },
       {
         "type": "h2",
@@ -320,13 +320,13 @@
           [
             "Ürək formalı tort",
             "Çəhrayı, ağ və ya qırmızı kremdə yazı, tarix və ya rəqəmlə ürək bento",
-            "Dəyirmi tortdan bahadır — dəqiq qiyməti sifariş zamanı deyəcəyik",
+            "Eyni ölçülü dəyirmi tort qədər: 25, 35 və ya 60 ₼",
             "Sevgi etirafı, ildönümü, 14 fevral"
           ],
           [
             "Bantlı ürək",
             "Relyefli krem haşiyəli və atlaz bantlı ürək tort",
-            "Yalnız 3–4 və ya 7–8 nəfərlik, ürək formasının qiymətini sifariş zamanı deyəcəyik",
+            "Yalnız 3–4 və ya 7–8 nəfərlik: 35 və ya 60 ₼, istənilən bantik kimi",
             "Yubiley, ildönümü, sevgilinin ad günü"
           ],
           [
@@ -345,11 +345,11 @@
       },
       {
         "type": "p",
-        "text": "Dəyirmi bentonun qiyməti ürəkciklərin sayından yox, ölçüsündən asılıdır: bir iri ürək də, yüz xırda ürəkcik də eyni qiymətədir, yazını isə pulsuz edirik. Qiyməti yalnız ürək forması dəyişir. Qiymətə daha nələrin daxil olduğunu [Bakıda tort qiymətləri](/blog/tort-qiymetleri/) haqqında məqalədə topladıq."
+        "text": "Qiymət formadan və ya ürəkciklərin sayından yox, ölçüdən asılıdır: ürək formalı tort, dəyirmi bentoda bir iri ürək və ya yüz xırda ürəkcik — eyni ölçüdə qiymət eynidir, yazını isə pulsuz edirik. Qiymətə daha nələrin daxil olduğunu [Bakıda tort qiymətləri](/blog/tort-qiymetleri/) haqqında məqalədə topladıq."
       },
       {
         "type": "tip",
-        "text": "**Büdcəni əvvəlcədən bilmək istəyirsiniz?** Mərkəzində iri ürək olan dəyirmi bento seçin: o da eyni sözü deyir, qiyməti isə ölçünü seçən kimi tortun səhifəsində görünür."
+        "text": "**Büdcəni əvvəlcədən bilirsiniz.** Həm ürək formalı tortun, həm də dəyirmi bentonun qiyməti ölçünü seçən kimi tortun səhifəsində görünür."
       },
       {
         "type": "h2",
@@ -385,7 +385,7 @@
       },
       {
         "type": "p",
-        "text": "Bantiklər yalnız 3–4 və ya 7–8 nəfərlik olur: kiçik ölçüsü yoxdur, çünki belə bəzəyə hündürlük lazımdır. Krem və lentin rəngini münasibətinizə uyğun seçəcəyik, ürək formasının dəqiq qiymətini isə sifariş zamanı deyəcəyik. Seriya barədə ətraflı — [bantikli tort](/blog/bantikli-tort/) haqqında məqalədə."
+        "text": "Bantiklər yalnız 3–4 və ya 7–8 nəfərlik olur: kiçik ölçüsü yoxdur, çünki belə bəzəyə hündürlük lazımdır. Krem və lentin rəngini münasibətinizə uyğun seçəcəyik, bantik-ürəyin qiyməti isə dəyirmi bantiklə eynidir: 35 və ya 60 ₼. Seriya barədə ətraflı — [bantikli tort](/blog/bantikli-tort/) haqqında məqalədə."
       },
       {
         "type": "img",
@@ -406,11 +406,11 @@
       },
       {
         "type": "h2",
-        "text": "Ürəkli dəyirmi bento: eyni etiraf adi qiymətə"
+        "text": "Ürəkli dəyirmi bento: eyni etiraf tanış formada"
       },
       {
         "type": "p",
-        "text": "Ürək istəyirsiniz, amma qiyməti dərhal bilmək sizə rahatdırsa, ürəkli dəyirmi bento seçin: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Kataloqdan bir neçə ideya:"
+        "text": "Ürək istəyirsiniz, amma dəyirmi tortu daha çox sevirsinizsə, kremin üzərində ürəklər olan bento seçin — qiymətlər eynidir: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Kataloqdan bir neçə ideya:"
       },
       {
         "type": "ul",
@@ -460,7 +460,7 @@
       {
         "type": "ul",
         "items": [
-          "**Sevgilinizə və ya xanımınıza** — «love you» yazılı ağ ürək və ya onun adı yazılmış çəhrayı ürək; iki nəfərlik görüş üçün ideyalar [Sevgililər Günü tortu](/blog/sevgililer-gunu-tortu/) haqqında məqalədədir;",
+          "**Sevgilinizə və ya xanımınıza** — «love you» yazılı ağ ürək və ya onun adı yazılmış çəhrayı ürək; iki nəfərlik görüş üçün ideyalar [Sevgililər Günü tortu](/blog/sevgililer-gunu-tortu/) haqqında məqalədə, bayram üçün hazır tortlar isə [14 Fevral bento tortları](/bolme/14-fevral-tortlari/) bölməsindədir;",
           "**Ərinizə və ya nişanlınıza** — artıq bəzəksiz ürək: tünd göy «happy birthday my man» yazısı və bir qırmızı ürəyi olan [ağ tort](/mehsul/bento-tort-hbd-my-man/) və ya qısa ifadəli iri ürək;",
           "**İldönümünə** — çəhrayı ürəyin üzərində tanışlıq və ya toy tarixi və sonsuzluq işarəsi, yaxud neçə ildir birlikdə olduğunuzu göstərən rəqəmli bantik-ürək; daha çox ideya — [ildönümü tortu](/blog/ildonumu-tortu/) haqqında məqalədə;",
           "**Anaya** — ürək və isti sözlərlə dəyirmi bento, məsələn [anaya yazı olan ağ-çəhrayı tort](/mehsul/bento-tort-8-mart-ana-evi/); ona daha nə hədiyyə etmək olar — [anaya tort](/blog/anaya-tort/) haqqında məqalədə;",
@@ -505,7 +505,7 @@
       },
       {
         "type": "p",
-        "text": "Ölçünü dəyirmi bentoda olduğu kimi qonaq sayına görə seçin: 300–350 q — 1–2 nəfərlik, 750–800 q — 3–4 nəfərlik, 1200–1500 q — 7–8 nəfərlik. İkinizin arasındakı etiraf üçün kiçik tort bəs edir, ailəvi ildönümü və ya qonaqlı ad günü üçün daha böyük ölçü götürün. Unutmayın ki, ürək formalı tort eyni ölçülü dəyirmi tortdan bahadır, bantik-ürək isə yalnız 3–4 və ya 7–8 nəfərlik olur."
+        "text": "Ölçünü dəyirmi bentoda olduğu kimi qonaq sayına görə seçin: 300–350 q — 1–2 nəfərlik, 750–800 q — 3–4 nəfərlik, 1200–1500 q — 7–8 nəfərlik. İkinizin arasındakı etiraf üçün kiçik tort bəs edir, ailəvi ildönümü və ya qonaqlı ad günü üçün daha böyük ölçü götürün. Ürək formalı tort eyni ölçülü dəyirmi tortla eyni qiymətədir, bantik-ürək isə yalnız 3–4 və ya 7–8 nəfərlik olur."
       },
       {
         "type": "p",
@@ -521,19 +521,19 @@
           "**Dizaynı seçin** — kataloqdan ürək tort və ya ürəkli dəyirmi bento. Bizdə olmayan bir ürək tort xoşunuza gəlib? İstənilən tortun səhifəsində «Öz dizaynınızı göndərin» xanasına onun şəklini əlavə edin — ideyanı təkrarlayacaq və ya uyğunlaşdıracağıq.",
           "**Ölçünü, biskviti və içliyi seçin**, etirafınızı isə «Yazı» xanasına yazın.",
           "**Tarixi, saatı və tortu necə alacağınızı seçin** və sifarişi WhatsApp-a göndərin — mesaj avtomatik hazırlanır.",
-          "**Təsdiqimizi gözləyin.** Sifariş yalnız WhatsApp-da cavabımızdan sonra qəbul edilmiş sayılır, ürək formalı tortun dəqiq qiymətini isə elə o zaman deyəcəyik.",
+          "**Təsdiqimizi gözləyin.** Sifariş yalnız WhatsApp-da cavabımızdan sonra qəbul edilmiş sayılır.",
           "**Tort ona siz olmadan çatmalıdır?** «Qəbul edən başqa şəxsdir» xanasını işarələyin və qəbul edənin adını və telefon nömrəsini yazın — ətraflı [tortu hədiyyə kimi necə göndərmək](/blog/hediyye-tort/) haqqında məqalədə."
         ]
       },
       {
         "type": "p",
-        "text": "Yalnız öncədən sifarişlə işləyirik və hər tortu konkret günə hazırlayırıq, ona görə tarixi əvvəlcədən tutmaq daha yaxşıdır — xüsusən 14 fevral və 8 Mart ərəfəsində. Ən yaxın tarixlər, iş saatları, kuryer, Bolt və tortu özünüz götürmək barədə hər şey addım-addım [Bakıda tort sifarişi](/blog/tort-sifarisi/) haqqında məqalədədir."
+        "text": "Yalnız öncədən sifarişlə işləyirik və hər tortu konkret günə hazırlayırıq, ona görə tarixi əvvəlcədən tutmaq daha yaxşıdır — xüsusən 14 fevral və 8 Mart ərəfəsində. 2027-ci ildə 14 fevral bazar gününə, yəni istirahət günümüzə düşür, ona görə Sevgililər Günü tortlarını 13 fevral, şənbə günü çatdırırıq; 8 martda isə 14:00-dan 19:00-dək işləyirik, Qadınlar Günü üçün ürək tortlar [8 Mart bento tortları](/bolme/8-mart-tortlari/) arasında da var. Ən yaxın tarixlər, iş saatları, kuryer, Bolt və tortu özünüz götürmək barədə hər şey addım-addım [Bakıda tort sifarişi](/blog/tort-sifarisi/) haqqında məqalədədir."
       },
       {
         "type": "cta",
         "target": "wa",
         "title": "Ürək formalı tort istəyirsiniz?",
-        "text": "WhatsApp-da bizə yazın: dizaynı və ya ideyanı göndərin — ürək formasının qiymətini deyəcəyik və tarixi təsdiqləyəcəyik.",
+        "text": "WhatsApp-da bizə yazın: dizaynı və ya ideyanı göndərin — ölçünü seçməyə kömək edəcəyik və tarixi təsdiqləyəcəyik.",
         "button": "WhatsApp-a yazın"
       },
       {
@@ -545,11 +545,11 @@
         "items": [
           {
             "q": "Ürək formalı tort neçəyədir?",
-            "a": "Ürək formalı tort eyni ölçülü dəyirmi bentodan bahadır, dəqiq qiyməti sifariş zamanı deyəcəyik. Müqayisə üçün: dəyirmi bento 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼-dır."
+            "a": "Eyni ölçülü dəyirmi bento qədər: 1–2 nəfərlik 25 ₼, 3–4 nəfərlik 35 ₼, 7–8 nəfərlik 60 ₼. Bantik-ürək yalnız 3–4 və ya 7–8 nəfərlik olur — 35 və ya 60 ₼."
           },
           {
             "q": "Ürək tort ürəkli dəyirmi tortdan nə ilə fərqlənir?",
-            "a": "Ürək formalı tortda ürək tortun özüdür, dəyirmi bentoda isə ürək səthə kremlə çəkilir. Ürəkli dəyirmi tort adi bento qiymətinədir: qiymət yalnız ölçüdən asılıdır."
+            "a": "Ürək formalı tortda ürək tortun özüdür, dəyirmi bentoda isə ürək səthə kremlə çəkilir. Qiymətləri eynidir və yalnız ölçüdən asılıdır."
           },
           {
             "q": "Bantlı ürək tort sifariş etmək olar?",
@@ -584,7 +584,7 @@
     "body": [
       {
         "type": "p",
-        "text": "A **heart cake** can mean two quite different cakes, and it helps to know which one you are after. The first is a **heart-shaped cake**: the bento itself is a heart, with a declaration, a name or a date on the cream. The second is the familiar round bento with a heart piped on top or little hearts scattered all over it. At Vanilla Cake a round bento costs 25, 35 or 60 ₼ depending on its size, while a heart-shaped cake costs more than a round one — we will confirm the exact price when you order. Below: the heart cakes in our catalogue, who they suit and for which occasion, what to write on the cream and how to choose well."
+        "text": "A **heart cake** can mean two quite different cakes, and it helps to know which one you are after. The first is a **heart-shaped cake**: the bento itself is a heart, with a declaration, a name or a date on the cream. The second is the familiar round bento with a heart piped on top or little hearts scattered all over it. At Vanilla Cake both cost the same — 25, 35 or 60 ₼ depending on the size: a heart-shaped cake is priced like a round bento of the same size. Below: the heart cakes in our catalogue, who they suit and for which occasion, what to write on the cream and how to choose well."
       },
       {
         "type": "h2",
@@ -606,13 +606,13 @@
           [
             "Heart-shaped cake",
             "A heart bento in pink, white or red cream with lettering, a date or a number",
-            "Costs more than a round one — we confirm the exact price when you order",
+            "Same as a round cake of the same size: 25, 35 or 60 ₼",
             "A declaration of love, an anniversary, Valentine’s Day"
           ],
           [
             "Heart with bows",
             "A heart-shaped cake with a raised piped border and satin bows",
-            "Only for 3–4 or 7–8 people; we confirm the price for the heart shape when you order",
+            "Only for 3–4 or 7–8 people: 35 or 60 ₼, like any bow cake",
             "A milestone birthday, an anniversary, her birthday"
           ],
           [
@@ -631,11 +631,11 @@
       },
       {
         "type": "p",
-        "text": "A round bento is priced by size, not by the number of hearts: one big heart or a hundred tiny ones cost the same, and the lettering is free. Only the heart shape changes the price. What else is included is set out in our article on [cake prices in Baku](/blog/tort-qiymetleri/)."
+        "text": "The price depends on the size, not on the shape or the number of hearts: a heart-shaped cake, one big heart on a round bento or a hundred tiny ones — at the same size, the price is the same, and the lettering is free. What else is included is set out in our article on [cake prices in Baku](/blog/tort-qiymetleri/)."
       },
       {
         "type": "tip",
-        "text": "**Want to know your budget up front?** Choose a round bento with a big heart in the middle: it says the same thing, and the price appears on the cake’s page as soon as you pick a size."
+        "text": "**You know your budget up front.** For a heart-shaped cake and a round bento alike, the price appears on the cake’s page as soon as you pick a size."
       },
       {
         "type": "h2",
@@ -671,7 +671,7 @@
       },
       {
         "type": "p",
-        "text": "Bow cakes come only for 3–4 or 7–8 people: there is no small size, because this kind of decoration needs height. We match the cream and ribbon colours to your occasion and confirm the exact price for the heart shape when you order. More about the series in our article on the [bow cake](/blog/bantikli-tort/)."
+        "text": "Bow cakes come only for 3–4 or 7–8 people: there is no small size, because this kind of decoration needs height. We match the cream and ribbon colours to your occasion, and a heart bow cake costs the same as a round one: 35 or 60 ₼. More about the series in our article on the [bow cake](/blog/bantikli-tort/)."
       },
       {
         "type": "img",
@@ -692,11 +692,11 @@
       },
       {
         "type": "h2",
-        "text": "Round bento with hearts: the same message at the usual price"
+        "text": "Round bento with hearts: the same message in a classic shape"
       },
       {
         "type": "p",
-        "text": "If you want a heart but would rather know the price straight away, go for a round bento with hearts: 25 ₼ for 1–2 people, 35 ₼ for 3–4 and 60 ₼ for 7–8. A few ideas from the catalogue:"
+        "text": "If you want a heart but prefer a round cake, go for a bento with hearts on the cream — the prices are the same: 25 ₼ for 1–2 people, 35 ₼ for 3–4 and 60 ₼ for 7–8. A few ideas from the catalogue:"
       },
       {
         "type": "ul",
@@ -746,7 +746,7 @@
       {
         "type": "ul",
         "items": [
-          "**Your girlfriend or wife** — a white “love you” heart or a pink heart with her name; ideas for a date for two are in our article on the [Valentine’s Day cake](/blog/sevgililer-gunu-tortu/);",
+          "**Your girlfriend or wife** — a white “love you” heart or a pink heart with her name; ideas for a date for two are in our article on the [Valentine’s Day cake](/blog/sevgililer-gunu-tortu/), and ready-made cakes for the day are among our [Valentine’s Day bento cakes](/bolme/14-fevral-tortlari/);",
           "**Your boyfriend or husband** — a heart without the fuss: a [white cake with “happy birthday my man” in navy lettering](/mehsul/bento-tort-hbd-my-man/) and a single red heart, or one big heart with a short line;",
           "**An anniversary** — the day you met or married with an infinity sign on a pink heart, or a heart bow cake with the number of years you have been together; more ideas in the article on the [anniversary cake](/blog/ildonumu-tortu/);",
           "**Your mum** — a round bento with a heart and warm words, such as the [white and pink cake with a message for mum](/mehsul/bento-tort-8-mart-ana-evi/); more ideas in our article on a [cake for mum](/blog/anaya-tort/);",
@@ -791,7 +791,7 @@
       },
       {
         "type": "p",
-        "text": "Choose the size by the number of guests, just as for a round bento: 300–350 g for 1–2 people, 750–800 g for 3–4, 1200–1500 g for 7–8. A small cake is enough for a declaration between the two of you; for a family anniversary or a birthday with guests, go bigger. Remember that a heart-shaped cake costs more than a round one of the same size, and a heart bow cake comes only for 3–4 or 7–8 people."
+        "text": "Choose the size by the number of guests, just as for a round bento: 300–350 g for 1–2 people, 750–800 g for 3–4, 1200–1500 g for 7–8. A small cake is enough for a declaration between the two of you; for a family anniversary or a birthday with guests, go bigger. A heart-shaped cake costs the same as a round one of the same size, and a heart bow cake comes only for 3–4 or 7–8 people."
       },
       {
         "type": "p",
@@ -807,19 +807,19 @@
           "**Choose the design** — a heart cake from the catalogue or a round bento with hearts. Fallen for a heart cake we don’t have? Attach its photo under “Send your own design” on any cake’s page — we will recreate or adapt the idea.",
           "**Pick the size, sponge and filling**, and type your declaration into the “Lettering” field.",
           "**Choose the date, time and how you will receive the cake**, then send the order to WhatsApp — the message is put together automatically.",
-          "**Wait for our confirmation.** An order counts as accepted only after we reply on WhatsApp, and for a heart-shaped cake that is when we confirm the exact price.",
+          "**Wait for our confirmation.** An order counts as accepted only after we reply on WhatsApp.",
           "**Should the cake reach her without you?** Tick “The recipient is someone else” and add the recipient’s name and phone number — more in our article on [how to send a cake as a gift](/blog/hediyye-tort/)."
         ]
       },
       {
         "type": "p",
-        "text": "We work by pre-order only and make every cake for a specific day, so it is best to book your date early — especially before 14 February and 8 March. The earliest dates, our hours, courier delivery, Bolt and pick-up are all covered step by step in [how to order a cake in Baku](/blog/tort-sifarisi/)."
+        "text": "We work by pre-order only and make every cake for a specific day, so it is best to book your date early — especially before 14 February and 8 March. In 2027, 14 February is a Sunday, our day off, so we deliver Valentine’s cakes on Saturday 13 February; on 8 March we work from 14:00 to 19:00, and our [Women’s Day bento cakes](/bolme/8-mart-tortlari/) include heart cakes too. The earliest dates, our hours, courier delivery, Bolt and pick-up are all covered step by step in [how to order a cake in Baku](/blog/tort-sifarisi/)."
       },
       {
         "type": "cta",
         "target": "wa",
         "title": "Want a heart-shaped cake?",
-        "text": "Message us on WhatsApp: send a design or an idea — we will confirm the price for the heart shape and book your date.",
+        "text": "Message us on WhatsApp: send a design or an idea — we will help you pick the size and confirm your date.",
         "button": "Message us on WhatsApp"
       },
       {
@@ -831,11 +831,11 @@
         "items": [
           {
             "q": "How much is a heart-shaped cake?",
-            "a": "A heart-shaped cake costs more than a round bento of the same size, and we confirm the exact price when you order. For comparison, a round bento is 25 ₼ for 1–2 people, 35 ₼ for 3–4 and 60 ₼ for 7–8."
+            "a": "The same as a round bento of the same size: 25 ₼ for 1–2 people, 35 ₼ for 3–4 and 60 ₼ for 7–8. A heart bow cake comes only for 3–4 or 7–8 people, at 35 or 60 ₼."
           },
           {
             "q": "How is a heart cake different from a round cake with a heart?",
-            "a": "With a heart-shaped cake, the cake itself is the heart; on a round bento the heart is piped onto the surface. A round cake with hearts costs the same as any bento: the price depends only on the size."
+            "a": "With a heart-shaped cake, the cake itself is the heart; on a round bento the heart is piped onto the surface. Both cost the same: the price depends only on the size."
           },
           {
             "q": "Can I order a heart cake with bows?",

@@ -23,7 +23,8 @@ $noSeo = 0;
 foreach ($products as $p) if (seo_state($p)[0] === 'no') $noSeo++;
 
 $rows = array_filter($products, function ($p) use ($filter, $q, $seoOnly) {
-    if ($filter && $p['type'] !== $filter) return false;
+    // раздел: свой (type), дополнительный (also) или список items раздела — product_cats()
+    if ($filter && !in_array($filter, product_cats($p), true)) return false;
     if ($seoOnly && seo_state($p)[0] === 'ok') return false;
     if ($q !== '' && mb_stripos($p['title'], $q) === false && mb_stripos($p['slug'], $q) === false) return false;
     return true;

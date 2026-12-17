@@ -244,6 +244,28 @@
         "text": "Часы доставки, самовывоз и порядок подтверждения подробно разобраны в пошаговой инструкции о том, [как заказать торт в Баку](/blog/tort-sifarisi/)."
       },
       {
+        "type": "h2",
+        "text": "Если вы в другой стране"
+      },
+      {
+        "type": "p",
+        "text": "Поздравить близких в Баку можно и из другой страны: заказ оформляется так же, как обычный, а детали мы согласуем с вами в WhatsApp. Что стоит знать:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Свой номер укажите с кодом страны** — по нему мы свяжемся с вами в WhatsApp, а номер получателя впишите в его поле.",
+          "**Время в форме — бакинское (GMT+4).** Если у вас другой часовой пояс, учтите разницу, когда выбираете час.",
+          "**Не знаете точный адрес?** Укажите то, что знаете, и телефон получателя — мы позвоним ему и уточним адрес.",
+          "**Перед доставкой пришлём вам фото торта**, а получатель цену не увидит.",
+          "**Доставляем и за пределы Баку** — например в Хырдалан и Сумгайыт; детали такой доставки согласуем в WhatsApp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Всё о заказе издалека — по шагам на странице о [доставке торта по Баку из любой страны](/tort-catdirilmasi/). А если подарок к празднику, посмотрите [бенто-торты на 14 февраля](/bolme/14-fevral-tortlari/) — сердца, «люблю» и фото пары."
+      },
+      {
         "type": "cta",
         "target": "cat:bento",
         "title": "Выберите торт в подарок",
@@ -521,6 +543,28 @@
         "text": "Çatdırılma saatları, «Özün götür» variantı və təsdiq qaydası [Bakıda tort sifarişi](/blog/tort-sifarisi/) üzrə addım-addım təlimatda ətraflı izah olunub."
       },
       {
+        "type": "h2",
+        "text": "Başqa ölkədəsinizsə"
+      },
+      {
+        "type": "p",
+        "text": "Bakıdakı yaxınlarınızı başqa ölkədən də təbrik edə bilərsiniz: sifariş adi qaydada verilir, detalları isə sizinlə WhatsApp-da razılaşdırırıq. Bilməli olduqlarınız:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Öz nömrənizi ölkə kodu ilə yazın** — sizinlə WhatsApp-da bu nömrə ilə əlaqə saxlayacağıq, qəbul edənin nömrəsini isə onun xanasına yazın.",
+          "**Formadakı vaxt Bakı vaxtıdır (GMT+4).** Başqa saat qurşağındasınızsa, saatı seçərkən fərqi nəzərə alın.",
+          "**Dəqiq ünvanı bilmirsiniz?** Bildiyinizi və qəbul edənin telefonunu yazın — ona zəng edib ünvanı dəqiqləşdirəcəyik.",
+          "**Çatdırılmadan əvvəl tortun şəklini sizə göndərəcəyik**, qəbul edən isə qiyməti görməyəcək.",
+          "**Bakıdan kənara da çatdırırıq** — məsələn, Xırdalana və Sumqayıta; belə çatdırılmanın detallarını WhatsApp-da razılaşdırırıq."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Uzaqdan sifariş barədə hər şey addım-addım [xaricdən sifarişlə Bakıda tort çatdırılması](/tort-catdirilmasi/) səhifəsindədir. Hədiyyə bayram üçündürsə, [14 Fevral bento tortlarına](/bolme/14-fevral-tortlari/) baxın — ürəklər, «sevirəm» və cütlük fotosu."
+      },
+      {
         "type": "cta",
         "target": "cat:bento",
         "title": "Hədiyyə üçün tort seçin",
@@ -796,6 +840,28 @@
       {
         "type": "p",
         "text": "Delivery hours, pickup and how confirmation works are covered in detail in our step-by-step guide to [ordering a cake in Baku](/blog/tort-sifarisi/)."
+      },
+      {
+        "type": "h2",
+        "text": "If you are in another country"
+      },
+      {
+        "type": "p",
+        "text": "You can send a cake to someone in Baku from another country too: the order works the same way, and we agree the details with you on WhatsApp. Worth knowing:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Give your own number with the country code** — that is how we reach you on WhatsApp; the recipient’s number goes in its own field.",
+          "**Times in the form are Baku time (GMT+4).** If you are in another time zone, allow for the difference when you pick the hour.",
+          "**Don’t know the exact address?** Give us what you know and the recipient’s phone number — we call them and check the address.",
+          "**Before delivery we send you a photo of the cake**, and the recipient never sees the price.",
+          "**We deliver outside Baku too** — to Khirdalan and Sumgait, for example; we agree the details of such a delivery on WhatsApp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Everything about ordering from abroad is set out step by step on our page about [cake delivery in Baku from abroad](/tort-catdirilmasi/). And if the gift is for the holiday, have a look at our [Valentine’s Day bento cakes](/bolme/14-fevral-tortlari/) — hearts, “love you” and couple photos."
       },
       {
         "type": "cta",

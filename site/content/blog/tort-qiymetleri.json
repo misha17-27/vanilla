@@ -1,7 +1,7 @@
 {
   "slug": "tort-qiymetleri",
   "published": "2026-11-11",
-  "updated": "2026-11-11",
+  "updated": "2026-12-13",
   "image": "/assets/img/products/bento-tort-hbd-heart.jpg",
   "ru": {
     "title": "Цены на торты в Баку: сколько стоит бенто, сет и Cake to go",
@@ -101,7 +101,7 @@
       },
       {
         "type": "p",
-        "text": "Классический бенто — самый частый заказ, и его цена привязана только к размеру: маленький торт на 300–350 г стоит 25 ₼, средний на 750–800 г — 35 ₼, большой на 1200–1500 г — 60 ₼. Одно имя на креме или детально прорисованный персонаж — при одном размере цена не меняется. Единственное исключение — торт в форме сердца: он дороже круглого, точную цену назовём при заказе. Подробнее о самом формате мы рассказали в статье [что такое бенто-торт](/blog/bento-tort-nedir/)."
+        "text": "Классический бенто — самый частый заказ, и его цена привязана только к размеру: маленький торт на 300–350 г стоит 25 ₼, средний на 750–800 г — 35 ₼, большой на 1200–1500 г — 60 ₼. Одно имя на креме или детально прорисованный персонаж — при одном размере цена не меняется. Торт в форме сердца стоит столько же, сколько круглый того же размера. Подробнее о самом формате мы рассказали в статье [что такое бенто-торт](/blog/bento-tort-nedir/)."
       },
       {
         "type": "p",
@@ -291,7 +291,7 @@
           },
           {
             "q": "Надпись или сложный рисунок стоят дороже?",
-            "a": "Нет. Надпись делаем бесплатно на русском, азербайджанском или английском, а цена зависит только от размера, а не от сложности рисунка. Исключение — торт в форме сердца: он дороже круглого."
+            "a": "Нет. Надпись делаем бесплатно на русском, азербайджанском или английском, а цена зависит только от размера, а не от сложности рисунка. Торт в форме сердца стоит столько же, сколько круглый того же размера."
           },
           {
             "q": "Сколько стоит торт с фото?",
@@ -415,7 +415,7 @@
       },
       {
         "type": "p",
-        "text": "Klassik bento ən çox sifariş edilən formatdır və onun qiyməti yalnız ölçüyə bağlıdır: 300–350 q-lıq kiçik tort 25 ₼, 750–800 q-lıq orta tort 35 ₼, 1200–1500 q-lıq böyük tort isə 60 ₼-dır. Tortun üzərində sadəcə ad olsun, ya da detallı çəkilmiş personaj — eyni ölçüdə qiymət dəyişmir. Yeganə istisna ürək formalı tortdur: o, dəyirmi tortdan bahadır, dəqiq qiyməti sifariş zamanı deyəcəyik. Formatın özü haqqında ətraflı [bento tort nədir](/blog/bento-tort-nedir/) məqaləsində danışmışıq."
+        "text": "Klassik bento ən çox sifariş edilən formatdır və onun qiyməti yalnız ölçüyə bağlıdır: 300–350 q-lıq kiçik tort 25 ₼, 750–800 q-lıq orta tort 35 ₼, 1200–1500 q-lıq böyük tort isə 60 ₼-dır. Tortun üzərində sadəcə ad olsun, ya da detallı çəkilmiş personaj — eyni ölçüdə qiymət dəyişmir. Ürək formalı tort da eyni ölçülü dəyirmi tortla eyni qiymətədir. Formatın özü haqqında ətraflı [bento tort nədir](/blog/bento-tort-nedir/) məqaləsində danışmışıq."
       },
       {
         "type": "p",
@@ -605,7 +605,7 @@
           },
           {
             "q": "Yazı və ya mürəkkəb rəsm qiyməti artırırmı?",
-            "a": "Xeyr. Yazını Azərbaycan, rus və ya ingilis dilində pulsuz edirik, qiymət isə rəsmin mürəkkəbliyindən yox, yalnız ölçüdən asılıdır. İstisna ürək formalı tortdur: o, dəyirmi tortdan bahadır."
+            "a": "Xeyr. Yazını Azərbaycan, rus və ya ingilis dilində pulsuz edirik, qiymət isə rəsmin mürəkkəbliyindən yox, yalnız ölçüdən asılıdır. Ürək formalı tort da eyni ölçülü dəyirmi tortla eyni qiymətədir."
           },
           {
             "q": "Fotolu tort neçəyədir?",
@@ -729,7 +729,7 @@
       },
       {
         "type": "p",
-        "text": "The classic bento is our most popular order, and its price depends on size alone: the small 300–350 g cake is 25 ₼, the medium 750–800 g cake 35 ₼ and the large 1200–1500 g cake 60 ₼. Just a name in cream or a detailed character — at the same size, the price stays the same. The one exception is a heart-shaped cake: it costs more than a round one, and we’ll confirm the exact price when you order. For more on the format itself, see our guide to [what a bento cake is](/blog/bento-tort-nedir/)."
+        "text": "The classic bento is our most popular order, and its price depends on size alone: the small 300–350 g cake is 25 ₼, the medium 750–800 g cake 35 ₼ and the large 1200–1500 g cake 60 ₼. Just a name in cream or a detailed character — at the same size, the price stays the same. A heart-shaped cake costs the same as a round one of the same size, too. For more on the format itself, see our guide to [what a bento cake is](/blog/bento-tort-nedir/)."
       },
       {
         "type": "p",
@@ -919,7 +919,7 @@
           },
           {
             "q": "Do lettering or a complex design cost extra?",
-            "a": "No. Lettering is free in English, Azerbaijani or Russian, and the price depends only on the size, not on how complex the design is. The one exception is a heart-shaped cake, which costs more than a round one."
+            "a": "No. Lettering is free in English, Azerbaijani or Russian, and the price depends only on the size, not on how complex the design is. A heart-shaped cake costs the same as a round one of the same size, too."
           },
           {
             "q": "How much is a photo cake?",

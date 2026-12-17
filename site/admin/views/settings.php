@@ -69,9 +69,22 @@
       </div>
     </div>
 
-    <h3>Новый год</h3>
+    <h3>Сезоны</h3>
+    <?php
+    // Окна сезонов — SEASONS в includes/config.php (по времени Баку, каждый год)
+    $mdTxt = function (string $md): string {
+        static $mon = ['', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+        return (int)substr($md, 2) . ' ' . $mon[(int)substr($md, 0, 2)];
+    };
+    $seasonOpts = fn(string $key): array => [
+        'auto' => 'Автоматически — с ' . $mdTxt(SEASONS[$key]['from']) . ' по ' . $mdTxt(SEASONS[$key]['to']),
+        'on'   => 'Включено',
+        'off'  => 'Выключено',
+    ];
+    $nyOpts = $seasonOpts('yeniil');
+    $seasonNow = season_active();
+    ?>
     <div class="pair">
-      <?php $nyOpts = ['auto' => 'Автоматически — с 15 ноября по 10 января', 'on' => 'Включено', 'off' => 'Выключено']; ?>
       <div>
         <label for="ny_decor">Новогоднее оформление сайта</label>
         <select id="ny_decor" name="ny_decor">
@@ -84,8 +97,21 @@
         <select id="ny_slides" name="ny_slides">
           <?php foreach ($nyOpts as $v => $l): ?><option value="<?= $v ?>"<?= ($SETTINGS['ny_slides'] ?? 'auto') === $v ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>
         </select>
-        <p class="hint">Три слайда первыми, перед обычными. Тексты — в «Страницы» → «Общие». Сейчас: <b><?= ny_on('ny_slides') ? 'показываются' : 'не показываются' ?></b>.</p>
+        <p class="hint">Три слайда первыми, перед обычными, и новогодние и детские торты — первыми секциями главной. Тексты — в «Страницы» → «Главная». Сейчас: <b><?= ny_on('ny_slides') ? 'показываются' : 'не показываются' ?></b>.</p>
       </div>
+    </div>
+    <div class="pair">
+      <?php foreach (['14fevral' => '14 февраля', '8mart' => '8 марта'] as $sk => $sl): $sSet = SEASONS[$sk]['setting']; $sCat = categories()[$sk] ?? null; ?>
+      <div>
+        <label for="<?= e($sSet) ?>">Сезон <?= e($sl) ?></label>
+        <select id="<?= e($sSet) ?>" name="<?= e($sSet) ?>">
+          <?php foreach ($seasonOpts($sk) as $v => $l): ?><option value="<?= $v ?>"<?= ($SETTINGS[$sSet] ?? 'auto') === $v ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>
+        </select>
+        <p class="hint">Раздел «<?= e($sCat['name'] ?? $sk) ?>» — первой секцией главной и ссылка на него в верхней строке сайта (и на телефоне).
+          <?php if (!$sCat || ($sCat['page'] ?? '') !== 'own' || !products_of($sk)): ?>Сейчас: <b>раздела нет или в нём нет тортов — на сайте ничего не меняется</b>.
+          <?php else: ?>Сейчас: <b><?= $seasonNow === $sk ? 'идёт' : (season_on($sk) ? 'включён, но первым показан другой сезон' : 'не идёт') ?></b>.<?php endif; ?></p>
+      </div>
+      <?php endforeach; ?>
     </div>
 
     <div class="form-foot"><button>Сохранить</button></div>
@@ -125,6 +151,7 @@
       <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
       <button name="dir" value="reset" class="btn-ghost">Вернуть порядок по умолчанию</button>
     </form>
-    <p class="hint">По умолчанию детские бенто-торты идут после «Бенто-тортов», а в новогодний сезон (как у новогодних слайдов) новогодние и детские — первыми. Как только вы передвинете секцию, порядок фиксируется и больше сам не меняется.</p>
+    <p class="hint">По умолчанию детские бенто-торты идут после «Бенто-тортов». Как только вы передвинете секцию, порядок фиксируется и больше сам не меняется.</p>
+    <p class="hint">В сезон (настройки «Сезоны» выше) раздел праздника на сайте временно стоит первым — в новогодний сезон вместе с детскими тортами. Здесь он остаётся на своём месте: после праздника порядок на сайте возвращается сам.<?php if ($seasonNow !== null): ?> Сейчас первым показан раздел «<?= e(categories()[$seasonNow]['name'] ?? $seasonNow) ?>».<?php endif; ?></p>
   </div>
 </div>

@@ -74,14 +74,15 @@ function seo_keys(): array
 }
 
 // Запись SEO одной страницы: общее поле (азербайджанский, как на старом сайте) и поля
-// RU/EN. $get('title'), $get('desc_ru')… — значение из формы.
+// RU/EN. $get('title'), $get('desc_ru')… — значение из формы. Пустые RU/EN тоже
+// сохраняем: деплой (tools/sync-data.php) дописывает в правленый ключ только поля, которых
+// на сервере нет, и иначе вернул бы текст из репозитория, очищенный в админке
 function seo_row(callable $get): array
 {
     $row = [];
     foreach (['title' => 120, 'desc' => 320] as $f => $max) {
         foreach (['', '_ru', '_en'] as $sfx) {
-            $v = mb_substr(trim((string)$get($f . $sfx)), 0, $max);
-            if ($sfx === '' || $v !== '') $row[$f . $sfx] = $v;
+            $row[$f . $sfx] = mb_substr(trim((string)$get($f . $sfx)), 0, $max);
         }
     }
     $row['edited'] = true;   // деплой такие ключи не перезаписывает
@@ -187,10 +188,12 @@ function admin_logged(): bool { return !empty($_SESSION['admin']); }
 // ---------- пользователи панели ----------
 function save_schedule(array $sch): void
 {
-    json_write(SCHEDULE_FILE,
-        ['weekly' => array_values($sch['weekly']), 'closed' => array_values($sch['closed'])],
-        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT
-    );
+    // Особые часы (special) в админке не правятся: поле из файла сохраняем как было,
+    // а дни из кода (SPECIAL_HOURS в config.php) в файл не переписываем
+    $raw = json_decode((string)@file_get_contents(SCHEDULE_FILE), true) ?: [];
+    $out = ['weekly' => array_values($sch['weekly']), 'closed' => array_values($sch['closed'])];
+    if (!empty($raw['special']) && is_array($raw['special'])) $out['special'] = $raw['special'];
+    json_write(SCHEDULE_FILE, $out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 }
 
 function load_users(): array
@@ -943,7 +946,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $used = count(array_filter($products, fn($p) => $p['type'] === $key));
             if (empty($cats[$key]) || !empty($cats[$key]['builtin'])) flash('Базовую категорию удалить нельзя.', 'bad');
             elseif ($used) flash('Сначала перенесите товары (' . $used . ' шт.) в другую категорию.', 'bad');
-            else { unset($cats[$key]); save_categories($cats); flash('Категория удалена.'); }
+            else {
+                // торты из других разделов в её списке items сами не удаляются — говорим, сколько их было
+                $listed = count(array_filter($products, fn($p) => $p['type'] !== $key && in_array($key, product_cats($p), true)));
+                unset($cats[$key]); save_categories($cats);
+                flash('Категория удалена.' . ($listed ? ' Торты из других разделов (' . $listed . ' шт.), которые в ней стояли, остались в своих разделах.' : ''));
+            }
             go('/admin/categories');
         }
 

@@ -214,6 +214,7 @@ window.PROD_CFG = <?= json_encode([
     'csrf'    => $_SESSION['csrf'],
     'closed'  => load_schedule()['closed'],
     'weekly'  => load_schedule()['weekly'],
+    'special' => (object)load_schedule()['special'],   // особые часы: дата => [с, до]
     'design'  => $t['wa_design'],
     'design3d' => $t['wa_design3d'],
     'errors'  => [

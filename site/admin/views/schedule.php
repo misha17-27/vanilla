@@ -11,6 +11,9 @@ $WD = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 $MONTHS = ['', 'январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
 
 $closedAhead = count(array_filter($sch['closed'], fn($d) => $d >= $today->format('Y-m-d')));
+// Дни с особыми часами (SPECIAL_HOURS в includes/config.php и поле special в data/schedule.json)
+$specialAhead = array_filter($sch['special'], fn($d) => $d >= $today->format('Y-m-d'), ARRAY_FILTER_USE_KEY);
+$WD_FULL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
 ?>
 
 <div class="card">
@@ -41,12 +44,14 @@ $closedAhead = count(array_filter($sch['closed'], fn($d) => $d >= $today->format
           $date  = $first->modify('+' . ($d - 1) . ' day');
           $iso   = $date->format('Y-m-d');
           $wd    = ((int)$date->format('N')) % 7;          // 0 = воскресенье
-          $weekly = in_array($wd, $sch['weekly'], true);
+          $spec  = $sch['special'][$iso] ?? null;
+          $weekly = !$spec && in_array($wd, $sch['weekly'], true);   // особые часы открывают и постоянный выходной
           $off   = in_array($iso, $sch['closed'], true);
           $past  = $iso < $today->format('Y-m-d');
+          $title = $weekly ? 'Постоянный выходной' : ($spec ? 'Особые часы: ' . $spec[0] . '–' . $spec[1] . ($off ? ' (но день отмечен выходным)' : '') : '');
       ?>
-      <button type="button" class="calx-day<?= $off ? ' off' : '' ?><?= $weekly ? ' weekly' : '' ?><?= $past ? ' past' : '' ?><?= $iso === $today->format('Y-m-d') ? ' today' : '' ?>"
-              data-date="<?= $iso ?>" <?= $weekly ? 'title="Постоянный выходной"' : '' ?>><?= $d ?></button>
+      <button type="button" class="calx-day<?= $off ? ' off' : '' ?><?= $weekly ? ' weekly' : '' ?><?= $spec ? ' special' : '' ?><?= $past ? ' past' : '' ?><?= $iso === $today->format('Y-m-d') ? ' today' : '' ?>"
+              data-date="<?= $iso ?>" <?= $title !== '' ? 'title="' . e($title) . '"' : '' ?>><?= $d ?><?php if ($spec): ?><small><?= e(ltrim(substr($spec[0], 0, 2), '0')) ?>–<?= e(ltrim(substr($spec[1], 0, 2), '0')) ?></small><?php endif; ?></button>
       <?php endfor; ?>
     </div>
 
@@ -54,6 +59,7 @@ $closedAhead = count(array_filter($sch['closed'], fn($d) => $d >= $today->format
       <span><i class="lg off"></i> выходной</span>
       <span><i class="lg weekly"></i> постоянный выходной</span>
       <span><i class="lg work"></i> рабочий день</span>
+      <span><i class="lg special"></i> особые часы</span>
     </div>
 
     <div class="form-foot"><button>Сохранить месяц</button></div>
@@ -87,6 +93,12 @@ $closedAhead = count(array_filter($sch['closed'], fn($d) => $d >= $today->format
       <b>Отмечено впереди: <?= $closedAhead ?></b>
       <span><?= $closedAhead ? 'Эти дни клиент выбрать не сможет.' : 'Разовых выходных впереди нет — работают только постоянные.' ?></span>
     </div>
+    <?php foreach ($specialAhead as $sd => [$sFrom, $sTo]): $sdt = new DateTimeImmutable($sd); $sOff = in_array($sd, $sch['closed'], true); ?>
+    <div class="chk <?= $sOff ? 'warn' : 'ok' ?>">
+      <b>Особые часы: <?= $sdt->format('d.m.Y') ?>, <?= e($WD_FULL[(int)$sdt->format('w')]) ?></b>
+      <span><?= $sOff ? 'День отмечен выходным в календаре — клиент его выбрать не сможет.' : 'Выдача с ' . e($sFrom) . ' до ' . e($sTo) . ' — в форме заказа и в чат-боте вместо обычных часов этого дня.' ?> Меняется в коде: SPECIAL_HOURS в includes/config.php.</span>
+    </div>
+    <?php endforeach; ?>
   </div>
 </div>
 

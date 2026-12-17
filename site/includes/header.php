@@ -21,9 +21,18 @@ $nav = [
     'contact'  => [u('/elaqe/'),              $t['nav_contact']],
 ];
 // «Отзывы», «О нас» и FAQ в верхнем меню не показываем — они в подвале
-// Новогоднее оформление (вкл/выкл в админке): гирлянда, снег, ссылка в верхней строке
+// Новогоднее оформление (вкл/выкл в админке): гирлянда и снег
 $NY_DECOR = ny_on('ny_decor');
-$nyLink = $NY_DECOR && isset(categories()['yeniil']) ? cat_link('yeniil') : '';
+// Строка в шапке со ссылкой на раздел сезона (SEASONS в config.php): Новый год — пока
+// включено новогоднее оформление, 14 февраля и 8 марта — в своё окно или по настройке
+$seasonBar = season_active('bar');
+$seasonBarTxt = $seasonBar === null ? '' : (string)($seasonBar === 'yeniil' ? $t['ny_bar'] : ($t['season_bar_' . $seasonBar] ?? ''));
+$seasonLink = $seasonBarTxt !== '' ? cat_link($seasonBar) : '';
+$seasonIco = [
+    'yeniil'   => '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M4.6 10.2l3.7-.6-1.3-3.5M19.4 13.8l-3.7.6 1.3 3.5M4.6 13.8l3.7.6-1.3 3.5M19.4 10.2l-3.7-.6 1.3-3.5"/>',
+    '14fevral' => '<path d="M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11Z"/>',
+    '8mart'    => '<path d="M12 12v9M12 21c0-3-2-5-5-5M12 21c0-3 2-5 5-5"/><circle cx="12" cy="7.5" r="2"/><circle cx="8.7" cy="5.8" r="2"/><circle cx="15.3" cy="5.8" r="2"/><circle cx="10" cy="9.4" r="2"/><circle cx="14" cy="9.4" r="2"/>',
+][$seasonBar ?? ''] ?? '';
 $canonical = canonical_url();
 $page_url  = $page_url ?? $canonical;
 $og_image  = $og_image ?? (CANON_HOST . '/assets/og-cover.jpg');
@@ -98,11 +107,14 @@ if (GA_ID !== '' && !in_array($gaHost, ['localhost', '127.0.0.1', '::1'], true))
 </head>
 <body<?= $NY_DECOR ? ' class="ny"' . (($page ?? '') === 'konstr' ? ' data-ny-snow="0"' : '') : '' ?>>
 
-<div class="topbar">
+<div class="topbar<?= $seasonLink !== '' ? ' has-season' : '' ?>">
   <div class="container">
-    <span><?= e($t['preorder_note']) ?> · <?= e($t['hours']) ?></span>
-    <?php if ($nyLink !== ''): ?>
-    <a class="ny-bar hide-m" href="<?= e($nyLink) ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M4.6 10.2l3.7-.6-1.3-3.5M19.4 13.8l-3.7.6 1.3 3.5M4.6 13.8l3.7.6-1.3 3.5M19.4 10.2l-3.7-.6 1.3-3.5"/></svg><?= e($t['ny_bar']) ?></a>
+    <?php // в сезон на телефоне часы прячем (style.css), чтобы строка со ссылкой не делала полосу высокой ?>
+    <span><?= e($t['preorder_note']) ?><span class="tb-hours"> · <?= e($t['hours']) ?></span></span>
+    <?php if ($seasonLink !== ''): ?>
+    <?php // текст после « — » («бронируйте дату заранее») на телефоне прячем, чтобы строка не переносилась
+    [$seasonBarHead, $seasonBarTail] = array_pad(explode(' — ', $seasonBarTxt, 2), 2, ''); ?>
+    <a class="ny-bar season-bar" href="<?= e($seasonLink) ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $seasonIco ?></svg><span><?= e($seasonBarHead) ?><?php if ($seasonBarTail !== ''): ?><span class="sb-tail"> — <?= e($seasonBarTail) ?></span><?php endif; ?></span></a>
     <?php endif; ?>
     <a class="hide-m" href="tel:<?= PHONE_TEL ?>"><?= PHONE_DISPLAY ?></a>
   </div>

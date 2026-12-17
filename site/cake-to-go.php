@@ -7,7 +7,7 @@ require __DIR__ . '/includes/header.php';
 $ctg = products_of('ctg');
 $page_schema = 'CollectionPage';
 schema_breadcrumbs([[$t['nav_ctg'], '/bolme/cake-to-go/']]);
-schema_add(schema_item_list($ctg, $t['ctg_h']));
+schema_add(schema_item_list($ctg, $t['ctg_h'], 'ctg'));
 ?>
 
 <section class="page-hero">
@@ -25,7 +25,7 @@ schema_add(schema_item_list($ctg, $t['ctg_h']));
 <section class="catalog">
   <div class="container">
     <div class="pgrid">
-      <?php foreach ($ctg as $i => $p) product_card($p, $i > 3); ?>
+      <?php foreach ($ctg as $i => $p) product_card($p, $i > 3, null, 'ctg'); ?>
     </div>
 
     <?php foreach (extra_categories('ctg') as $c): $items = products_of($c['key']); if (!$items) continue; ?>
@@ -35,7 +35,7 @@ schema_add(schema_item_list($ctg, $t['ctg_h']));
       <?php if (trim((string)($c['desc'] ?? '')) !== ''): ?><p><?= e($c['desc']) ?></p><?php endif; ?>
     </div>
     <div class="pgrid">
-      <?php foreach ($items as $p) product_card($p); ?>
+      <?php foreach ($items as $p) product_card($p, true, null, $c['key']); ?>
     </div>
     <?php endforeach; ?>
 

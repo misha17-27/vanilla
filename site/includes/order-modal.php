@@ -28,6 +28,7 @@ require_once __DIR__ . '/g-review.php';
       </div>
       <div class="opt-row">
         <label><?= e($t['opt_date']) ?> <i class="req" title="<?= e($t['req_mark']) ?>">*</i> · <?= e($t['opt_time']) ?></label>
+        <div class="f-field">
         <div class="duo">
           <div class="date-wrap">
             <button type="button" class="date-btn" id="opt-date">
@@ -48,10 +49,17 @@ require_once __DIR__ . '/g-review.php';
             <option value=""><?= e($t['time_ph']) ?></option>
           </select>
         </div>
+        <p class="f-hint"><?= e($t['time_tz_note']) ?></p>
+        </div>
       </div>
       <div class="bolt-note" id="mon-note" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
         <span><?= e($t['time_mon_note']) ?></span>
+      </div>
+      <?php // особые часы в этот день (SPECIAL_HOURS в config.php), {from} и {to} подставит site.js ?>
+      <div class="bolt-note" id="day-note" data-tpl="<?= e($t['time_special_note']) ?>" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span></span>
       </div>
       <div class="opt-row" id="row-address">
         <label for="f-address"><?= e($t['f_address']) ?> <i class="req" title="<?= e($t['req_mark']) ?>">*</i></label>
@@ -69,12 +77,16 @@ require_once __DIR__ . '/g-review.php';
       </div>
       <div class="opt-row">
         <label for="f-phone"><?= e($t['f_phone']) ?> <i class="req" title="<?= e($t['req_mark']) ?>">*</i></label>
-        <input class="txt" type="tel" inputmode="tel" autocomplete="tel" id="f-phone" placeholder="<?= e($t['f_phone_ph']) ?>" maxlength="30" required>
+        <div class="f-field">
+          <input class="txt" type="tel" inputmode="tel" autocomplete="tel" id="f-phone" placeholder="<?= e($t['f_phone_ph']) ?>" maxlength="30" aria-describedby="f-phone-hint" required>
+          <p class="f-hint" id="f-phone-hint"><?= e($t['f_phone_hint']) ?></p>
+        </div>
       </div>
       <label class="chk">
         <input type="checkbox" id="f-other">
         <span><?= e($t['f_other']) ?></span>
       </label>
+      <p class="f-hint" id="other-hint" hidden><?= e($t['f_other_hint']) ?> <a href="<?= e(u('/tort-catdirilmasi/')) ?>" target="_blank" rel="noopener"><?= e($t['f_other_link']) ?>&nbsp;→</a></p>
       <div class="opt-row" id="row-rname" hidden>
         <label for="f-rname"><?= e($t['f_recipient']) ?></label>
         <input class="txt" type="text" id="f-rname" placeholder="<?= e($t['f_rname_ph']) ?>" maxlength="60">

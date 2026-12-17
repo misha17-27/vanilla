@@ -28,6 +28,7 @@
           <li><a href="<?= e(u('/reyler/')) ?>"><?= e($t['nav_reviews']) ?></a></li>
           <li><a href="<?= e(u('/faq/')) ?>"><?= e($t['nav_faq']) ?></a></li>
           <li><a href="<?= e(u('/blog/')) ?>"><?= e($t['nav_blog']) ?></a></li>
+          <li><a href="<?= e(u('/tort-catdirilmasi/')) ?>"><?= e($t['nav_delivery']) ?></a></li>
           <li><a href="<?= e(u('/elaqe/')) ?>"><?= e($t['nav_contact']) ?></a></li>
         </ul>
       </div>

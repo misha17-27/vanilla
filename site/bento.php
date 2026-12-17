@@ -4,12 +4,16 @@ require_once __DIR__ . '/includes/config.php';
 $page_title = seo_title('bento', $t['bento_title']);
 $page_meta  = seo_desc('bento', $t['bento_meta']);
 require __DIR__ . '/includes/header.php';
-// раздел показывает все торты бенто-семейства одной сеткой, плитки категорий фильтруют
+// раздел показывает все торты бенто-семейства одной сеткой, плитки категорий фильтруют.
+// Сетка — только по своему type, в порядке разделов: торт из чужого списка items или also
+// второй раз не появляется. data-cat — type и also торта через пробел (фильтр site.js);
+// разделы со списком items (праздничные подборки) не фильтруют, а ведут на свою страницу (cat-nav.php).
 $bentoItems = [];
 foreach (categories() as $bKey => $bCat) {
     if (($bCat['page'] ?? '') === 'ctg') continue;
-    foreach (products_of($bKey) as $bp) {
-        $bp['_cat'] = $bKey;
+    foreach ($PRODUCTS as $bp) {
+        if ($bp['type'] !== (string)$bKey) continue;
+        $bp['_cat'] = implode(' ', array_unique(array_merge([(string)$bp['type']], array_map('strval', (array)($bp['also'] ?? [])))));
         $bentoItems[] = $bp;
     }
 }
@@ -34,7 +38,7 @@ schema_add(schema_item_list($bentoItems, $t['bento_h']));
   <div class="container">
     <div class="catalog-side">
       <aside class="catalog-filter">
-        <?php $catNavActive = 'all'; $catNavFilter = true; require __DIR__ . '/includes/cat-nav.php'; ?>
+        <?php $catNavActive = 'all'; $catNavFilter = true; $catNavItems = $bentoItems; require __DIR__ . '/includes/cat-nav.php'; ?>
       </aside>
       <div class="catalog-main">
         <div class="pgrid" id="cat-grid">
@@ -52,7 +56,7 @@ schema_add(schema_item_list($bentoItems, $t['bento_h']));
       <?php if (trim((string)($c['desc'] ?? '')) !== ''): ?><p><?= e($c['desc']) ?></p><?php endif; ?>
     </div>
     <div class="pgrid">
-      <?php foreach ($items as $p) product_card($p); ?>
+      <?php foreach ($items as $p) product_card($p, true, null, $c['key']); ?>
     </div>
     <?php endforeach; ?>
 

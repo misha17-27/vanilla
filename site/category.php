@@ -1,7 +1,14 @@
 <?php
 // Страница своей категории каталога: /bolme/{slug}/
 // Категории заводятся в админке (data/categories.json), ключ приходит в $CAT_KEY.
+// Необязательные поля записи раздела (правятся в data/categories.json):
+//  items              — список адресов тортов, которые стоят в разделе первыми (products_of());
+//  h1, h1_az, h1_en   — заголовок страницы, если он отличается от названия в меню (cat_h1());
+//  faq, faq_az, faq_en — вопросы [{"q": …, "a": …}] с разметкой FAQPage (cat_faq());
+//  abroad: true       — блок «Заказ из другой страны» со ссылкой на /tort-catdirilmasi/.
+// В text и ответах FAQ работают **жирный** и ссылки [текст](/путь/) — как в блоге.
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/blog.php';
 
 $cat = categories()[$CAT_KEY ?? ''] ?? null;
 if (!$cat) {
@@ -16,23 +23,45 @@ if (!$cat) {
     exit;
 }
 
-$page  = 'cat-' . $cat['key'];
-$items = products_of($cat['key']);
-$name  = cat_name($cat['key']);
+$catKey = (string)$cat['key'];
+$page  = 'cat-' . $catKey;
+$items = products_of($catKey);
+$name  = cat_name($catKey);
+$h1    = cat_h1($catKey);
 $desc  = trim((string)($cat['desc_' . $lang] ?? $cat['desc'] ?? ''));
+$faq   = cat_faq($catKey);
 
 if (SEO_LANG_TITLES) {
-    $page_title = seo_title('cat_' . $cat['key'], seo_fit($t['seo_c_t'], $name));
-    $page_meta  = seo_desc('cat_' . $cat['key'], seo_clip($desc !== '' ? $desc : $t['home_meta']));
+    $page_title = seo_title('cat_' . $catKey, seo_fit($t['seo_c_t'], $name));
+    $page_meta  = seo_desc('cat_' . $catKey, seo_clip($desc !== '' ? $desc : $t['home_meta']));
 } else {   // как на живом сайте до включения заголовков по языкам (config.php)
-    $page_title = seo_title('cat_' . $cat['key'], $name . ' - Vanilla.az');
-    $page_meta  = seo_desc('cat_' . $cat['key'], $desc !== '' ? $desc : $t['home_meta']);
+    $page_title = seo_title('cat_' . $catKey, $name . ' - Vanilla.az');
+    $page_meta  = seo_desc('cat_' . $catKey, $desc !== '' ? $desc : $t['home_meta']);
 }
 if ($items) $og_image = CANON_HOST . asset($items[0]['img']);
 
 $page_schema = 'CollectionPage';
 schema_breadcrumbs([[$name, cat_url($cat)]]);
-if ($items) schema_add(schema_item_list($items, $name));
+if ($items) schema_add(schema_item_list($items, $name, $catKey));
+// Разметка вопросов — только для тех, что видны на странице
+if ($faq) {
+    schema_add([
+        '@type'      => 'FAQPage',
+        '@id'        => canonical_url() . '#faq',
+        'mainEntity' => array_map(fn($qa) => [
+            '@type'          => 'Question',
+            'name'           => $qa[0],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => html_entity_decode(strip_tags(blog_inline($qa[1])), ENT_QUOTES | ENT_HTML5, 'UTF-8')],
+        ], $faq),
+    ]);
+}
+
+// Праздничные разделы ссылаются друг на друга: со страницы 14 февраля — на 8 марта и наоборот
+$catAlso = [];
+foreach (['14fevral' => ['8mart'], '8mart' => ['14fevral']][$catKey] ?? [] as $ak) {
+    $ac = categories()[$ak] ?? null;
+    if ($ac && ($ac['page'] ?? '') === 'own' && products_of($ak)) $catAlso[] = $ac;
+}
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -44,7 +73,7 @@ require __DIR__ . '/includes/header.php';
       <span class="sep">/</span>
       <span><?= e($name) ?></span>
     </div>
-    <h1><?= e($name) ?></h1>
+    <h1><?= e($h1) ?></h1>
     <?php if ($desc !== ''): ?><p class="lead"><?= e($desc) ?></p><?php endif; ?>
   </div>
 </section>
@@ -53,12 +82,12 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="catalog-side">
       <aside class="catalog-filter">
-        <?php $catNavActive = 'cat-' . $cat['key']; require __DIR__ . '/includes/cat-nav.php'; ?>
+        <?php $catNavActive = 'cat-' . $catKey; require __DIR__ . '/includes/cat-nav.php'; ?>
       </aside>
       <div class="catalog-main">
         <?php if ($items): ?>
         <div class="pgrid">
-          <?php foreach ($items as $i => $p) product_card($p, $i > 3); ?>
+          <?php foreach ($items as $i => $p) product_card($p, $i > 3, null, $catKey); ?>
         </div>
         <?php else: ?>
         <p class="lead"><?= e($t['rev_empty']) ?></p>
@@ -87,12 +116,51 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <?php $catText = cat_text($cat['key']); if ($catText !== ''): ?>
+    <?php $catText = cat_text($catKey); if ($catText !== ''): ?>
     <div class="cat-text reveal">
       <h2><?= e($t['cat_text_h']) ?></h2>
       <?php foreach (preg_split('~\n\s*\n~u', $catText) as $para): $para = trim($para); if ($para === '') continue; ?>
-      <p><?= e($para) ?></p>
+      <p><?= blog_inline($para) ?></p>
       <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
+    <?php if (!empty($cat['abroad'])): ?>
+    <div class="abroad-card reveal">
+      <span class="abroad-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span>
+      <div>
+        <h2><?= e($t['abroad_t']) ?></h2>
+        <p><?= e($t['abroad_d']) ?></p>
+      </div>
+      <a class="btn btn-primary" href="<?= e(u('/tort-catdirilmasi/')) ?>"><?= e($t['abroad_btn']) ?></a>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($faq): ?>
+    <div class="cat-faq reveal" id="faq">
+      <h2><?= e($t['cat_faq_h']) ?></h2>
+      <div class="faq-list">
+        <?php foreach ($faq as $qi => [$q, $a]): ?>
+        <details<?= $qi === 0 ? ' open' : '' ?>>
+          <summary><?= e($q) ?></summary>
+          <div class="a"><?= blog_inline($a) ?></div>
+        </details>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($catAlso): ?>
+    <div class="cat-also reveal">
+      <h2><?= e($t['cat_also_h']) ?></h2>
+      <div class="cat-also-row">
+        <?php foreach ($catAlso as $ac): $acImg = cat_cover((string)$ac['key']); ?>
+        <a class="cat-also-item" href="<?= e(cat_url($ac)) ?>">
+          <?php if ($acImg): ?><img loading="lazy" src="<?= e(thumb_url($acImg)) ?>" alt="" width="72" height="72"><?php endif; ?>
+          <span><?= e(cat_name((string)$ac['key'])) ?> →</span>
+        </a>
+        <?php endforeach; ?>
+      </div>
     </div>
     <?php endif; ?>
 

@@ -6,6 +6,9 @@ $showForm = $edit || isset($_GET['add']);
 $counts = [];
 foreach ($cats as $k => $c) $counts[$k] = 0;
 foreach ($products as $p) if (isset($counts[$p['type']])) $counts[$p['type']]++;
+// Торты из других разделов в списке items раздела (data/categories.json) — стоят в нём первыми
+$listed = [];
+foreach ($products as $p) foreach (product_cats($p) as $pk) if ($pk !== $p['type'] && isset($counts[$pk])) $listed[$pk] = ($listed[$pk] ?? 0) + 1;
 
 $pageUrl = ['bento' => '/bolme/bento-tort/', 'ctg' => '/bolme/cake-to-go/'];
 $seoData = load_seo();
@@ -128,7 +131,7 @@ $urlOf = fn(array $c) => ($c['page'] ?? '') === 'own' ? cat_url($c) : ($pageUrl[
           <small><?= e(trim(($c['name_az'] ?? '') . ' · ' . ($c['name_en'] ?? ''), ' ·')) ?></small>
         </td>
         <td class="hide-s"><span class="pill <?= e($k) ?>"><?= e($k) ?></span></td>
-        <td><a href="/admin/products?type=<?= e($k) ?>"><?= $counts[$k] ?? 0 ?> →</a></td>
+        <td><a href="/admin/products?type=<?= e($k) ?>"><?= $counts[$k] ?? 0 ?> →</a><?php if (!empty($listed[$k])): ?><small title="Торты из других разделов: список items или поле also в data/categories.json и catalog.json">+<?= $listed[$k] ?> из других разделов</small><?php endif; ?></td>
         <?php [$st, $hint] = cat_seo_state($seoData[cat_seo_key($k, $c)] ?? []); ?>
         <td><span class="dot <?= $st === 'ok' ? 'ok' : ($st === 'warn' ? 'warn' : 'no') ?>" title="<?= e($hint) ?>"></span><small><?= e($hint) ?></small></td>
         <td class="hide-s"><?= e($urlOf($c)) ?></td>
@@ -140,7 +143,7 @@ $urlOf = fn(array $c) => ($c['page'] ?? '') === 'own' ? cat_url($c) : ($pageUrl[
             <input type="hidden" name="action" value="cat_delete">
             <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
             <input type="hidden" name="key" value="<?= e($k) ?>">
-            <button class="btn danger sm ico" data-confirm="Удалить категорию «<?= e($c['name']) ?>»?" title="Удалить"><?= icon('trash') ?><span>Удалить</span></button>
+            <button class="btn danger sm ico" data-confirm="Удалить категорию «<?= e($c['name']) ?>»?<?= !empty($listed[$k]) ? ' В ней ещё ' . $listed[$k] . ' торт(ов) из других разделов — из этого раздела они пропадут, сами торты останутся.' : '' ?>" title="Удалить"><?= icon('trash') ?><span>Удалить</span></button>
           </form>
           <?php endif; ?>
         </td>
