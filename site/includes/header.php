@@ -46,7 +46,7 @@ $OG_LOCALE = ['ru' => 'ru_RU', 'az' => 'az_AZ', 'en' => 'en_US'];
 <title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_meta) ?>">
 <meta name="robots" content="<?= e($page_robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1') ?>">
-<?php if (http_response_code() !== 404 && empty($page_noalt)): ?>
+<?php if (http_response_code() < 400 && empty($page_noalt)): // у 404/410 нет ни canonical, ни языковых копий ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <?php foreach ($LANGS as $l): ?>
 <link rel="alternate" hreflang="<?= e($l) ?>" href="<?= e(canonical_url($l)) ?>">

@@ -42,6 +42,22 @@ if ($uri === '/admin' || str_starts_with($uri, '/admin/')) {
     }
 }
 
+// Русские адреса товаров старого сайта (WPML), у которых был свой слаг: пары взяты из
+// таблицы переводов WordPress (icl_translations). /ru/mehsul/<ключ>/ ведём сразу на этот торт.
+const RU_OLD_PRODUCTS = [
+    'bento-tort'                                       => 'bento-tort-ag-ayi',
+    'bento-tort-begemot'                               => 'bento-tort-beqemot',
+    'bento-tort-grass-2'                               => 'bento-tort-lion',      // только /ru/: у нас grass-2 — другой торт
+    'bento-tort-grass-3'                               => 'bento-tort-grass-2',
+    'bento-tort-happy-birthday-4-xbento-tort-cat-copy' => 'bento-tort-happy-birthday-4-x',
+    'bento-tort-lyubim'                                => 'bento-tort-sevgilim',
+    'bento-tort-lyubvi'                                => 'bento-tort-sevgi',
+    'bento-tort-serdechki'                             => 'bento-tort-urek-2',
+    'bento-tort-serdtse'                               => 'bento-tort-urek',
+    'bento-tort-ty-luchshe-vseh'                       => 'bento-tort-sen-hamidan-yaxsisan',
+    'bento-tort-vinni-puh'                             => 'bento-tort-vinni-pux',
+];
+
 // Язык в адресе: /az/… и /en/…; русский — основной, живёт без приставки.
 // /ru/… ведём на адрес без приставки, чтобы у страницы был один адрес.
 $LANG_PREFIX = '';
@@ -49,6 +65,9 @@ if (preg_match('#^/(ru|az|en)(/.*)?$#', $uri, $lm)) {
     $rest = '/' . ltrim($lm[2] ?? '', '/\\');   // /ru//evil.com/ → /evil.com/, а не на чужой сайт
     if ($lm[1] === 'ru') {
         $qs = $_SERVER['QUERY_STRING'] ?? '';
+        if (preg_match('#^/mehsul/([a-z0-9_-]+)/?$#i', $rest, $rm) && isset(RU_OLD_PRODUCTS[strtolower($rm[1])])) {
+            $rest = '/mehsul/' . RU_OLD_PRODUCTS[strtolower($rm[1])] . '/';
+        }
         header('Location: ' . $rest . ($qs !== '' ? '?' . $qs : ''), true, 301);
         exit;
     }
@@ -75,6 +94,17 @@ $isGet = in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true);
 // Все адреса сайта в нижнем регистре: /MEHSUL/Love/ → /mehsul/love/ (иначе копии страниц).
 // Коды %D0%B0 не трогаем: это те же символы, а не заглавные буквы.
 $lcPath = $isFileUri ? $path : (string)preg_replace_callback('/%[0-9A-Fa-f]{2}|[^%]+/', fn($m) => $m[0][0] === '%' ? $m[0] : strtolower($m[0]), $path);
+// Хвосты архивов старого WordPress: /tortlar/page/3/, /product-tag/mini-tort/feed/, а за ними
+// иногда мусорный сегмент из значков шрифта темы (%EE%85%8D…26). Постраничных архивов и лент
+// у нас нет — срезаем хвост сразу, в том же переходе, что убирает ?per_page=… и чинит регистр;
+// куда вести сам раздел (/tortlar/ → /bolme/bento-tort/), решают правила ниже.
+if (!$isFileUri) {
+    do {
+        $prevPath = $lcPath;
+        $lcPath = (string)preg_replace('#^(.*/)(?:%e[ef]%[0-9a-f]{2}%[0-9a-f]{2})+[^/]*/$#i', '$1', $lcPath);
+        $lcPath = (string)preg_replace('#^(.*/)(?:page/\d+|feed|amp)/$#', '$1', $lcPath);
+    } while ($lcPath !== $prevPath);
+}
 
 // Публичная часть работает без параметров: единственный, что мы понимаем, — lang,
 // и он обработан выше. Всё остальное (?p=, ?s=, ?add-to-cart=, ?orderby= и прочее
@@ -173,27 +203,28 @@ foreach (categories() as $catKey => $catRow) {
     }
 }
 
-// Метки товаров WooCommerce (/product-tag/…) — в подходящий раздел
-if (preg_match('#^/product-tag/([^/]+)/$#', $path, $m)) {
+// Метки товаров WooCommerce (/product-tag/…) — в подходящий раздел.
+// У русских копий меток (WPML) на конце -ru: /ru/product-tag/mini-tort-ru/.
+if (preg_match('#^/product-tag/(?:([^/]+)/)?#', $path, $m)) {
+    $tag = preg_replace('/-ru$/', '', $m[1] ?? '');
     $tagMap = [
         'mini-tort'    => '/bolme/cake-to-go/',
         'bento-bantik' => '/bolme/bento-tort-bantik/',
     ];
-    router_301(u($tagMap[$m[1]] ?? '/bolme/bento-tort/'));
+    // «month-cake», «10-months», «3-years» — торты на возраст малыша
+    $to = $tagMap[$tag] ?? (preg_match('/month|year/', $tag) ? '/bolme/usaq-tortlari/' : '/bolme/bento-tort/');
+    router_301(u($to));
 }
 
-// Подкатегории старого каталога: /bolme/bento-tort/usaq-tortlari/ и т.п.
-if (preg_match('#^/bolme/bento-tort/([^/]+)/$#', $path, $m) && $m[1] !== 'page') {
-    // старые адреса подкатегорий WordPress ведут на новые страницы
-    $subMap = [
-        'bento-bantik-tort' => '/bolme/bento-tort-bantik/',
-        'usaq-tortlari'     => '/bolme/usaq-tortlari/',
-    ];
-    router_301(u($subMap[$m[1]] ?? '/bolme/bento-tort/'));
-}
-if (preg_match('#^/bolme/cake-to-go/[^/]+/$#', $path)) {
-    router_301(u('/bolme/cake-to-go/'));
-}
+// Есть ли у нас раздел с таким адресом (свои страницы категорий)
+$ownCatPath = function (string $p): bool {
+    foreach (categories() as $c) {
+        if (($c['page'] ?? '') === 'own' && cat_path($c) === $p) {
+            return true;
+        }
+    }
+    return false;
+};
 
 // маршруты
 $routes = [
@@ -209,10 +240,6 @@ $routes = [
     '/tort-catdirilmasi/'  => 'delivery.php',   // доставка по Баку и заказ из другой страны
     '/axtaris/'            => 'search.php',
 ];
-
-if (preg_match('#^/bolme/bento-tort/page/\d+/$#', $path)) {
-    router_301(u('/bolme/bento-tort/'));   // каталог теперь на одной странице
-}
 
 if (isset($routes[$path])) {
     require __DIR__ . '/' . $routes[$path];
@@ -234,13 +261,75 @@ if (preg_match('#^/blog/([a-z0-9-]+)/$#', $path, $m)) {
 }
 
 if (preg_match('#^/mehsul/([a-z0-9_-]+)/$#i', $path, $m)) {
+    // Старый русский слаг без /ru/ (Google мог запомнить его уже после нашей переадресации)
+    // — на тот же торт, но только если товара с таким адресом у нас нет.
+    $slugLc = strtolower($m[1]);
+    if (!isset($PRODUCTS_BY_SLUG[$slugLc]) && isset(RU_OLD_PRODUCTS[$slugLc])) {
+        router_301(u('/mehsul/' . RU_OLD_PRODUCTS[$slugLc] . '/'));
+    }
     $ROUTE_SLUG = $m[1];
     require __DIR__ . '/mehsul.php';
     exit;
 }
 
+// Адреса старого каталога. Сами разделы (/bolme/bento-tort/, /bolme/usaq-tortlari/ …) уже
+// открылись выше, сюда доходит только то, чего у нас нет:
+//  - подразделы: /bolme/bento-tort/usaq-tortlari/, /bolme/bento-tort/boy-or-girl/, /bolme/cake-to-go/x/;
+//  - /product-category/… — база WooCommerce по умолчанию;
+//  - русские копии WPML с -ru на конце: /ru/bolme/bento-tort-ru/usaq-tortlari-ru/;
+//  - бывшие разделы (десерты, «для женщин» …) и голые /bolme/, /product-category/.
+if (preg_match('#^/(?:bolme|product-category)/(?:([^/]+)/)?(?:([^/]+)/)?#', $path, $m)) {
+    $deRu  = fn(string $s): string => (string)preg_replace('/-ru$/', '', $s);
+    $top   = $deRu($m[1] ?? '');
+    $sub   = $deRu($m[2] ?? '');
+    $known = fn(string $p): bool => isset($routes[$p]) || $ownCatPath($p);
+    $oldCats = [
+        'desertler'             => '/bolme/cake-to-go/',
+        'xanimlar-ucun-tortlar' => '/bolme/8-mart-tortlari/',
+        'nisan-tortlari'        => '/bolme/14-fevral-tortlari/',
+        'kisiler-ucun-tortlar'  => '/bolme/bento-tort/',
+        'bento-bantik-tort'     => '/bolme/bento-tort-bantik/',
+    ];
+    $pick = fn(string $s): ?string => $s === '' ? null
+        : ($oldCats[$s] ?? ($known('/bolme/bento-tort-' . $s . '/') ? '/bolme/bento-tort-' . $s . '/'
+        : ($known('/bolme/' . $s . '/') ? '/bolme/' . $s . '/' : null)));
+    // подраздел бенто-тортов ищем по своему имени, иначе ведём в сам раздел
+    $to = ($top === 'bento-tort' ? $pick($sub) : null) ?? $pick($top) ?? '/bolme/bento-tort/';
+    router_301(u($to));
+}
+
+// Одиночный адрес, совпавший с товаром, статьёй или разделом (/bento-tort-urek/, /kebin-tortu/,
+// /usaq-tortlari/), и пара очевидных имён — туда, где это теперь живёт.
+if (!$isFileUri && preg_match('#^/([a-z0-9-]+)/$#', $path, $m)) {
+    $aliases = [
+        'bento-tort' => '/bolme/bento-tort/', 'cake-to-go' => '/bolme/cake-to-go/', 'mehsul' => '/bolme/bento-tort/',
+        'shop'       => '/bolme/bento-tort/', 'katalog'    => '/bolme/bento-tort/', 'catalog' => '/bolme/bento-tort/',
+        'menu'       => '/bolme/bento-tort/', 'about'      => '/haqqimizda/',
+        'contact'    => '/elaqe/',            'contacts'   => '/elaqe/',            'delivery' => '/tort-catdirilmasi/',
+    ];
+    $to = $aliases[$m[1]] ?? (isset($PRODUCTS_BY_SLUG[$m[1]]) ? '/mehsul/' . $m[1] . '/' : null);
+    if ($to === null && $ownCatPath('/bolme/' . $m[1] . '/')) {
+        $to = '/bolme/' . $m[1] . '/';
+    }
+    if ($to === null) {
+        require_once __DIR__ . '/includes/blog.php';
+        $to = blog_post($m[1]) ? '/blog/' . $m[1] . '/' : null;
+    }
+    if ($to !== null) {
+        router_301(u($to));
+    }
+}
+
+// Остальные одиночные адреса вида /какой-то-текст/, а также /category/…, /author/…, /tag/… —
+// записи и архивы старого WordPress. Все такие адреса, что видит Google, — спам, оставшийся
+// после взлома (казино, ставки). Отвечаем 410 «удалено навсегда»: такие страницы Google
+// убирает из индекса быстрее, чем с 404. Посетитель видит ту же страницу «не найдено».
+// Голые /mehsul/, /blog/ и служебные папки — обычная 404.
+$gone = !$isFileUri && !preg_match('#^/(?:mehsul|blog|assets|uploads|admin)/$#', $path)
+    && (preg_match('#^/[^/]+/$#', $path) || preg_match('#^/(?:category|author|tag)/#', $path));
+
 // 404
-http_response_code(404);
+http_response_code($gone ? 410 : 404);
 $page = '404';
 require_once __DIR__ . '/includes/config.php';
 $page_title  = 'Vanilla Cake — 404';
